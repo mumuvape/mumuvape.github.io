@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무무베이프 MUMUVAPE · 라인업</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#16181b; --muted:#555b64; --line:#e6e6e6;
+  --orange:#ff9a57; --blue:#e8691f; --ok:#0a7d4f; --ok-bg:#d6f3e4; --out:#767c85; --out-bg:#d8dce2;
+  --shadow:#16181b; --on-orange:#16181b; --chrome:#ffffff;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 70px}
+.head{display:flex;align-items:center;gap:14px}
+.head img{width:clamp(96px,26vw,150px);height:auto;transform:rotate(-4deg);flex:none}
+.kicker{font-style:italic;font-weight:700;font-size:14px;margin:0}
+.brandname{letter-spacing:.02em;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-size:clamp(40px,11vw,78px);line-height:1;margin:2px 0 0;letter-spacing:-.01em}
+.brandname::after{content:"";display:block;height:7px;width:62%;background:var(--orange);margin-top:6px;transform:skewX(-20deg)}
+h1{letter-spacing:.02em;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(28px,7vw,40px);margin:22px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+.promos{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 14px}
+.promo{border:2.5px solid var(--line);border-radius:0;padding:12px 14px;box-shadow:none}
+.promo{background:var(--chrome);color:var(--ink);border-left:12px solid var(--orange)}
+.promo b{display:block;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(20px,5.2vw,28px);line-height:1.15}
+.promo span{font-size:13px;font-weight:700}
+.notice{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px}
+.search{width:100%;padding:12px 14px;border-radius:0;border:2.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.search:focus-visible,.chip:focus-visible,.btn:focus-visible,.toggle:focus-visible,.gate button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 4px 6px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--chrome);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--orange);color:var(--on-orange);font-weight:700}
+.toggle{margin-top:6px;display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--ink);background:none;border:0;font-family:inherit;cursor:pointer;padding:4px 0}
+.toggle .box{width:20px;height:20px;border-radius:0;border:2px solid #b8b8b8;display:grid;place-items:center;font-size:13px;line-height:1;font-weight:700}
+.toggle[aria-pressed="true"] .box{background:var(--orange);color:var(--on-orange)}
+section.brand{margin-top:26px}
+.brand h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:24px;margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand .cnt{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;background:var(--chrome);color:var(--ink);border:2px solid var(--line);border-radius:0;padding:1px 10px}
+.list{background:var(--surface);border:2.5px solid var(--line);border-radius:0;overflow:hidden;box-shadow:none}
+.row{display:grid;grid-template-columns:12px 1fr auto auto;gap:12px;align-items:center;padding:13px 14px;border-top:2px dashed var(--line)}
+.row:first-child{border-top:0}
+.dot{width:12px;height:34px;border-radius:0;border:2px solid var(--line)}
+.name{font-weight:700;font-size:15.5px}
+.price{font-variant-numeric:tabular-nums;font-size:14.5px;color:var(--muted)}
+.row.out .name,.row.out .price{color:var(--out);text-decoration:line-through;text-decoration-thickness:1.5px}
+.tag{font-size:13px;font-weight:700;padding:4px 11px;border-radius:0;white-space:nowrap;border:2px solid currentColor}
+.tag.in{background:var(--ok-bg);color:var(--ok)}
+.tag.out{background:var(--out-bg);color:var(--out)}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;height:calc(38px + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);background:var(--chrome);border-top:1px solid var(--line);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dock .tel{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+.dock .kk{font:inherit;font-weight:700;font-size:13px;background:#fee500;color:#191600;border:0;border-radius:0;padding:6px 12px;cursor:pointer}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px 10px;border-radius:0;font-size:16px;border:2.5px solid var(--line);box-shadow:none}
+.btn.kakao{background:#fee500;color:#191600}
+.btn.tel{background:var(--orange);color:var(--on-orange)}
+.gate{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;place-items:center;padding:24px;text-align:center}
+.gate.show{display:grid}
+.gate .card{max-width:380px}
+.gate img{width:150px;height:auto;transform:rotate(-4deg)}
+.gate h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:32px;margin:8px 0}
+.gate p{color:var(--muted);margin:0 0 20px}
+.gate .btns{display:grid;gap:10px}
+.gate button{font:inherit;font-size:16px;font-weight:700;padding:14px;border-radius:0;border:2.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:none}
+.gate button.go{background:var(--orange);color:var(--on-orange)}
+.blocked{display:none;margin-top:14px;color:var(--muted);font-size:14px}
+.stamp{margin-top:28px;font-size:12.5px;color:var(--muted);text-align:center}
+@media (max-width:420px){.promos{grid-template-columns:1fr}}
+.brandname,h1,.brand h2,.promo b,.gate h2{font-family:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;font-weight:400;letter-spacing:0}
+.brandname{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.02em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;background:var(--bg);padding:12px 0;margin-top:6px}
+.tab{flex:none;font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:clamp(14px,3.8vw,18px);padding:8px 14px;border:2.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:none}
+.tab[aria-current="true"]{background:var(--orange)}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.spec{margin:10px 0 0;padding-left:20px;line-height:1.75}
+.fl{font-size:13px;color:var(--muted);margin:10px 0 0}
+.nics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.nic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:22px 10px;border:2.5px solid var(--line);border-radius:20px;box-shadow:none;text-decoration:none;color:var(--ink);min-height:150px}
+.nic.org{background:var(--orange);color:var(--on-orange)}
+.nic.chr{background:var(--chrome)}
+.nic:last-child{grid-column:1/-1}
+.nic .pct{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:clamp(48px,14vw,76px);line-height:1}
+.nic .lab{font-weight:700;font-size:14px}
+.nic .num{font-size:13px;opacity:.85}
+.nic:focus-visible,.card:focus-visible,.back:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.back{display:inline-block;margin:6px 0 4px;font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:0;padding:5px 14px;background:var(--surface);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:block;text-decoration:none;color:var(--ink);border:2.5px solid var(--line);border-radius:0;overflow:hidden;background:var(--surface);box-shadow:none}
+.ph{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:#fff;border-bottom:2.5px solid var(--line);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.detimg{display:block;width:100%;height:auto;border-radius:0;margin-top:8px}
+.ph img.mas{width:58%;height:auto;object-fit:contain;transform:rotate(-4deg)}
+.badge{position:absolute;top:8px;left:8px;background:var(--orange);color:var(--on-orange);border:2px solid var(--line);border-radius:0;font-size:12px;font-weight:700;padding:2px 10px}
+.ci{padding:10px 12px 12px}
+.cb{font-size:12.5px;color:var(--muted)}
+.cn{font-weight:700;font-size:16px;line-height:1.3}
+.cp{font-size:14px;margin-top:2px}
+.cs{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ok)}
+.dt{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.dt .ph{width:min(100%,300px);border:2.5px solid var(--line);border-radius:0;box-shadow:none;flex:none}
+.dt .tx{flex:1 1 260px;min-width:0}
+.dt .tx h1{margin:0}
+.dt p.d{margin:8px 0 0;color:var(--muted);line-height:1.6}
+.h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:22px;margin:24px 0 8px;font-weight:400}
+.subchips{margin-top:8px}
+.langbar{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:6px}
+.langbar button{font:inherit;font-size:13px;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}
+.langbar button[aria-pressed="true"]{background:var(--orange);color:var(--on-orange)}
+.langbar button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.gate .langbar{justify-content:center;margin:0 0 14px}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(52px + env(safe-area-inset-bottom,0px));z-index:12;display:flex;font:inherit;font-weight:700;font-size:15px;background:var(--orange);color:var(--on-orange);border:2.5px solid var(--line);border-radius:0;padding:11px 20px;box-shadow:none;cursor:pointer;max-width:calc(100% - 32px);white-space:nowrap}
+.cartbar[hidden],.sheet[hidden]{display:none}
+.cartbar:focus-visible,.addb:focus-visible,.stp button:focus-visible,.sh-h button:focus-visible,.bigbtn:focus-visible,.ghost:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rr{display:flex;align-items:center;gap:8px}
+.addb{font:inherit;font-weight:700;font-size:13px;border:0;background:var(--orange);color:var(--on-orange);border-radius:0;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.stp{display:inline-flex;align-items:center;gap:6px}
+.stp button{width:28px;height:28px;border-radius:0;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.stp .addb{width:auto;height:auto;border-radius:0;padding:4px 12px;font-size:13px;background:var(--orange);color:var(--on-orange)}
+.stp span{min-width:18px;text-align:center;font-weight:700}
+.gd{padding-bottom:10px}
+.gsec{margin:20px 0}
+.gh{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:26px;font-weight:400;margin:8px 0 6px;line-height:1.25}
+.gh2{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:21px;font-weight:400;margin:0 0 10px;border-left:8px solid var(--orange);padding-left:10px}
+.gp{font-size:14px;color:var(--muted);margin:8px 0}
+.gcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ghint{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
+.gc{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);padding:12px 8px;text-align:center;cursor:pointer;border-radius:0}
+.gc[aria-pressed="true"]{border-color:var(--orange);background:#fff3e8;box-shadow:inset 0 0 0 2px var(--orange)}
+.gic svg{width:56px;height:56px}
+.gc b{display:block;margin:4px 0;font-size:15px}
+.gc span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.gst{display:flex;gap:12px;align-items:center;border:2px solid var(--line);padding:10px 12px;margin-top:8px}
+.gsi svg{width:40px;height:40px;flex:none;display:block}
+.gstt b{display:block;font-size:15px}
+.gstt span{font-size:13px;color:var(--muted)}
+.gsc{display:flex}
+.gscc{flex:1;text-align:center;padding:10px 2px;border:2px solid var(--line);margin-left:-2px;min-height:62px}
+.gscc b{display:block;font-size:17px}
+.gscc span{display:block;font-size:11px;line-height:1.3;margin-top:2px}
+.gscc.l0{background:#fff}.gscc.l1{background:#ffe9d6}.gscc.l2{background:#ffd2ad}.gscc.l3{background:#ff9a57}.gscc.l4{background:#e8691f;color:#fff}
+.gt{width:100%;border-collapse:collapse;font-size:13px}
+.gt th,.gt td{border:2px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.gt tr:first-child th{background:#ffe9d6}
+.gt th:first-child{width:24%;background:#fafafa}
+.ginfo{border:2px solid var(--line)}
+.gir{display:flex;gap:10px;padding:10px 12px;border-top:2px solid var(--line);font-size:14px}
+.gir:first-child{border-top:0}
+.gir b{flex:none;width:76px}
+.gwarn{font-size:12px;color:var(--muted);border-top:2px solid var(--line);padding-top:12px;margin:22px 0 0}
+.stinq{margin:18px 0;padding:34px 16px;border:2px dashed var(--line);text-align:center;display:flex;flex-direction:column;gap:8px}
+.stinq b{font-family:"Do Hyeon",sans-serif;font-size:26px;color:var(--ac2,#e8691f);font-weight:400}
+.stinq span{font-size:14px}
+.noship{margin:10px 0 0;padding:10px 12px;border:2px dashed var(--line);border-radius:0;font-size:14px;font-weight:500}
+.sheet{position:fixed;inset:0;background:rgba(22,24,27,.45);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet-in{background:var(--bg);width:100%;max-width:360px;max-height:75%;overflow:auto;border:2px solid var(--line);border-radius:0;padding:12px 14px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:22px;margin-bottom:8px}
+.sh-h button{font:inherit;font-size:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;width:34px;height:34px;cursor:pointer}
+.cl{padding:10px 0;border-top:2px dashed var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.cl:first-of-type{border-top:0}
+.cl .t{font-weight:700;font-size:14.5px}
+.cl .s{font-size:13px;color:var(--muted)}
+.cl .rm{font:inherit;font-size:12.5px;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;justify-self:end}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:12px 0;padding-top:10px;border-top:2.5px solid var(--line)}
+.shn{font-size:13px;color:var(--muted);margin:6px 0}
+.msg{width:100%;height:150px;font:inherit;font-size:13px;border:2px solid var(--line);border-radius:0;padding:10px;background:var(--surface);color:var(--ink);resize:vertical}
+a.bigbtn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.dlink{display:block;text-align:center;font-size:12px;margin-top:6px;color:var(--ink);word-break:break-all}
+.bigbtn{width:100%;margin-top:10px;font:inherit;font-weight:700;font-size:16px;padding:13px;border-radius:0;border:2.5px solid var(--line);background:#fee500;color:#191600;box-shadow:none;cursor:pointer}
+.ghost{width:100%;margin-top:8px;font:inherit;font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:0;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center;font-size:14px}
+.toast.show{opacity:1}
+.top{position:fixed;top:0;left:0;right:0;z-index:9;background:var(--bg)}
+.top-in{max-width:860px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 6px}
+.top .head img{transition:width .2s}
+.top .brandname{transition:font-size .2s}
+.top.compact{border-bottom:1px solid var(--line)}
+.top.compact .head{gap:10px}
+.top.compact .head img{width:44px}
+.top.compact .brandname{font-size:26px}
+.top.compact .brandname::after{height:4px;margin-top:3px}
+.top.compact .kicker,.top.compact .langbar{display:none}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="card0 card" style="border:0;box-shadow:none;background:none;max-width:380px">
+    <img src="img/604b19dc5ce4.png" alt="MUMUVAPE">
+    <div class="langbar"></div>
+    <h2 id="gt" data-i="gt"></h2>
+    <p data-i="gp"></p>
+    <div class="btns">
+      <button class="go" id="yes" data-i="yes"></button>
+      <button id="no" data-i="no"></button>
+    </div>
+    <div class="blocked" id="blocked" data-i="blocked"></div>
+  </div>
+</div>
+
+<header class="top compact" id="top"><div class="top-in">
+  <a class="head" href="#home" style="text-decoration:none;color:inherit">
+    <img src="img/604b19dc5ce4.png" alt="MUMUVAPE">
+    <div>
+      <p class="kicker">CHOOSE YOUR FLAVOR</p>
+      <div class="brandname">MUMUVAPE</div>
+    </div>
+  </a>
+</div></header>
+<div class="wrap">
+  <div id="spacer"></div>
+  <div class="langbar" style="margin-top:10px"></div>
+  <div id="view"></div>
+  <div class="stamp" id="stamp"></div>
+</div>
+
+<button class="cartbar" id="cartbar" hidden></button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden>
+  <div class="sheet-in">
+    <div class="sh-h"><span id="sh-t"></span><button id="sh-x" aria-label="close">✕</button></div>
+    <div id="sh-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="dock">
+  <a class="tel" id="tel" href="#"></a>
+  <button class="kk" id="kakao" type="button" data-i="kakao"></button>
+</div>
+
+<script>
+/* ===== 사장님이 수정하는 곳 ===== */
+var SHOP = {
+  kakao: "https://open.kakao.com/o/sJa3QSYi",
+  tel: "010-2695-9036",
+  updated: "2026-11-23"
+};
+var NICS = [0,1,2,3,5];
+var PROMOS = [
+  {k:"b",
+   t:{ko:"일회용 적립", en:"Disposable rewards", zh:"一次性产品积分", ja:"使い捨てポイント特典"},
+   d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정", en:"Buy 1: 5% points · Buy 10: 1 free", zh:"买1个返5%积分 · 买10个送1个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント"}}
+];
+var BR = {
+  "젤로":{en:"JELLO",zh:"JELLO",ja:"JELLO"},
+  "둠스":{en:"DOOMS",zh:"DOOMS",ja:"DOOMS"},
+  "말론":{en:"Malone",zh:"Malone",ja:"Malone"},
+  "러프바":{en:"Luffbar",zh:"Luffbar",ja:"Luffbar"},
+  "카오린":{en:"Kaorin",zh:"Kaorin",ja:"Kaorin"},
+  "말론바":{en:"Malone Bar",zh:"Malone Bar",ja:"Malone Bar"},
+  "네스티":{en:"Nasty",zh:"Nasty",ja:"Nasty"},
+  "드래곤바":{en:"Dragon Bar",zh:"Dragon Bar",ja:"Dragon Bar"},
+  "쿠모카시 레이어드바":{en:"Kumo Cassi Layered Bar",zh:"Kumo Cassi Layered Bar",ja:"Kumo Cassi Layered Bar"},
+  "퍼프미":{en:"puffmi",zh:"puffmi",ja:"puffmi"},
+  "동경바":{en:"Tokyo Bar",zh:"Tokyo Bar",ja:"Tokyo Bar"},
+  "코팝":{en:"KO-POP",zh:"KO-POP",ja:"KO-POP"},
+  "엘프바":{en:"Elf Bar",zh:"Elf Bar",ja:"Elf Bar"},
+  "도조 오팔":{en:"Dojo Opal",zh:"Dojo Opal",ja:"Dojo Opal"},
+  "넥사":{en:"Nexa",zh:"Nexa",ja:"Nexa"},
+};
+var DESC = ["제품 설명이 들어갈 자리예요. 실제 설명은 알려주시면 넣어드릴게요.","Product description goes here.","此处为产品说明。","ここに商品説明が入ります。"];
+/* id: 영문/숫자만 / nic: 판매 중인 니코틴 농도 / img: 사진 (없으면 마스코트) / d: 설명 [한,영,중,일]
+   f: 맛 목록. in: 재고가 있는 니코틴 농도 (샘플 데이터) */
+var DET_KUMO = {ko:"img/200aadb5b181.webp",
+ en:"img/df2b7e81811b.webp",
+ zh:"img/e7f642944568.webp",
+ ja:"img/cd991b469beb.webp"};
+var DET_TOKYO = {ko:"img/3ccec028af85.webp",
+ en:"img/8d8fed6b918b.webp",
+ zh:"img/ea454ce7a72c.webp",
+ ja:"img/e9ec2188a67a.webp"};
+var DET_NASTY0 = {ko:"img/da7167cfb9a0.webp",
+ en:"img/c695a1c80e3b.webp",
+ zh:"img/a4cb6c22b4fb.webp",
+ ja:"img/886a771c4940.webp"};
+var DET_NASTY2 = {ko:"img/7679080f57ed.webp",
+ en:"img/b6b145d0c6c4.webp",
+ zh:"img/6664df448dc5.webp",
+ ja:"img/54e130b429a8.webp"};
+var PRODUCTS = [
+  {id:"iceking", b:"엘프바", n:["엘프바 아이스킹 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)"], p:28000, c:"#6ec6ff", nic:[1,2], img:"img/5eed39ec26fe.webp",
+   d:["25,000회 흡입 가능 · 5단계 쿨링 조절 · 3단계 파워 조절 · 액상 용량 23ml · 850mAh 배터리 · C타입 충전",
+      "Up to 25,000 puffs · 5 cooling levels · 3 power levels · 23ml e-liquid · 850mAh battery · USB-C charging",
+      "可抽约25,000口 · 5档冷感调节 · 3档功率调节 · 烟油容量23ml · 850mAh电池 · Type-C充电",
+      "最大25,000回吸引可能 · 冷却5段階調整 · パワー3段階調整 · リキッド容量23ml · 850mAhバッテリー · Type-C充電"],
+   f:[{n:["이온 아이스","ION ICE","ION ICE","ION ICE"],c:"#6ec6ff",in:[1,2]},
+      {n:["샤인머스켓","SHINE MUSCAT","SHINE MUSCAT","SHINE MUSCAT"],c:"#b6e36b",in:[1]},
+      {n:["워터멜론 아이스","WATERMELON ICE","WATERMELON ICE","WATERMELON ICE"],c:"#ff6b81",in:[1,2]},
+      {n:["마르키사","MARKISHA","MARKISHA","MARKISHA"],c:"#ffb347",in:[1,2]},
+      {n:["파인애플 아이스","PINEAPPLE ICE","PINEAPPLE ICE","PINEAPPLE ICE"],c:"#ffe14d",in:[1,2]},
+      {n:["그레이프 체리","GRAPE CHERRY","GRAPE CHERRY","GRAPE CHERRY"],c:"#8e44ad",in:[1]},
+      {n:["애플 아이스","APPLE ICE","APPLE ICE","APPLE ICE"],c:"#7ed957",in:[1,2]},
+      {n:["마이애미 민트","MIAMI MINT","MIAMI MINT","MIAMI MINT"],c:"#3ddbc4",in:[1]},
+      {n:["자스민 그린티","JASMINE GREEN TEA","JASMINE GREEN TEA","JASMINE GREEN TEA"],c:"#a8d08d",in:[1,2]},
+      {n:["레몬티","LEMON TEA","LEMON TEA","LEMON TEA"],c:"#f2d94e",in:[2]},
+      {n:["우롱티","OOLONG TEA","OOLONG TEA","OOLONG TEA"],c:"#c9a063",in:[2]},
+      {n:["스트로베리 키위 아이스","STRAWBERRY KIWI ICE","STRAWBERRY KIWI ICE","STRAWBERRY KIWI ICE"],c:"#f0657f",in:[]},
+      {n:["유자아이스","YUJA ICE","冰柚子","ゆずアイス"],c:"#f2d94e",in:[1,2]}]},
+  {id:"yjedition", b:"엘프바", n:["엘프바 25000 양주연 에디션 (1%)","Elf Bar 25000 Yang Juyeon Edition (1%)","Elf Bar 25000 Yang Juyeon 联名款 (1%)","Elf Bar 25000 ヤン・ジュヨン コラボエディション (1%)"], p:28000, c:"#ffb38a", nic:[1], img:"img/9a5de52e6cce.webp",
+   tag:["콜라보","Collab","联名","コラボ"],
+   d:["한국 전자담배 유튜버 양주연과 협업한 에디션 · 25,000회 흡입 가능 · 5단계 쿨링 조절 · 3단계 파워 조절 · 액상 용량 23ml · 850mAh 배터리 · C타입 충전",
+      "Made with Korean vape YouTuber Yang Juyeon · Up to 25,000 puffs · 5 cooling levels · 3 power levels · 23ml e-liquid · 850mAh battery · USB-C charging",
+      "与韩国电子烟YouTuber Yang Juyeon 联名推出 · 可抽约25,000口 · 5档冷感调节 · 3档功率调节 · 烟油容量23ml · 850mAh电池 · Type-C充电",
+      "韓国の電子タバコYouTuber ヤン・ジュヨン とのコラボエディション · 最大25,000回吸引可能 · 冷却5段階調整 · パワー3段階調整 · リキッド容量23ml · 850mAhバッテリー · Type-C充電"],
+   f:[{n:["피치티 킥","PEACH TEA KICK","PEACH TEA KICK","PEACH TEA KICK"],c:"#ffb38a",in:[1]},
+      {n:["스파클링 킥","SPARKLE KICK","SPARKLE KICK","SPARKLE KICK"],c:"#7fd6ff",in:[1]},
+      {n:["더블 샤인 킥","DOUBLE SHINE KICK","DOUBLE SHINE KICK","DOUBLE SHINE KICK"],c:"#c8e65a",in:[1]},
+      {n:["소다 킥","SODA KICK","SODA KICK","SODA KICK"],c:"#5f9bff",in:[1]}]},
+  {id:"kopopizy", b:"코팝", n:["코팝이지 40000 (1%)","KO-POP IZY 40000 (1%)","KO-POP IZY 40000 (1%)","KO-POP IZY 40000 (1%)"], p:26000, c:"#ff8fb1", nic:[1], img:"img/917d76bce53d.webp",
+   d:["40,000회 흡입 가능 · 액상 용량 28ml · 650mAh 배터리 · C타입 충전",
+      "Up to 40,000 puffs · 28ml e-liquid · 650mAh battery · USB-C charging",
+      "可抽约40,000口 · 烟油容量28ml · 650mAh电池 · Type-C充电",
+      "最大40,000回吸引可能 · リキッド容量28ml · 650mAhバッテリー · Type-C充電"],
+   f:[{n:["피치아이스티","Peach Iced Tea","蜜桃冰茶","ピーチアイスティー"],c:"#ffb38a",in:[1]},
+      {n:["백향과","Passion Fruit","百香果","パッションフルーツ"],c:"#ffb347",in:[1]},
+      {n:["피치망고","Peach Mango","蜜桃芒果","ピーチマンゴー"],c:"#f2994a",in:[1]},
+      {n:["망고","Mango","芒果","マンゴー"],c:"#ffc83d",in:[1]},
+      {n:["라임라임","Lime Lime","青柠青柠","ライムライム"],c:"#9be15d",in:[1]},
+      {n:["애플","Apple","苹果","アップル"],c:"#7ed957",in:[1]},
+      {n:["파인애플","Pineapple","菠萝","パイナップル"],c:"#ffe14d",in:[1]},
+      {n:["아이스멘솔","Ice Menthol","冰薄荷","アイスメンソール"],c:"#6ec6ff",in:[1]},
+      {n:["그레이프","Grape","葡萄","グレープ"],c:"#8a4fd1",in:[]}]},
+  {id:"tokyobar", b:"동경바", n:["동경바 50000 (1%)","TOKYO BAR 50000 (1%)","TOKYO BAR 50000 (1%)","TOKYO BAR 50000 (1%)"], p:30900, c:"#ff6b6b", nic:[1], det:DET_TOKYO, img:"img/7809704e6694.webp",
+   d:["50,000회 흡입 가능 · 액상 용량 35ml · 750mAh 배터리 · 쿨링 3단계 조절 · C타입 충전",
+      "Up to 50,000 puffs · 35ml e-liquid · 750mAh battery · 3 cooling levels · USB-C charging",
+      "可抽约50,000口 · 烟油容量35ml · 750mAh电池 · 3档冷感调节 · Type-C充电",
+      "最大50,000回吸引可能 · リキッド容量35ml · 750mAhバッテリー · 冷却3段階調整 · Type-C充電"],
+   f:[{n:["리치","Lychee","荔枝","ライチ"],c:"#f08fa8",in:[1]},
+      {n:["베리","Berry","莓果","ベリー"],c:"#c0398f",in:[1]},
+      {n:["자몽","Grapefruit","西柚","グレープフルーツ"],c:"#ff7f6b",in:[1]},
+      {n:["레몬","Lemon","柠檬","レモン"],c:"#f2d94e",in:[1]},
+      {n:["민트","Mint","薄荷","ミント"],c:"#3ddbc4",in:[1]},
+      {n:["포카리","Pocari","Pocari","ポカリ"],c:"#8fd3ff",in:[1]},
+      {n:["바나나","Banana","香蕉","バナナ"],c:"#ffe066",in:[1]},
+      {n:["콜라","Cola","可乐","コーラ"],c:"#7a4a2b",in:[1]},
+      {n:["복숭아","Peach","桃子","ピーチ"],c:"#ffb38a",in:[1]},
+      {n:["포도","Grape","葡萄","グレープ"],c:"#8a4fd1",in:[1]}]},
+  {id:"puffmiflora", b:"퍼프미", n:["퍼프미 플로라바 25000 (1%)","puffmi FLORA 25000 (1%)","puffmi FLORA 25000 (1%)","puffmi FLORA 25000 (1%)"], p:30000, c:"#ff9ec4", nic:[1], img:"img/9c73f940ed86.webp",
+   d:["25,000회 흡입 가능 · 액상 용량 20ml · 650mAh 배터리 · C타입 충전",
+      "Up to 25,000 puffs · 20ml e-liquid · 650mAh battery · USB-C charging",
+      "可抽约25,000口 · 烟油容量20ml · 650mAh电池 · Type-C充电",
+      "最大25,000回吸引可能 · リキッド容量20ml · 650mAhバッテリー · Type-C充電"],
+   f:[{n:["스트로베리 요거트","STRAWBERRY YOGURT","STRAWBERRY YOGURT","STRAWBERRY YOGURT"],c:"#ff8fa3",in:[1]},
+      {n:["녹두아이스","LUDOU ICE","LUDOU ICE","LUDOU ICE"],c:"#a8d98a",in:[1]},
+      {n:["플로라 그레이프","FLORA GRAPE","FLORA GRAPE","FLORA GRAPE"],c:"#9b6bd6",in:[1]},
+      {n:["자스민티","JASMINE TEA","JASMINE TEA","JASMINE TEA"],c:"#d9e8a6",in:[1]}]},
+  {id:"dojo", b:"도조 오팔", n:["도조 오팔 20000 (1%) (기존)","Dojo Opal 20000 (1%) (Original)","Dojo Opal 20000 (1%) (原版)","Dojo Opal 20000 (1%) (従来版)"], p:27000, c:"#e5484d", nic:[1], img:"img/c67fb8f74033.webp",
+   d:["20,000회 흡입 가능 · 액상 용량 20ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
+      "Up to 20,000 puffs · 20ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
+      "可抽约20,000口 · 烟油容量20ml · 1000mAh电池 · 2档功率调节 · Type-C充电",
+      "最大20,000回吸引可能 · リキッド容量20ml · 1000mAhバッテリー · 出力2段階調整 · Type-C充電"],
+   f:[{n:["아이스레드애플","Ice Red Apple","冰红苹果","アイスレッドアップル"],c:"#e5484d",in:[1]},
+      {n:["퓨어워터","Pure Water","纯净水","ピュアウォーター"],c:"#bfe8ff",in:[1]},
+      {n:["후르츠찹찹","Fruit Chopchop","Fruit Chopchop","Fruit Chopchop"],c:"#ff9a57",in:[1]},
+      {n:["아이스그린애플","Ice Green Apple","冰青苹果","アイスグリーンアップル"],c:"#7ed957",in:[1]},
+      {n:["아이스라임","Ice Lime","冰青柠","アイスライム"],c:"#9be15d",in:[1]},
+      {n:["오렌지밀키스","Orange Milkiss","Orange Milkiss","オレンジミルキス"],c:"#ffb347",in:[1]},
+      {n:["허니자몽티","Honey Grapefruit Tea","蜂蜜西柚茶","ハニーグレープフルーツティー"],c:"#ff7f6b",in:[1]}]},
+  {id:"dojorenewal", b:"도조 오팔", n:["도조 오팔 20000 리뉴얼 (1%)","Dojo Opal 20000 Renewal (1%)","Dojo Opal 20000 新版 (1%)","Dojo Opal 20000 リニューアル (1%)"], p:27000, c:"#a0305f", nic:[1], img:"img/a707ce744d46.webp",
+   tag:["리뉴얼","Renewal","新版","リニューアル"],
+   d:["20,000회 흡입 가능 · 액상 용량 20ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
+      "Up to 20,000 puffs · 20ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
+      "可抽约20,000口 · 烟油容量20ml · 1000mAh电池 · 2档功率调节 · Type-C充电",
+      "最大20,000回吸引可能 · リキッド容量20ml · 1000mAhバッテリー · 出力2段階調整 · Type-C充電"],
+   f:[{n:["아이스샤인머스켓","Ice Shine Muscat","冰阳光玫瑰葡萄","アイスシャインマスカット"],c:"#b6e36b",in:[1]},
+      {n:["아이스 레드 그레이프","Ice Red Grape","冰红葡萄","アイスレッドグレープ"],c:"#a0305f",in:[1]},
+      {n:["아이스 포카리","Ice Pocari","Ice Pocari","アイスポカリ"],c:"#8fd3ff",in:[1]},
+      {n:["허니 유자티","Honey Yuza Tea","蜂蜜柚子茶","ハニーゆず茶"],c:"#f2d94e",in:[1]},
+      {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#b5d96a",in:[1]}]},
+  {id:"nexau2", b:"넥사", n:["넥사 울트라2 40000 (1%)","NEXA ULTRA2 40000 (1%)","NEXA ULTRA2 40000 (1%)","NEXA ULTRA2 40000 (1%)"], p:30000, c:"#8b1e3f", nic:[1], img:"img/19bea14f2041.webp",
+   d:["40,000회 흡입 가능 · 액상 용량 25ml · 모드 변경 2가지 · 900mAh 배터리 · C타입 충전",
+      "Up to 40,000 puffs · 25ml e-liquid · 2 switchable modes · 900mAh battery · USB-C charging",
+      "可抽约40,000口 · 烟油容量25ml · 2种模式切换 · 900mAh电池 · Type-C充电",
+      "最大40,000回吸引可能 · リキッド容量25ml · モード切替2種類 · 900mAhバッテリー · Type-C充電"],
+   f:[{n:["스트로베리아이스","Strawberry Ice","草莓冰","ストロベリーアイス"],c:"#ff6b81",in:[1]},
+      {n:["마이애미 민트","Miami Mint","迈阿密薄荷","マイアミミント"],c:"#3ddbc4",in:[1]},
+      {n:["블랙체리","Black Cherry","黑樱桃","ブラックチェリー"],c:"#8b1e3f",in:[1]},
+      {n:["블루라즈아이스","Blue Razz Ice","蓝覆盆子冰","ブルーラズアイス"],c:"#3d8bff",in:[1]},
+      {n:["비피","BP","BP","BP"],c:"#8e6bd6",in:[1]},
+      {n:["샤워 애플아이스","Sour Apple Ice","酸苹果冰","サワーアップルアイス"],c:"#9be15d",in:[1]},
+      {n:["조지아 피치아이스","Georgia Peach Ice","佐治亚蜜桃冰","ジョージアピーチアイス"],c:"#ffb38a",in:[1]},
+      {n:["퍼킹팹","FCUKING FAB","FCUKING FAB","FCUKING FAB"],c:"#ff8fd0",in:[1]},
+      {n:["화이트구미","White Gummy","白色软糖","ホワイトグミ"],c:"#e8e2d0",in:[1]},
+      {n:["스트로베리망고","Strawberry Mango","草莓芒果","ストロベリーマンゴー"],c:"#ff9a57",in:[1]}]},
+  {id:"kumo45", b:"쿠모카시 레이어드바", n:["쿠모카시 레이어드바 45000 (0%)","Kumo Cassi Layered Bar 45000 (0%)","Kumo Cassi Layered Bar 45000 (0%)","Kumo Cassi Layered Bar 45000 (0%)"], p:24900, c:"#ffc2e0", nic:[0], det:DET_KUMO, img:"img/739f3586e79f.webp",
+   d:["45,000회 흡입 가능 · 액상 용량 25ml · 800mAh 배터리 · C타입 충전",
+      "Up to 45,000 puffs · 25ml e-liquid · 800mAh battery · USB-C charging",
+      "可抽约45,000口 · 烟油容量25ml · 800mAh电池 · Type-C充电",
+      "最大45,000回吸引可能 · リキッド容量25ml · 800mAhバッテリー · Type-C充電"],
+   f:[{n:["엔젤 스무디","Angel Smoothie","天使冰沙","エンジェルスムージー"],c:"#ffc2e0",in:[0]},
+      {n:["아카이 이치고","Akai Ichigo","Akai Ichigo","赤いいちご"],c:"#ff5d73",in:[0]},
+      {n:["아마이 모모","Amai Momo","Amai Momo","甘い桃"],c:"#ffb38a",in:[0]},
+      {n:["후루후루 파인","Furufuru Pine","Furufuru Pine","ふるふるパイン"],c:"#ffe14d",in:[0]},
+      {n:["토레토레 도링크","Toretore Dorinku","Toretore Dorinku","トレトレドリンク"],c:"#ff9a57",in:[0]},
+      {n:["쿄호 그레이프","Kyoho Grape","巨峰葡萄","巨峰グレープ"],c:"#7a3fb0",in:[0]},
+      {n:["아오이 소다","Aoi Soda","Aoi Soda","青いソーダ"],c:"#5fb8ff",in:[0]},
+      {n:["마지 메론","Mazi Melon","Mazi Melon","マジメロン"],c:"#b6e36b",in:[0]},
+      {n:["미도리 애플","Midori Apple","Midori Apple","緑アップル"],c:"#7ed957",in:[0]},
+      {n:["후와후와 블루베리","Fuwafuwa Buru-beri","Fuwafuwa Buru-beri","ふわふわブルーベリー"],c:"#4a63d9",in:[0]}]},
+  {id:"kumo50", b:"쿠모카시 레이어드바", n:["쿠모카시 레이어드바 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)"], p:34900, c:"#ff9ec4", nic:[1], det:DET_KUMO, img:"img/a963da5610cf.webp",
+   d:["50,000회 흡입 가능 · 액상 용량 30ml · 800mAh 배터리 · C타입 충전",
+      "Up to 50,000 puffs · 30ml e-liquid · 800mAh battery · USB-C charging",
+      "可抽约50,000口 · 烟油容量30ml · 800mAh电池 · Type-C充电",
+      "最大50,000回吸引可能 · リキッド容量30ml · 800mAhバッテリー · Type-C充電"],
+   f:[{n:["엔젤 스무디","Angel Smoothie","天使冰沙","エンジェルスムージー"],c:"#ffc2e0",in:[1]},
+      {n:["아카이 이치고","Akai Ichigo","Akai Ichigo","赤いいちご"],c:"#ff5d73",in:[1]},
+      {n:["아마이 모모","Amai Momo","Amai Momo","甘い桃"],c:"#ffb38a",in:[1]},
+      {n:["후루후루 파인","Furufuru Pine","Furufuru Pine","ふるふるパイン"],c:"#ffe14d",in:[1]},
+      {n:["토레토레 도링크","Toretore Dorinku","Toretore Dorinku","トレトレドリンク"],c:"#ff9a57",in:[1]},
+      {n:["쿄호 그레이프","Kyoho Grape","巨峰葡萄","巨峰グレープ"],c:"#7a3fb0",in:[1]},
+      {n:["아오이 소다","Aoi Soda","Aoi Soda","青いソーダ"],c:"#5fb8ff",in:[1]},
+      {n:["마지 메론","Mazi Melon","Mazi Melon","マジメロン"],c:"#b6e36b",in:[1]},
+      {n:["미도리 애플","Midori Apple","Midori Apple","緑アップル"],c:"#7ed957",in:[1]},
+      {n:["후와후와 블루베리","Fuwafuwa Buru-beri","Fuwafuwa Buru-beri","ふわふわブルーベリー"],c:"#4a63d9",in:[1]}]},
+  {id:"dragon1", b:"드래곤바", n:["드래곤바 50000 (1%)","Dragon Bar 50000 (1%)","Dragon Bar 50000 (1%)","Dragon Bar 50000 (1%)"], p:35000, c:"#e5484d", nic:[1], img:"img/8c8a97cadfc2.webp",
+   d:["50,000회 흡입 가능 · 액상 용량 30ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
+      "Up to 50,000 puffs · 30ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
+      "可抽约50,000口 · 烟油容量30ml · 1000mAh电池 · 2档功率调节 · Type-C充电",
+      "最大50,000回吸引可能 · リキッド容量30ml · 1000mAhバッテリー · 出力2段階調整 · Type-C充電"],
+   f:[{n:["스피아민트","Spearmint","留兰香薄荷","スペアミント"],c:"#3ddbc4",in:[1]},
+      {n:["아이스와인","Ice Wine","冰酒","アイスワイン"],c:"#b45fd1",in:[1]},
+      {n:["패션후르츠","Passion Fruit","百香果","パッションフルーツ"],c:"#ffb347",in:[1]},
+      {n:["애플알로에","Apple Aloe","苹果芦荟","アップルアロエ"],c:"#9be15d",in:[1]},
+      {n:["바나나우유","Banana Milk","香蕉牛奶","バナナミルク"],c:"#ffe9a8",in:[1]},
+      {n:["블루라즈","Bluerazz","蓝覆盆子","ブルーラズ"],c:"#3d8bff",in:[1]}]},
+  {id:"dragon0", b:"드래곤바", n:["드래곤바 50000 (0%)","Dragon Bar 50000 (0%)","Dragon Bar 50000 (0%)","Dragon Bar 50000 (0%)"], p:28900, c:"#f4a261", nic:[0], img:"img/ce32ed937ace.webp",
+   d:["50,000회 흡입 가능 · 액상 용량 30ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
+      "Up to 50,000 puffs · 30ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
+      "可抽约50,000口 · 烟油容量30ml · 1000mAh电池 · 2档功率调节 · Type-C充电",
+      "最大50,000回吸引可能 · リキッド容量30ml · 1000mAhバッテリー · 出力2段階調整 · Type-C充電"],
+   f:[{n:["애플알로에","Apple Aloe","苹果芦荟","アップルアロエ"],c:"#9be15d",in:[0]},
+      {n:["바나나우유","Banana Milk","香蕉牛奶","バナナミルク"],c:"#ffe9a8",in:[0]},
+      {n:["블루라즈","Bluerazz","蓝覆盆子","ブルーラズ"],c:"#3d8bff",in:[0]},
+      {n:["레드애플","Red Apple","红苹果","レッドアップル"],c:"#e5484d",in:[0]},
+      {n:["피치우롱티","Peach Oolong Tea","蜜桃乌龙茶","ピーチウーロン茶"],c:"#ffb38a",in:[0]},
+      {n:["아이스콜라","Ice Cola","冰可乐","アイスコーラ"],c:"#7a4a2b",in:[0]},
+      {n:["에너지드링크","Energy Drink","能量饮料","エナジードリンク"],c:"#ffd23d",in:[0]}]},
+  {id:"nasty1", b:"네스티", n:["네스티 클리어 30000 (1%)","Nasty Clear 30000 (1%)","Nasty Clear 30000 (1%)","Nasty Clear 30000 (1%)"], p:33400, c:"#6ec6ff", nic:[1], img:"img/4a239d7d8660.webp",
+   d:["30,000회 흡입 가능 · 액상 용량 18ml · 800mAh 배터리 · C타입 충전",
+      "Up to 30,000 puffs · 18ml e-liquid · 800mAh battery · USB-C charging",
+      "可抽约30,000口 · 烟油容量18ml · 800mAh电池 · Type-C充电",
+      "最大30,000回吸引可能 · リキッド容量18ml · 800mAhバッテリー · Type-C充電"],
+   f:[{n:["콜라아이스","Cola Ice","冰可乐","コーラアイス"],c:"#7a4a2b",in:[1]},
+      {n:["피치아이스","Peach Ice","冰蜜桃","ピーチアイス"],c:"#ffb38a",in:[1]},
+      {n:["레드자몽","Red Grapefruit","红西柚","レッドグレープフルーツ"],c:"#ff6b6b",in:[1]},
+      {n:["캐리비안망고","Caribbean Mango","加勒比芒果","カリビアンマンゴー"],c:"#ffc83d",in:[1]},
+      {n:["샤인머스켓","Shine Muscat","阳光玫瑰葡萄","シャインマスカット"],c:"#b6e36b",in:[1]},
+      {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#a58ad9",in:[1]},
+      {n:["그린애플","Green Apple","青苹果","グリーンアップル"],c:"#7ed957",in:[1]},
+      {n:["피즈사이다","Fizz Cider","气泡汽水","フィズサイダー"],c:"#d8f0ff",in:[1]},
+      {n:["더블슬로우블로우","Double Slow Blow","Double Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[1]},
+      {n:["아틱민트","Arctic Mint","北极薄荷","アークティックミント"],c:"#6ec6ff",in:[1]},
+      {n:["판타지파인애플","Fantasy Pineapple","幻想菠萝","ファンタジーパイナップル"],c:"#ffe14d",in:[1]}]},
+  {id:"nasty2", b:"네스티", n:["네스티 클리어 30000 (2%)","Nasty Clear 30000 (2%)","Nasty Clear 30000 (2%)","Nasty Clear 30000 (2%)"], p:33900, c:"#5b8def", nic:[2], img:"img/4a239d7d8660.webp",
+   d:["30,000회 흡입 가능 · 액상 용량 18ml · 800mAh 배터리 · C타입 충전",
+      "Up to 30,000 puffs · 18ml e-liquid · 800mAh battery · USB-C charging",
+      "可抽约30,000口 · 烟油容量18ml · 800mAh电池 · Type-C充电",
+      "最大30,000回吸引可能 · リキッド容量18ml · 800mAhバッテリー · Type-C充電"],
+   f:[{n:["콜라아이스","Cola Ice","冰可乐","コーラアイス"],c:"#7a4a2b",in:[2]},
+      {n:["피치아이스","Peach Ice","冰蜜桃","ピーチアイス"],c:"#ffb38a",in:[2]},
+      {n:["레드자몽","Red Grapefruit","红西柚","レッドグレープフルーツ"],c:"#ff6b6b",in:[2]},
+      {n:["캐리비안망고","Caribbean Mango","加勒比芒果","カリビアンマンゴー"],c:"#ffc83d",in:[2]},
+      {n:["샤인머스켓","Shine Muscat","阳光玫瑰葡萄","シャインマスカット"],c:"#b6e36b",in:[2]},
+      {n:["멜론머스크","Melon Musk","Melon Musk","メロンムスク"],c:"#c5e8a0",in:[2]},
+      {n:["그린애플","Green Apple","青苹果","グリーンアップル"],c:"#7ed957",in:[2]},
+      {n:["피즈사이다","Fizz Cider","气泡汽水","フィズサイダー"],c:"#d8f0ff",in:[2]},
+      {n:["더블슬로우블로우","Double Slow Blow","Double Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[2]},
+      {n:["아틱민트","Arctic Mint","北极薄荷","アークティックミント"],c:"#6ec6ff",in:[2]},
+      {n:["판타지파인애플","Fantasy Pineapple","幻想菠萝","ファンタジーパイナップル"],c:"#ffe14d",in:[2]}]},
+  {id:"nastyone0", b:"네스티", n:["네스티원 엔파드 40000 (0%)","Nasty One NPOD 40000 (0%)","Nasty One NPOD 40000 (0%)","Nasty One NPOD 40000 (0%)"], p:22500, c:"#ffb38a", nic:[0], det:DET_NASTY0, img:"img/30c4ab332302.webp",
+   d:["디바이스 별도 구매 필요 · 40,000회 흡입 가능 · 액상 용량 22ml",
+      "Device sold separately · Up to 40,000 puffs · 22ml e-liquid",
+      "需另购设备 · 可抽约40,000口 · 烟油容量22ml",
+      "デバイス別売り · 最大40,000回吸引可能 · リキッド容量22ml"],
+   f:[{n:["피치아이스","Peach Ice","冰蜜桃","ピーチアイス"],c:"#ffb38a",in:[0]},
+      {n:["레드자몽","Red Grapefruit","红西柚","レッドグレープフルーツ"],c:"#ff6b6b",in:[0]},
+      {n:["레몬민트","Lemon Mint","柠檬薄荷","レモンミント"],c:"#d8e86a",in:[0]},
+      {n:["콜라아이스","Cola Ice","冰可乐","コーラアイス"],c:"#7a4a2b",in:[0]},
+      {n:["유자 아이스","Yuzu Ice","冰柚子","ゆずアイス"],c:"#f2d94e",in:[0]},
+      {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#a58ad9",in:[0]},
+      {n:["더블슬로우블로우","Double Slow Blow","Double Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[0]},
+      {n:["아틱민트","Arctic Mint","北极薄荷","アークティックミント"],c:"#6ec6ff",in:[0]},
+      {n:["빔토불","Vimto Bull","Vimto Bull","ビムトブル"],c:"#8e2c6e",in:[0]},
+      {n:["VCT(바닐라커스타드토바코)","VCT (Vanilla Custard Tobacco)","VCT（香草奶油烟草）","VCT（バニラカスタードタバコ）"],c:"#c9a063",in:[0]}]},
+  {id:"nastyone2", b:"네스티", n:["네스티원 엔파드 40000 (2%)","Nasty One NPOD 40000 (2%)","Nasty One NPOD 40000 (2%)","Nasty One NPOD 40000 (2%)"], p:23900, c:"#f08fa8", nic:[2], det:DET_NASTY2, img:"img/4c695331b6da.webp",
+   d:["디바이스 별도 구매 필요 · 40,000회 흡입 가능 · 액상 용량 22ml",
+      "Device sold separately · Up to 40,000 puffs · 22ml e-liquid",
+      "需另购设备 · 可抽约40,000口 · 烟油容量22ml",
+      "デバイス別売り · 最大40,000回吸引可能 · リキッド容量22ml"],
+   f:[{n:["리치아이스","Lychee Ice","荔枝冰","ライチアイス"],c:"#f08fa8",in:[2]},
+      {n:["피치아이스","Peach Ice","冰蜜桃","ピーチアイス"],c:"#ffb38a",in:[2]},
+      {n:["레드자몽","Red Grapefruit","红西柚","レッドグレープフルーツ"],c:"#ff6b6b",in:[2]},
+      {n:["레몬민트","Lemon Mint","柠檬薄荷","レモンミント"],c:"#d8e86a",in:[2]},
+      {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#a58ad9",in:[2]},
+      {n:["더블슬로우블로우","Double Slow Blow","Double Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[2]},
+      {n:["애플레몬에이드","Apple Lemonade","苹果柠檬水","アップルレモネード"],c:"#b6e36b",in:[2]}]},
+  {id:"nastydevice", dev:1, b:"네스티", n:["네스티원 디바이스","Nasty One Device","Nasty One Device","Nasty One Device"], p:23400, c:"#9aa0a6", nic:[0,2], img:"img/6a2571c635f3.webp",
+   tag:["디바이스","Device","设备","デバイス"],
+   d:["네스티원 엔파드를 사용하기 위한 디바이스 · 팟(0%, 2%)은 따로 구매",
+      "Device for Nasty One NPOD · Pods (0%, 2%) sold separately",
+      "Nasty One NPOD 使用的设备 · 烟弹(0%、2%)另购",
+      "Nasty One NPOD用デバイス · ポッド(0%・2%)は別売り"],
+   f:[{n:["디바이스","Device","设备","デバイス"],c:"#9aa0a6",in:[0,2]}]},
+  {id:"malone", b:"말론바", n:["말론바 35000 (0%)","Malone Bar 35000 (0%)","Malone Bar 35000 (0%)","Malone Bar 35000 (0%)"], p:28000, c:"#f08fa8", nic:[0], img:"img/f8b76d747349.webp",
+   d:["35,000회 흡입 가능 · 액상 용량 22ml · 650mAh 배터리 · 3단계 출력 조절 · C타입 충전",
+      "Up to 35,000 puffs · 22ml e-liquid · 650mAh battery · 3 power levels · USB-C charging",
+      "可抽约35,000口 · 烟油容量22ml · 650mAh电池 · 3档功率调节 · Type-C充电",
+      "最大35,000回吸引可能 · リキッド容量22ml · 650mAhバッテリー · 出力3段階調整 · Type-C充電"],
+   f:[{n:["애플미스트","Apple Mist","苹果薄雾","アップルミスト"],c:"#9be15d",in:[0]},
+      {n:["리치","Lychee","荔枝","ライチ"],c:"#f08fa8",in:[0]},
+      {n:["스피어민트","Spearmint","留兰香薄荷","スペアミント"],c:"#3ddbc4",in:[0]},
+      {n:["콜라","Cola","可乐","コーラ"],c:"#7a4a2b",in:[0]},
+      {n:["샤인머스켓","Muscat","阳光玫瑰葡萄","マスカット"],c:"#b6e36b",in:[0]},
+      {n:["피치","Peach","蜜桃","ピーチ"],c:"#ffb38a",in:[0]},
+      {n:["블루베리","Blueberry","蓝莓","ブルーベリー"],c:"#4a63d9",in:[0]},
+      {n:["멜론","Melon","哈密瓜","メロン"],c:"#c5e8a0",in:[0]}]},
+  {id:"malonesp", b:"말론바", n:["말론바 스페셜 35000 (0%)","Malone Bar Special 35000 (0%)","Malone Bar Special 35000 (0%)","Malone Bar Special 35000 (0%)"], p:30000, c:"#c9a063", nic:[0], img:"img/225049edd363.webp",
+   d:["35,000회 흡입 가능 · 액상 용량 22ml · 650mAh 배터리 · 3단계 출력 조절 · C타입 충전",
+      "Up to 35,000 puffs · 22ml e-liquid · 650mAh battery · 3 power levels · USB-C charging",
+      "可抽约35,000口 · 烟油容量22ml · 650mAh电池 · 3档功率调节 · Type-C充电",
+      "最大35,000回吸引可能 · リキッド容量22ml · 650mAhバッテリー · 出力3段階調整 · Type-C充電"],
+   f:[{n:["피치우롱티","Peach Oolong Tea","蜜桃乌龙茶","ピーチウーロン茶"],c:"#ffb38a",in:[0]},
+      {n:["로즈티","Rose Tea","玫瑰茶","ローズティー"],c:"#f4a3b8",in:[0]},
+      {n:["키위","Kiwi","猕猴桃","キウイ"],c:"#9bc53d",in:[0]},
+      {n:["스트로베리요거트","Strawberry Yogurt","草莓酸奶","ストロベリーヨーグルト"],c:"#ff8fa3",in:[0]},
+      {n:["자스민 그린티","Jasmine Green Tea","茉莉绿茶","ジャスミン緑茶"],c:"#a8d08d",in:[0]}]},
+  {id:"kaorin0", b:"카오린", n:["카오린팟 (0%)","Kaorin Pod (0%)","Kaorin Pod (0%)","Kaorin Pod (0%)"], p:19000, c:"#9bc53d", nic:[0], img:"img/7212e97c54fa.webp",
+   d:["디바이스 별도 구매 필요",
+      "Device sold separately",
+      "需另购设备",
+      "デバイス別売り"],
+   f:[{n:["자몽허니티","Grapefruit Honey Tea","西柚蜂蜜茶","グレープフルーツハニーティー"],c:"#ff7f6b",in:[0]},
+      {n:["에너지드링크","Energy Drink","能量饮料","エナジードリンク"],c:"#ffd23d",in:[0]},
+      {n:["콜라","Cola","可乐","コーラ"],c:"#7a4a2b",in:[0]},
+      {n:["레몬라임","Lemon Lime","柠檬青柠","レモンライム"],c:"#c8e65a",in:[0]},
+      {n:["리치","Lychee","荔枝","ライチ"],c:"#f08fa8",in:[0]},
+      {n:["멜론","Melon","哈密瓜","メロン"],c:"#c5e8a0",in:[0]},
+      {n:["말차라떼","Matcha Latte","抹茶拿铁","抹茶ラテ"],c:"#9bc53d",in:[0]},
+      {n:["멘솔","Menthol","薄荷醇","メンソール"],c:"#6ec6ff",in:[0]},
+      {n:["리치요거트","Lychee Yogurt","荔枝酸奶","ライチヨーグルト"],c:"#f6b3c4",in:[0]},
+      {n:["애플사와","Apple Sour","苹果酸味","アップルサワー"],c:"#a8d65c",in:[0]},
+      {n:["패션후르츠","Passion Fruit","百香果","パッションフルーツ"],c:"#ffb02e",in:[0]}]},
+  {id:"kaorin1", b:"카오린", n:["카오린팟 (1%)","Kaorin Pod (1%)","Kaorin Pod (1%)","Kaorin Pod (1%)"], p:19000, c:"#8fbf6a", nic:[1], img:"img/7212e97c54fa.webp",
+   d:["디바이스 별도 구매 필요",
+      "Device sold separately",
+      "需另购设备",
+      "デバイス別売り"],
+   f:[{n:["프렌치요거트","French Yogurt","法式酸奶","フレンチヨーグルト"],c:"#f5e6c8",in:[1]},
+      {n:["히비 자허블","Hibi Jaheoble","Hibi Jaheoble","Hibi Jaheoble"],c:"#c0398f",in:[1]},
+      {n:["유키말차","Yuki Matcha","Yuki Matcha","ユキ抹茶"],c:"#8fbf6a",in:[1]}]},
+  {id:"kaorindevice", dev:1, b:"카오린", n:["카오린 디바이스","Kaorin Device","Kaorin Device","Kaorin Device"], p:13000, c:"#2b2b2b", nic:[0,1], img:"img/50e4f30f647a.webp",
+   tag:["디바이스","Device","设备","デバイス"],
+   d:["카오린팟을 사용하기 위한 디바이스 · 팟(0%, 1%)은 따로 구매",
+      "Device for Kaorin Pod · Pods (0%, 1%) sold separately",
+      "Kaorin Pod 使用的设备 · 烟弹(0%、1%)另购",
+      "Kaorin Pod用デバイス · ポッド(0%・1%)は別売り"],
+   f:[{n:["블랙","Black","黑色","ブラック"],c:"#2b2b2b",in:[0,1]},
+      {n:["그린","Green","绿色","グリーン"],c:"#3fbf7f",in:[0,1]},
+      {n:["퍼플","Purple","紫色","パープル"],c:"#8a4fd1",in:[0,1]},
+      {n:["블루","Blue","蓝色","ブルー"],c:"#3d8bff",in:[0,1]}]},
+  {id:"luffbar", b:"러프바", n:["러프바 60000 (0%)","Luffbar 60000 (0%)","Luffbar 60000 (0%)","Luffbar 60000 (0%)"], p:34900, c:"#8a4fd1", nic:[0], img:"img/f8c90ea90339.webp",
+   d:["60,000회 흡입 가능 · 650mAh 배터리 · C타입 충전",
+      "Up to 60,000 puffs · 650mAh battery · USB-C charging",
+      "可抽约60,000口 · 650mAh电池 · Type-C充电",
+      "最大60,000回吸引可能 · 650mAhバッテリー · Type-C充電"],
+   f:[{n:["그레이프아이스","Grape Ice","冰葡萄","グレープアイス"],c:"#8a4fd1",in:[0]},
+      {n:["피치망고","Peach Mango","蜜桃芒果","ピーチマンゴー"],c:"#f2994a",in:[0]},
+      {n:["알레스카","Alaska","阿拉斯加","アラスカ"],c:"#6ec6ff",in:[0]},
+      {n:["스트로베리 워터멜론","Strawberry Watermelon","草莓西瓜","ストロベリーウォーターメロン"],c:"#ff6b81",in:[0]},
+      {n:["레몬아이스","Lemon Ice","冰柠檬","レモンアイス"],c:"#f2d94e",in:[0]}]},
+  {id:"malonedev", mod:1, dev:1, b:"말론", n:["말론 MALONE","Malone","Malone","Malone"], p:72000, c:"#2b2b2b", nic:[0], img:"img/25f764459d29.webp",
+   d:["배터리 2000mAh · USB-C 충전 · 15W–35W 출력 조절 · 팟 0.4Ω / 0.6Ω · 팟 용량 5ml",
+      "2000mAh battery · USB-C charging · 15W–35W adjustable output · 0.4Ω / 0.6Ω pods · 5ml pod capacity",
+      "2000mAh电池 · USB-C充电 · 15W–35W功率可调 · 烟弹0.4Ω / 0.6Ω · 烟弹容量5ml",
+      "バッテリー2000mAh · USB-C充電 · 15W–35W出力調整 · ポッド0.4Ω / 0.6Ω · ポッド容量5ml"],
+   f:[{n:["블랙","Black","黑色","ブラック"],c:"#2b2b2b",in:[0]},
+      {n:["건메탈","Gunmetal","枪灰色","ガンメタル"],c:"#6b6b6b",in:[0]},
+      {n:["실버","Silver","银色","シルバー"],c:"#b8b8b8",in:[0]}]},
+  {id:"malonegon", mod:1, dev:1, b:"말론", n:["말론 곤룡포 한정판","Malone Gonryongpo Limited Edition","Malone 衮龙袍 限量版","Malone 袞龍袍 限定版"], p:84000, c:"#1c1c24", nic:[0], img:"img/4970af10e6c8.webp",
+   tag:["한정판","Limited","限量版","限定版"],
+   d:["배터리 2000mAh · USB-C 충전 · 15W–35W 출력 조절 · 팟 0.4Ω / 0.6Ω · 팟 용량 5ml · 기기 구매 시 케이스 증정",
+      "2000mAh battery · USB-C charging · 15W–35W adjustable output · 0.4Ω / 0.6Ω pods · 5ml pod capacity · Free case with device purchase",
+      "2000mAh电池 · USB-C充电 · 15W–35W功率可调 · 烟弹0.4Ω / 0.6Ω · 烟弹容量5ml · 购买设备赠送保护套",
+      "バッテリー2000mAh · USB-C充電 · 15W–35W出力調整 · ポッド0.4Ω / 0.6Ω · ポッド容量5ml · 本体ご購入でケース進呈"],
+   f:[{n:["곤룡포 한정판","Gonryongpo Limited","衮龙袍 限量版","袞龍袍 限定版"],c:"#1c1c24",in:[0]}]},
+  {id:"dooms", mod:1, dev:1, b:"둠스", n:["둠스 DOOMS","DOOMS","DOOMS","DOOMS"], p:50000, c:"#2b2b2b", nic:[0], img:"img/bbff21354522.webp",
+   d:["배터리 2000mAh · USB-C 충전 · 팟 0.4Ω / 0.6Ω · 팟 용량 4.7ml",
+      "2000mAh battery · USB-C charging · 0.4Ω / 0.6Ω pods · 4.7ml pod capacity",
+      "2000mAh电池 · USB-C充电 · 烟弹0.4Ω / 0.6Ω · 烟弹容量4.7ml",
+      "バッテリー2000mAh · USB-C充電 · ポッド0.4Ω / 0.6Ω · ポッド容量4.7ml"],
+   f:[{n:["블랙","Black","黑色","ブラック"],c:"#2b2b2b",in:[0]},
+      {n:["화이트","White","白色","ホワイト"],c:"#f2f2f2",in:[0]},
+      {n:["실버","Silver","银色","シルバー"],c:"#b8b8b8",in:[0]}]},
+  {id:"jellomax", mod:1, dev:1, b:"젤로", n:["젤로맥스 JELLO MAX","JELLO MAX","JELLO MAX","JELLO MAX"], p:65000, c:"#c0c0c0", nic:[0], img:"img/ee4bcfdee9a5.webp",
+   d:["배터리 1900mAh · USB-C 충전 · 팟 0.6Ω / 1.0Ω · 팟 용량 4ml / 5ml",
+      "1900mAh battery · USB-C charging · 0.6Ω / 1.0Ω pods · 4ml / 5ml pod capacity",
+      "1900mAh电池 · USB-C充电 · 烟弹0.6Ω / 1.0Ω · 烟弹容量4ml / 5ml",
+      "バッテリー1900mAh · USB-C充電 · ポッド0.6Ω / 1.0Ω · ポッド容量4ml / 5ml"],
+   f:[{n:["블랙","Black","黑色","ブラック"],c:"#2b2b2b",in:[0]},
+      {n:["그레이","Gray","灰色","グレー"],c:"#6b6560",in:[0]},
+      {n:["실버","Silver","银色","シルバー"],c:"#c0c0c0",in:[0]},
+      {n:["티파니","Tiffany","蒂芙尼蓝","ティファニー"],c:"#6fc9bd",in:[0]},
+      {n:["바이올렛","Violet","紫罗兰","バイオレット"],c:"#b56fb0",in:[0]},
+      {n:["블라썸","Blossom","樱花粉","ブロッサム"],c:"#d9776c",in:[0]}]},
+];
+/* ================================= */
+
+var LANGS = [["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"]];
+var S = {
+ ko:{tabDev:"액상 충전형 전자담배",devSub:"액상을 직접 채워 쓰는 충전식 기기예요.",stT:"매장문의",stS:"이 농도는 매장으로 직접 문의해 주세요.",detT:"상세 설명",h1:"니코틴 농도를 골라주세요",sub:"농도를 고르면 제품이 나오고, 제품을 누르면 맛과 재고를 볼 수 있어요.",notice:"재고는 실시간과 약간 다를 수 있어요. 주문 전에 아래 버튼으로 한 번 더 확인해 주세요.",tabAll:"일회용 전자담배 전체",colr:"색상",ad:"담기",opt:"상품",cartT:"주문 문의 목록",cartN:"담은 제품 {n}개",cartEmpty:"담은 제품이 없어요.",tot:"합계",send:"카카오톡으로 보내기",sendNote:"누르면 목록이 복사되고 카카오톡이 열려요. 채팅창에 붙여넣기 해서 보내주세요.",copied:"복사됐어요! 카톡 채팅창에 붙여넣기 해주세요.",noShip:"이 농도는 택배가 불가해요. 매장 방문으로만 구매할 수 있어요.",rm:"삭제",ord:"주문이 확정된 것이 아니에요. 사장님이 목록을 확인한 뒤 연락드려요.",pv:"보낼 내용",clear:"모두 비우기",tabHigh:"고농도",askp:"가격 문의",nicw:"니코틴",pc:"제품 {n}개",fc:"재고 있는 맛 {a}/{b}",fl:"맛 목록",nicl:"니코틴 농도",b1:"← 농도 선택",b2:"← 제품 목록",all:"전체",only:"재고 있는 것만 보기",kakao:"카카오톡 문의",tel:"전화",inS:"재고 있음",outS:"품절",empty:"조건에 맞는 항목이 없어요.",stamp:"재고 기준일",gt:"만 19세 이상인가요?",gp:"이 페이지는 성인만 볼 수 있어요.",yes:"네, 만 19세 이상입니다",no:"아니요",blocked:"미성년자는 이용할 수 없어요.",title:"무무베이프 MUMUVAPE · 라인업"},
+ en:{tabDev:"Refillable e-cigs",devSub:"Rechargeable devices you fill with your own e-liquid.",stT:"Store inquiry",stS:"Please ask us in store about this strength.",detT:"Details",h1:"Choose nicotine strength",sub:"Pick a strength to see products. Tap a product to see flavors and stock.",notice:"Stock may differ slightly from real time. Please confirm with us using the buttons below before ordering.",tabAll:"All disposables",colr:"Color",ad:"Add",opt:"Item",cartT:"Order inquiry list",cartN:"{n} items added",cartEmpty:"Nothing added yet.",tot:"Total",send:"Send via KakaoTalk",sendNote:"Tap to copy the list and open KakaoTalk. Paste it into the chat and send.",copied:"Copied! Paste it into the KakaoTalk chat.",noShip:"This strength cannot be shipped. Available in-store only.",rm:"Remove",ord:"This is not a confirmed order. The shop will check the list and contact you.",pv:"Message to send",clear:"Clear all",tabHigh:"High nicotine",askp:"Ask for price",nicw:"Nicotine",pc:"{n} products",fc:"Flavors in stock {a}/{b}",fl:"Flavors",nicl:"Nicotine strength",b1:"← Strengths",b2:"← Products",all:"All",only:"In stock only",kakao:"Ask on KakaoTalk",tel:"Call",inS:"In stock",outS:"Sold out",empty:"Nothing matches.",stamp:"Stock as of",gt:"Are you 19 or older?",gp:"This page is for adults only.",yes:"Yes, I'm 19 or older",no:"No",blocked:"Minors cannot use this page.",title:"MUMUVAPE · Lineup & Stock"},
+ zh:{tabDev:"可填充烟油电子烟",devSub:"可自行填充烟油的充电式设备。",stT:"请到店咨询",stS:"该浓度请直接到店咨询。",detT:"商品详情",h1:"请选择尼古丁浓度",sub:"选择浓度查看产品，点击产品可查看口味和库存。",notice:"库存可能与实时情况略有差异，下单前请通过下方按钮再次确认。",tabAll:"一次性电子烟全部",colr:"颜色",ad:"加入",opt:"商品",cartT:"咨询清单",cartN:"已添加{n}件",cartEmpty:"还没有添加商品。",tot:"合计",send:"通过KakaoTalk发送",sendNote:"点击后将复制清单并打开KakaoTalk，请粘贴到聊天窗口发送。",copied:"已复制！请粘贴到KakaoTalk聊天窗口。",noShip:"该浓度不支持快递，仅限到店购买。",rm:"删除",ord:"这不是确认订单，店家确认清单后会联系您。",pv:"发送内容",clear:"全部清空",tabHigh:"高浓度",askp:"价格咨询",nicw:"尼古丁",pc:"{n}款产品",fc:"有货口味 {a}/{b}",fl:"口味列表",nicl:"尼古丁浓度",b1:"← 选择浓度",b2:"← 产品列表",all:"全部",only:"仅显示有货",kakao:"KakaoTalk 咨询",tel:"电话",inS:"有货",outS:"售罄",empty:"没有符合条件的项目。",stamp:"库存更新日",gt:"您已年满19周岁吗？",gp:"本页面仅限成年人浏览。",yes:"是，我已满19周岁",no:"否",blocked:"未成年人无法使用本页面。",title:"MUMUVAPE · 产品阵容与库存"},
+ ja:{tabDev:"リキッド充填式",devSub:"リキッドを自分で入れて使う充電式デバイスです。",stT:"店舗にお問い合わせ",stS:"この濃度は店舗に直接お問い合わせください。",detT:"詳細説明",h1:"ニコチン濃度を選んでください",sub:"濃度を選ぶと製品が表示されます。製品をタップするとフレーバーと在庫を確認できます。",notice:"在庫はリアルタイムと多少異なる場合があります。ご注文前に下のボタンでご確認ください。",tabAll:"使い捨て電子タバコ すべて",colr:"カラー",ad:"追加",opt:"商品",cartT:"お問い合わせリスト",cartN:"{n}点追加済み",cartEmpty:"まだ追加されていません。",tot:"合計",send:"KakaoTalkで送る",sendNote:"タップするとリストがコピーされKakaoTalkが開きます。チャットに貼り付けて送信してください。",copied:"コピーしました！KakaoTalkのチャットに貼り付けてください。",noShip:"この濃度は配送できません。店舗でのみご購入いただけます。",rm:"削除",ord:"これは注文確定ではありません。店舗がリストを確認してご連絡します。",pv:"送信内容",clear:"すべてクリア",tabHigh:"高濃度",askp:"価格はお問い合わせください",nicw:"ニコチン",pc:"{n}製品",fc:"在庫ありフレーバー {a}/{b}",fl:"フレーバー一覧",nicl:"ニコチン濃度",b1:"← 濃度選択",b2:"← 製品一覧",all:"すべて",only:"在庫ありのみ表示",kakao:"KakaoTalkで問い合わせ",tel:"電話",inS:"在庫あり",outS:"売り切れ",empty:"該当する項目がありません。",stamp:"在庫更新日",gt:"19歳以上ですか？",gp:"このページは成人のみご覧いただけます。",yes:"はい、19歳以上です",no:"いいえ",blocked:"未成年の方はご利用いただけません。",title:"MUMUVAPE · ラインナップ・在庫"}
+};
+var LI = {ko:0,en:1,zh:2,ja:3};
+var lang = "en";
+try { lang = localStorage.getItem("lang") || ""; } catch(e){}
+if(!S[lang]){
+  var nl = (navigator.language || "en").slice(0,2).toLowerCase();
+  lang = S[nl] ? nl : "en";
+}
+var ALL = "__all";
+var state = {brand:ALL, only:false, cat:"all", nic:null};
+var lastKey = null;
+var $ = function(id){return document.getElementById(id)};
+var MAS = document.querySelector(".head img").src;
+function T(k){ return S[lang][k]; }
+var NICP = {1:0, 0:1, 2:2, 3:3, 5:4};
+(function(){
+  var ko = new Intl.Collator("ko");
+  function base(p){ return p.n[0].replace(/\([^)]*\)/g, "").replace(/\d+/g, "").replace(/\s+/g, " ").trim(); }
+  function np(p){ return Math.min.apply(null, p.nic.map(function(n){ return NICP[n] == null ? 9 : NICP[n]; })); }
+  var PRI = ["dojo","dojorenewal","dragon1","dragon0","iceking","yjedition","kopopizy","kumo50","kumo45","puffmiflora"];
+  function pr(p){ var i = PRI.indexOf(p.id); return i < 0 ? 100 : i; }
+  PRODUCTS.slice().sort(function(a, b){ return pr(a) - pr(b) || ko.compare(base(a), base(b)) || np(a) - np(b) || (a.id < b.id ? -1 : 1); })
+    .forEach(function(p, i){ p.o = i; });
+})();
+function cmp(a, b){ try { return new Intl.Collator(lang, {numeric:true}).compare(a, b); } catch(e){ return a < b ? -1 : a > b ? 1 : 0; } }
+function pick(o){ return o[lang] || o.ko; }
+function bname(b){ return (lang !== "ko" && BR[b] && BR[b][lang]) || b; }
+function price(n){ if(!n) return T("askp"); return lang === "ko" ? n.toLocaleString("ko-KR") + "원" : "₩" + n.toLocaleString("en-US"); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function findP(id){ return PRODUCTS.filter(function(p){return p.id === id})[0]; }
+function inStock(f, n){ return f.in.indexOf(n) >= 0; }
+
+function photo(p, n){
+  var d = el("div", "ph"); d.style.setProperty("--pc", p.c);
+  var i = document.createElement("img");
+  var src = (p.imgs && n != null && p.imgs[n]) || p.img;
+  if(src){ i.src = src; i.alt = p.n[LI[lang]]; }
+  else { i.src = MAS; i.alt = ""; i.className = "mas"; }
+  d.appendChild(i);
+  if(p.tag){ d.appendChild(el("span", "badge", p.tag[LI[lang]])); }
+  return d;
+}
+
+function renderLangs(){
+  document.querySelectorAll(".langbar").forEach(function(bar){
+    bar.innerHTML = "";
+    LANGS.forEach(function(l){
+      var b = el("button", "", l[1]); b.setAttribute("aria-pressed", String(lang === l[0])); b.lang = l[0];
+      b.onclick = function(){ lang = l[0]; try { localStorage.setItem("lang", lang); } catch(e){} renderAll(); };
+      bar.appendChild(b);
+    });
+  });
+}
+function renderStatic(){
+  document.documentElement.lang = lang;
+  document.title = T("title");
+  document.querySelectorAll("[data-i]").forEach(function(e){ e.textContent = T(e.getAttribute("data-i")); });
+  $("tel").textContent = "📞 " + SHOP.tel;
+  $("stamp").textContent = T("stamp") + " " + SHOP.updated;
+}
+
+var HIGH = [3,5];
+function scope(){ return state.cat === "high" ? HIGH : NICS; }
+function tabs(v){
+  var w = el("div", "tabs");
+  [["menu","#home",T("tabAll")],["device","#device",T("tabDev")],["guide","#guide",(GD[lang] || GD.ko).tab]].forEach(function(x){
+    var a = el("a", "tab", x[2]); a.href = x[1]; a.setAttribute("aria-current", String(state.page === x[0])); w.appendChild(a);
+  });
+  v.appendChild(w);
+}
+
+function viewList(v){
+  tabs(v);
+  if(state.cat === "all"){
+    var pr = el("div", "promos");
+    PROMOS.forEach(function(p){
+      var e = el("div", "promo " + p.k); e.appendChild(el("b", "", pick(p.t))); e.appendChild(el("span", "", pick(p.d))); pr.appendChild(e);
+    });
+    v.appendChild(pr);
+  }
+  v.appendChild(el("p", "notice", T("notice")));
+  var sc = scope();
+  if(state.nic !== null && sc.indexOf(state.nic) < 0) state.nic = null;
+  v.appendChild(el("p", "fl", T("nicl")));
+  var nch = el("div", "chips");
+  [null].concat(sc).forEach(function(k){
+    var c = el("button", "chip", k === null ? T("all") : k + "%"); c.setAttribute("aria-pressed", String(state.nic === k));
+    c.onclick = function(){ state.nic = k; route(); }; nch.appendChild(c);
+  });
+  v.appendChild(nch);
+  if(NOSHIP.indexOf(state.nic) >= 0){
+    var si = el("div", "stinq"); si.appendChild(el("b", "", T("stT"))); si.appendChild(el("span", "", T("stS"))); v.appendChild(si);
+    return;
+  }
+
+  var prods = PRODUCTS.filter(function(p){
+    if(p.mod) return false;
+    return state.nic === null ? p.nic.some(function(n){ return sc.indexOf(n) >= 0; }) : p.nic.indexOf(state.nic) >= 0;
+  });
+  var seen = {}, keys = [ALL];
+  prods.forEach(function(p){ if(!seen[p.b]){ seen[p.b] = 1; keys.push(p.b); } });
+  var bo = {}; prods.forEach(function(p){ if(bo[p.b] == null || p.o < bo[p.b]) bo[p.b] = p.o; });
+  keys = [ALL].concat(keys.slice(1).sort(function(a, b){ return bo[a] - bo[b]; }));
+  if(keys.indexOf(state.brand) < 0) state.brand = ALL;
+  if(keys.length > 2){
+    var ch = el("div", "chips");
+    keys.forEach(function(k){
+      var c = el("button", "chip", k === ALL ? T("all") : bname(k)); c.setAttribute("aria-pressed", String(state.brand === k));
+      c.onclick = function(){ state.brand = k; route(); }; ch.appendChild(c);
+    });
+    v.appendChild(ch);
+  }
+  var shown = prods.filter(function(p){ return state.brand === ALL || p.b === state.brand; })
+  shown.sort(function(a, b){ return a.o - b.o; });
+  if(!shown.length){ v.appendChild(el("div", "empty", T("empty"))); return; }
+  var g = el("div", "grid");
+  shown.forEach(function(p){
+    var ns = state.nic === null ? p.nic.filter(function(n){ return sc.indexOf(n) >= 0; }) : [state.nic];
+    var a = el("a", "card"); a.href = "#p-" + p.id + "-" + ns[0];
+    a.appendChild(photo(p, ns[0]));
+    var ci = el("div", "ci");
+    ci.appendChild(el("div", "cb", bname(p.b)));
+    ci.appendChild(el("div", "cn", p.n[LI[lang]]));
+    ci.appendChild(el("div", "cp", price(p.p)));
+    var have = p.f.filter(function(f){ return ns.some(function(n){ return inStock(f, n); }); }).length;
+    ci.appendChild(el("div", "cs", p.dev ? T("inS") : T("fc").replace("{a}", have).replace("{b}", p.f.length)));
+    a.appendChild(ci); g.appendChild(a);
+  });
+  v.appendChild(g);
+}
+
+var POSTER = {ko:"img/a8b9b0fff6a4.webp",en:"img/d0b9aae793a6.webp",zh:"img/f837ab4f497b.webp",ja:"img/f83cc6803ad8.webp"};
+function viewDevices(v){
+  tabs(v);
+  var po = document.createElement("img"); po.src = POSTER[lang] || POSTER.ko; po.className = "detimg"; po.alt = "cost comparison"; po.style.marginTop = "0"; v.appendChild(po);
+  var gb = el("a", "stinq", {ko:"처음이세요? 사용법 보기 →",en:"First time? See how to use →",zh:"新手？查看使用方法 →",ja:"はじめての方へ 使い方を見る →"}[lang] || "→");
+  gb.href = "#guide"; gb.style.cssText = "display:block;text-align:center;font-weight:700;text-decoration:none;color:inherit;margin:12px 0";
+  v.appendChild(gb);
+  v.appendChild(el("p", "notice", T("devSub")));
+  var list = PRODUCTS.filter(function(p){ return p.mod; }).sort(function(a, b){ return a.o - b.o; });
+  var g = el("div", "grid");
+  list.forEach(function(p){
+    var a = el("a", "card"); a.href = "#p-" + p.id + "-" + p.nic[0];
+    a.appendChild(photo(p, p.nic[0]));
+    var ci = el("div", "ci");
+    ci.appendChild(el("div", "cb", bname(p.b)));
+    ci.appendChild(el("div", "cn", p.n[LI[lang]]));
+    ci.appendChild(el("div", "cp", price(p.p)));
+    ci.appendChild(el("div", "cs", p.f.map(function(f){ return f.n[LI[lang]]; }).join(" · ")));
+    a.appendChild(ci); g.appendChild(a);
+  });
+  v.appendChild(g);
+}
+
+function detail(v, p){
+  if(!p.det) return;
+  v.appendChild(el("div", "h3", T("detT")));
+  var im = document.createElement("img"); im.src = (typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko); im.className = "detimg"; im.loading = "lazy"; im.alt = p.n[LI[lang]];
+  v.appendChild(im);
+}
+function viewDetail(v, p, n){
+  var b = el("a", "back", T("b2")); b.href = p.mod ? "#device" : (state.cat === "high" ? "#high" : "#home"); v.appendChild(b);
+  var dt = el("div", "dt"); dt.appendChild(photo(p, n));
+  var tx = el("div", "tx");
+  tx.appendChild(el("div", "cb", bname(p.b)));
+  tx.appendChild(el("h1", "", p.n[LI[lang]]));
+  tx.appendChild(el("div", "cp", price(p.p)));
+  var dd = p.d[LI[lang]];
+  if(dd.indexOf(" · ") > 0){
+    var ul = el("ul", "spec");
+    dd.split(" · ").forEach(function(s){ ul.appendChild(el("li", "", s)); });
+    tx.appendChild(ul);
+  } else { tx.appendChild(el("p", "d", dd)); }
+  dt.appendChild(tx); v.appendChild(dt);
+
+  if(!p.mod){
+  v.appendChild(el("div", "h3", T("nicl")));
+  var ch = el("div", "chips");
+  p.nic.forEach(function(k){
+    var c = el("button", "chip", k + "%"); c.setAttribute("aria-pressed", String(k === n));
+    c.onclick = function(){ location.hash = "p-" + p.id + "-" + k; }; ch.appendChild(c);
+  });
+  v.appendChild(ch);
+  }
+  var ship = NOSHIP.indexOf(n) < 0;
+  if(!ship) v.appendChild(el("div", "noship", T("noShip")));
+
+  v.appendChild(el("div", "h3", T(p.dev ? (p.f.length > 1 ? "colr" : "opt") : "fl")));
+  var tg = el("button", "toggle"); tg.setAttribute("aria-pressed", String(state.only));
+  var bx = el("span", "box", state.only ? "✓" : ""); bx.setAttribute("aria-hidden", "true");
+  tg.appendChild(bx); tg.appendChild(el("span", "", T("only")));
+  tg.onclick = function(){ state.only = !state.only; route(); };
+  v.appendChild(tg);
+
+  var fl = p.f.filter(function(f){ return !state.only || inStock(f, n); })
+  fl.sort(function(a, b){ return cmp(a.n[LI[lang]], b.n[LI[lang]]); });
+  if(!fl.length){ v.appendChild(el("div", "empty", T("empty"))); detail(v, p); return; }
+  var list = el("div", "list"); list.style.marginTop = "10px";
+  fl.forEach(function(f){
+    var s = inStock(f, n);
+    var r = el("div", "row" + (s ? "" : " out"));
+    r.style.gridTemplateColumns = "12px 1fr auto";
+    var d = el("span", "dot"); d.style.background = f.c; if(!s) d.style.opacity = ".35";
+    r.appendChild(d); r.appendChild(el("span", "name", f.n[LI[lang]]));
+    var rr = el("span", "rr");
+    rr.appendChild(el("span", "tag " + (s ? "in" : "out"), s ? T("inS") : T("outS")));
+    if(s && ship){ var cb = el("span", "stp"); drawCtl(cb, p, p.dev ? 0 : n, p.f.indexOf(f)); rr.appendChild(cb); }
+    r.appendChild(rr);
+    list.appendChild(r);
+  });
+  v.appendChild(list);
+  detail(v, p);
+}
+
+/* ===== 처음이세요? 안내 ===== */
+var GD = {
+ko:{tab:"처음이세요?",h:"처음이세요? 편하게 읽어보세요",s:"매장에 들어오기 전에 미리 볼 수 있는 안내예요. 궁금한 건 카카오톡이나 전화로 편하게 물어보세요.",
+ h1:"종류는 크게 세 가지예요",types:[["일회용","액상이 들어 있는 제품이에요. 충전해서 쓰다가 다 쓰면 새 제품으로 바꿔요."],["팟","기기에 끼워 쓰는 액상 카트리지예요. 다 쓰면 팟만 바꿔요."],["기기","팟을 끼워 쓰는 본체예요. 팟은 따로 골라요."]],
+ h2:"사용 순서",steps:[["포장을 열어요","팟은 기기에 끝까지 끼워요."],["전원을 켜요","제품에 따라 버튼을 누르거나 흡입하면 켜져요."],["천천히 흡입해요","출력이나 에어플로우를 조절할 수 있는 제품도 있어요."],["충전해요","배터리가 부족하면 C타입 케이블로 충전해요."]],
+ h3:"니코틴 농도 보는 법",sc:["0%","1%","2%","3%","5%"],scn:["니코틴 없음","","","매장 문의","매장 문의"],n3a:"숫자는 액상에 들어 있는 니코틴 비율이에요. 숫자가 클수록 니코틴 함량이 높아요.",n3b:"퍼프 수는 제조사가 표시한 대략적인 흡입 가능 횟수예요. 사용 방법에 따라 달라져요.",
+ h4:"연초와 액상형, 이렇게 달라요",th:["","연초","액상형"],rows:[["작동 방식","불을 붙여 태워요","액상을 가열해요"],["준비물","라이터","충전 케이블"],["사용 단위","한 갑 (20개비)","제품 1개 (표시 퍼프 수)"],["다 쓴 뒤","개비를 새로 꺼내요","팟이나 제품을 바꿔요"]],n4:"연초와 액상형 모두 법적으로 담배예요. 금연구역에서는 둘 다 사용할 수 없고, 만 19세 이상만 구입할 수 있어요.",
+ h5:"이용 안내",info:[["위치","영등포 국제금융로 20 지하 1층"],["영업시간","평일 09:00 ~ 21:00 · 주말 11:00 ~ 21:00"],["택배 마감","평일 오후 3시 30분"],["문의","010-2695-9036 · 카카오톡"]],
+ warn:"이 페이지는 만 19세 이상을 위한 제품 안내예요. 니코틴은 중독성이 있어요."},
+en:{tab:"First time?",h:"First time? Start here",s:"A quick guide you can read before you visit. Ask us anything by KakaoTalk or phone.",
+ h1:"Three main kinds",types:[["Disposable","Comes with e-liquid built in. Recharge it, and swap it for a new one when it runs out."],["Pod","An e-liquid cartridge that fits into a device. Just replace the pod."],["Device","The body that holds a pod. Pods are chosen separately."]],
+ h2:"How to use",steps:[["Open the package","Push the pod all the way into the device."],["Turn it on","Press the button or draw, depending on the product."],["Inhale slowly","Some products let you adjust power or airflow."],["Recharge","When the battery is low, charge it with a USB-C cable."]],
+ h3:"How to read nicotine strength",sc:["0%","1%","2%","3%","5%"],scn:["No nicotine","","","Ask in store","Ask in store"],n3a:"The number is the share of nicotine in the e-liquid. A higher number means more nicotine.",n3b:"The puff count is the maker's approximate number of puffs. It varies with how you use it.",
+ h4:"Cigarettes vs. e-liquid products",th:["","Cigarettes","E-liquid products"],rows:[["How it works","Burned with a flame","E-liquid is heated"],["What you need","A lighter","A charging cable"],["Unit of use","One pack (20 sticks)","One product (listed puff count)"],["When used up","Take a new stick","Swap the pod or product"]],n4:"Both are legally tobacco. Neither can be used in smoke-free areas, and you must be 19 or older to buy them.",
+ h5:"Visit info",info:[["Location","20 Gukjegeumyung-ro, Yeongdeungpo, B1"],["Hours","Weekdays 9:00–21:00 · Weekends 11:00–21:00"],["Courier cutoff","Weekdays 3:30 PM"],["Contact","010-2695-9036 · KakaoTalk"]],
+ warn:"This page is product information for adults aged 19 and over. Nicotine is addictive."},
+zh:{tab:"新手指南",h:"第一次来？请放心阅读",s:"到店前可以先看看的指南。有任何疑问，欢迎通过KakaoTalk或电话咨询。",
+ h1:"主要分为三种",types:[["一次性","内置烟油的产品。可充电使用，用完后更换新产品。"],["烟弹","插入主机使用的烟油弹。用完只需更换烟弹。"],["主机","用来插烟弹的机身。烟弹另外选购。"]],
+ h2:"使用步骤",steps:[["打开包装","将烟弹完全插入主机。"],["开机","根据产品，按按键或吸气即可开启。"],["缓慢吸气","部分产品可调节功率或气流。"],["充电","电量不足时，用Type-C数据线充电。"]],
+ h3:"如何看尼古丁浓度",sc:["0%","1%","2%","3%","5%"],scn:["无尼古丁","","","到店咨询","到店咨询"],n3a:"数字是烟油中尼古丁所占的比例，数字越大，尼古丁含量越高。",n3b:"口数是厂家标示的大致可吸次数，会因使用方式而不同。",
+ h4:"传统香烟与烟油类产品的区别",th:["","传统香烟","烟油类产品"],rows:[["工作方式","点火燃烧","加热烟油"],["所需物品","打火机","充电线"],["使用单位","一包（20支）","一个产品（标示口数）"],["用完之后","再取出一支","更换烟弹或产品"]],n4:"两者在法律上都属于烟草。禁烟区域均不可使用，且只有年满19岁者才能购买。",
+ h5:"到店信息",info:[["地址","永登浦 国际金融路20号 地下1层"],["营业时间","工作日 09:00–21:00 · 周末 11:00–21:00"],["快递截止","工作日 下午3点30分"],["咨询","010-2695-9036 · KakaoTalk"]],
+ warn:"本页面是面向年满19岁成年人的产品介绍。尼古丁具有成瘾性。"},
+ja:{tab:"はじめての方へ",h:"はじめてですか？お気軽にどうぞ",s:"ご来店前に読めるご案内です。ご不明な点はカカオトークやお電話でお気軽にどうぞ。",
+ h1:"種類は大きく3つ",types:[["使い捨て","リキッド入りの製品です。充電して使い、なくなったら新しい製品に交換します。"],["ポッド","本体に差し込んで使うリキッドカートリッジです。なくなったらポッドだけ交換します。"],["デバイス","ポッドを差し込む本体です。ポッドは別に選びます。"]],
+ h2:"使い方",steps:[["パッケージを開ける","ポッドは本体の奥までしっかり差し込みます。"],["電源を入れる","製品によりボタンを押すか、吸うと作動します。"],["ゆっくり吸う","出力やエアフローを調整できる製品もあります。"],["充電する","バッテリーが少なくなったらType-Cケーブルで充電します。"]],
+ h3:"ニコチン濃度の見方",sc:["0%","1%","2%","3%","5%"],scn:["ニコチンなし","","","店頭でご相談","店頭でご相談"],n3a:"数字はリキッドに含まれるニコチンの割合です。数字が大きいほどニコチン含有量が高くなります。",n3b:"パフ数はメーカー表示の吸引可能な目安回数です。使い方によって変わります。",
+ h4:"紙巻きたばこと液体タイプの違い",th:["","紙巻きたばこ","液体タイプ"],rows:[["作動方式","火をつけて燃やす","リキッドを加熱する"],["必要なもの","ライター","充電ケーブル"],["使用単位","1箱（20本）","製品1個（表示パフ数）"],["使い終わったら","新しい1本を出す","ポッドや製品を交換"]],n4:"どちらも法律上はたばこです。禁煙エリアではどちらも使用できず、19歳以上の方のみ購入できます。",
+ h5:"ご利用案内",info:[["所在地","永登浦 国際金融路20 地下1階"],["営業時間","平日 9:00〜21:00 · 週末 11:00〜21:00"],["宅配締切","平日 午後3時30分"],["お問い合わせ","010-2695-9036 · カカオトーク"]],
+ warn:"このページは19歳以上の方向けの製品案内です。ニコチンには依存性があります。"}
+};
+var GI = {
+ d:'<svg viewBox="0 0 96 96"><rect x="40" y="6" width="16" height="12" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="26" y="18" width="44" height="72" fill="#ff9a57" stroke="#16181b" stroke-width="3"/><rect x="42" y="30" width="12" height="28" fill="#fff" stroke="#16181b" stroke-width="2.5"/><rect x="42" y="68" width="12" height="8" fill="#16181b"/></svg>',
+ p:'<svg viewBox="0 0 96 96"><rect x="40" y="14" width="16" height="14" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="30" y="28" width="36" height="56" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="34" y="52" width="28" height="28" fill="#ff9a57"/></svg>',
+ v:'<svg viewBox="0 0 96 96"><rect x="34" y="8" width="28" height="14" fill="#fff" stroke="#16181b" stroke-width="3" stroke-dasharray="5 4"/><rect x="22" y="24" width="52" height="66" fill="#16181b"/><rect x="30" y="34" width="36" height="8" fill="#ff9a57"/><rect x="30" y="48" width="36" height="8" fill="#ff9a57"/><rect x="30" y="62" width="22" height="8" fill="#ff9a57"/></svg>',
+ s:['<svg viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="24" fill="#fff" stroke="#16181b" stroke-width="3"/><polygon points="6,18 14,6 42,6 42,18" fill="#ff9a57" stroke="#16181b" stroke-width="3"/></svg>',
+ '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#fff" stroke="#16181b" stroke-width="3"/><line x1="24" y1="10" x2="24" y2="24" stroke="#e8691f" stroke-width="5"/></svg>',
+ '<svg viewBox="0 0 48 48"><path d="M6 14h28a6 6 0 1 0-6-6M6 24h36a6 6 0 1 1-6 6M6 34h22" fill="none" stroke="#16181b" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="26" fill="#fff" stroke="#16181b" stroke-width="3"/><polygon points="26,14 16,28 23,28 21,38 32,22 25,22" fill="#ff9a57" stroke="#16181b" stroke-width="2"/></svg>']
+};
+var GU = {
+ko:{h1:"종류는 크게 두 가지예요",hint:"눌러서 사용법을 확인해 보세요",
+ types:[["일회용","사용 후 버리는 간편한 일회용"],["기기","액상을 채워서 사용, 일회용보다 좋은 가성비"]],
+ h2:["일회용 사용 순서","기기 사용 순서"],note:"제품마다 방법이 조금 다를 수 있어요. 궁금한 건 직원에게 편하게 물어보세요.",
+ steps:[[["포장을 열어요","비닐과 보호 마개를 모두 떼어내요.","box"],["전원을 켜요","제품에 따라 흡입하거나 버튼을 누르면 켜져요.","pow"],["천천히 흡입해요","출력이나 에어플로우를 조절할 수 있는 제품도 있어요.","wind"],["충전해요","배터리가 부족하면 C타입 케이블로 충전해요.","chg"],["다 쓰면 새 제품으로 바꿔요","액상이 떨어지면 새 제품으로 교체해요.","swap"]],
+ [["액상을 채워요","팟의 주입구를 열고 액상을 채워요. 넘치지 않게 적당히 채워요.","drop"],["잠깐 기다려요","액상이 코일에 스며들도록 몇 분 기다려요.","pow"],["팟을 기기에 끼워요","끝까지 딸깍 소리가 나게 끼워요.","box"],["천천히 흡입해요","제품에 따라 버튼을 누르거나 흡입하면 켜져요.","wind"],["충전해요","배터리가 부족하면 C타입 케이블로 충전해요.","chg"],["팟을 바꿔요","맛이 탁해지거나 탄 맛이 나면 팟이나 코일을 바꿔요.","swap"]]]},
+en:{h1:"Two main kinds",hint:"Tap one to see how to use it",
+ types:[["Disposable","Simple, throw it away after use"],["Device","Refill the e-liquid. Better value than disposables"]],
+ h2:["How to use a disposable","How to use a device"],note:"Methods may differ slightly by product. Feel free to ask our staff.",
+ steps:[[["Open the package","Remove all plastic and protective caps.","box"],["Turn it on","Draw or press the button, depending on the product.","pow"],["Inhale slowly","Some products let you adjust power or airflow.","wind"],["Recharge","When the battery is low, charge with a USB-C cable.","chg"],["Swap when it runs out","When the e-liquid is used up, switch to a new one.","swap"]],
+ [["Fill the e-liquid","Open the fill port on the pod and fill it. Don't overfill.","drop"],["Wait a moment","Wait a few minutes for the liquid to soak into the coil.","pow"],["Attach the pod","Push it in until it clicks.","box"],["Inhale slowly","Draw or press the button, depending on the product.","wind"],["Recharge","When the battery is low, charge with a USB-C cable.","chg"],["Replace the pod","If the taste turns dull or burnt, replace the pod or coil.","swap"]]]},
+zh:{h1:"主要分为两种",hint:"点击查看使用方法",
+ types:[["一次性","用完即弃，简单方便"],["主机","自行填充烟油，比一次性更划算"]],
+ h2:["一次性使用步骤","主机使用步骤"],note:"不同产品的方法可能略有不同，有疑问请随时询问店员。",
+ steps:[[["打开包装","取下所有塑料膜和保护盖。","box"],["开机","根据产品，吸气或按按键即可开启。","pow"],["缓慢吸气","部分产品可调节功率或气流。","wind"],["充电","电量不足时，用Type-C数据线充电。","chg"],["用完后更换新产品","烟油用完后，更换新的产品。","swap"]],
+ [["填充烟油","打开烟弹的注油口填充烟油，不要装得太满。","drop"],["稍等片刻","等几分钟，让烟油渗入线圈。","pow"],["将烟弹插入主机","插到底，听到“咔哒”声。","box"],["缓慢吸气","根据产品，按按键或吸气即可开启。","wind"],["充电","电量不足时，用Type-C数据线充电。","chg"],["更换烟弹","如果口感变差或有焦味，请更换烟弹或线圈。","swap"]]]},
+ja:{h1:"種類は大きく2つ",hint:"タップして使い方を見る",
+ types:[["使い捨て","使い終わったら捨てられる手軽なタイプ"],["デバイス","リキッドを入れて使う、使い捨てよりお得なタイプ"]],
+ h2:["使い捨ての使い方","デバイスの使い方"],note:"製品によって方法が少し異なる場合があります。ご不明な点はスタッフにお気軽にどうぞ。",
+ steps:[[["パッケージを開ける","ビニールや保護キャップをすべて外します。","box"],["電源を入れる","製品により、吸うかボタンを押すと作動します。","pow"],["ゆっくり吸う","出力やエアフローを調整できる製品もあります。","wind"],["充電する","バッテリーが少なくなったらType-Cケーブルで充電します。","chg"],["なくなったら新しい製品に交換","リキッドがなくなったら新しい製品に交換します。","swap"]],
+ [["リキッドを入れる","ポッドの注入口を開けてリキッドを入れます。入れすぎに注意します。","drop"],["少し待つ","リキッドがコイルに染み込むよう数分待ちます。","pow"],["ポッドを本体に差し込む","カチッと音がするまで奥まで差し込みます。","box"],["ゆっくり吸う","製品により、ボタンを押すか吸うと作動します。","wind"],["充電する","バッテリーが少なくなったらType-Cケーブルで充電します。","chg"],["ポッドを交換する","味が落ちたり焦げ味がしたらポッドやコイルを交換します。","swap"]]]}
+};
+GI.drop = '<svg viewBox="0 0 48 48"><path d="M24 6C24 6 10 22 10 31a14 14 0 0 0 28 0C38 22 24 6 24 6z" fill="#ff9a57" stroke="#16181b" stroke-width="3"/></svg>';
+GI.swap = '<svg viewBox="0 0 48 48"><path d="M8 18h28l-7-7M40 30H12l7 7" fill="none" stroke="#16181b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+GI.m = {box:GI.s[0], pow:GI.s[1], wind:GI.s[2], chg:GI.s[3], drop:GI.drop, swap:GI.swap};
+function viewGuide(v){
+  var g = GD[lang] || GD.ko; tabs(v);
+  var w = el("div", "gd");
+  var hd = el("div", "gsec"); hd.appendChild(el("h2", "gh", g.h)); hd.appendChild(el("p", "gp", g.s)); w.appendChild(hd);
+  var u = GU[lang] || GU.ko; var gt = state.gtype || 0;
+  var s1 = el("div", "gsec"); s1.appendChild(el("h3", "gh2", u.h1)); var cs = el("div", "gcards");
+  ["d","v"].forEach(function(k, i){
+    var c = el("button", "gc"); c.type = "button"; c.setAttribute("aria-pressed", String(gt === i));
+    var ic = el("div", "gic"); ic.innerHTML = GI[k]; c.appendChild(ic); c.appendChild(el("b", "", u.types[i][0])); c.appendChild(el("span", "", u.types[i][1]));
+    c.onclick = function(){ state.gtype = i; route(); window.scrollTo(0, window.scrollY); };
+    cs.appendChild(c);
+  });
+  s1.appendChild(cs); s1.appendChild(el("p", "ghint", u.hint)); w.appendChild(s1);
+  var s2 = el("div", "gsec"); s2.appendChild(el("h3", "gh2", u.h2[gt]));
+  u.steps[gt].forEach(function(st, i){ var r = el("div", "gst"); var ic = el("div", "gsi"); ic.innerHTML = GI.m[st[2]]; r.appendChild(ic); var t = el("div", "gstt"); t.appendChild(el("b", "", (i + 1) + ". " + st[0])); t.appendChild(el("span", "", st[1])); r.appendChild(t); s2.appendChild(r); });
+  s2.appendChild(el("p", "gp", u.note)); w.appendChild(s2);
+  var s3 = el("div", "gsec"); s3.appendChild(el("h3", "gh2", g.h3)); var sc = el("div", "gsc");
+  g.sc.forEach(function(x, i){ var c = el("div", "gscc l" + i); c.appendChild(el("b", "", x)); c.appendChild(el("span", "", g.scn[i])); sc.appendChild(c); });
+  s3.appendChild(sc); s3.appendChild(el("p", "gp", g.n3a)); s3.appendChild(el("p", "gp", g.n3b)); w.appendChild(s3);
+  var s4 = el("div", "gsec"); s4.appendChild(el("h3", "gh2", g.h4)); var tb = el("table", "gt"); var tr = el("tr");
+  g.th.forEach(function(x){ tr.appendChild(el("th", "", x)); }); tb.appendChild(tr);
+  g.rows.forEach(function(r){ var q = el("tr"); r.forEach(function(x, i){ q.appendChild(el(i ? "td" : "th", "", x)); }); tb.appendChild(q); });
+  s4.appendChild(tb); s4.appendChild(el("p", "gp", g.n4)); w.appendChild(s4);
+  var s5 = el("div", "gsec"); s5.appendChild(el("h3", "gh2", g.h5)); var inf = el("div", "ginfo");
+  g.info.forEach(function(x){ var r = el("div", "gir"); r.appendChild(el("b", "", x[0])); r.appendChild(el("span", "", x[1])); inf.appendChild(r); });
+  s5.appendChild(inf); w.appendChild(s5);
+  w.appendChild(el("p", "gwarn", g.warn));
+  v.appendChild(w);
+}
+
+function route(){
+  var a = (location.hash || "").slice(1).split("-");
+  var v = $("view"); v.innerHTML = "";
+  var p = a[0] === "p" ? findP(a[1]) : null, key;
+  $("stamp").style.display = "";
+  if(p){
+    var n = parseInt(a[2], 10);
+    if(p.nic.indexOf(n) < 0) n = p.nic[0];
+    viewDetail(v, p, n); key = "p" + p.id;
+  } else if(a[0] === "device"){
+    state.page = "device"; viewDevices(v); key = "device";
+  } else if(a[0] === "guide"){
+    state.page = "guide"; viewGuide(v); key = "guide"; $("stamp").style.display = "none";
+  } else {
+    state.cat = "all"; state.page = "menu"; $("stamp").style.display = "";
+    viewList(v); key = "list" + state.cat;
+  }
+  if(key !== lastKey) window.scrollTo(0, 0);
+  lastKey = key;
+}
+
+/* ===== 장바구니 (주문 문의 목록) ===== */
+var NOSHIP = [3,5]; /* 택배 불가 농도 */
+var cart = {};
+try { cart = JSON.parse(localStorage.getItem("cart") || "{}") || {}; } catch(e){ cart = {}; }
+function ckey(p, n, i){ return p.id + "|" + n + "|" + i; }
+function saveCart(){ try { localStorage.setItem("cart", JSON.stringify(cart)); } catch(e){} }
+function cartItems(){
+  var out = [];
+  Object.keys(cart).forEach(function(k){
+    var c = cart[k], p = findP(c.pid);
+    if(p && p.f[c.fi] && p.nic.indexOf(c.nic) >= 0 && NOSHIP.indexOf(c.nic) < 0 && inStock(p.f[c.fi], c.nic) && c.q > 0)
+      out.push({k:k, p:p, f:p.f[c.fi], n:c.nic, i:c.fi, q:c.q});
+    else delete cart[k];
+  });
+  return out;
+}
+function setQty(p, n, i, q){
+  var k = ckey(p, n, i);
+  if(q <= 0) delete cart[k]; else cart[k] = {pid:p.id, nic:n, fi:i, q:Math.min(q, 99)};
+  saveCart(); renderCart();
+}
+function drawCtl(box, p, n, i){
+  box.innerHTML = "";
+  var q = (cart[ckey(p, n, i)] || {}).q || 0;
+  if(!q){
+    var a = el("button", "addb", T("ad")); a.onclick = function(){ setQty(p, n, i, 1); drawCtl(box, p, n, i); };
+    box.appendChild(a); return;
+  }
+  var m = el("button", "", "−"); m.setAttribute("aria-label", "-1");
+  m.onclick = function(){ setQty(p, n, i, q - 1); drawCtl(box, p, n, i); };
+  var pl = el("button", "", "+"); pl.setAttribute("aria-label", "+1");
+  pl.onclick = function(){ setQty(p, n, i, q + 1); drawCtl(box, p, n, i); };
+  box.appendChild(m); box.appendChild(el("span", "", String(q))); box.appendChild(pl);
+}
+function nic_label(x){ return x.p.dev ? "" : " (" + x.n + "%)"; }
+function wonKo(n){ return n.toLocaleString("ko-KR") + "원"; }
+function cartMessage(items){
+  var total = 0, cnt = 0;
+  var lines = items.map(function(x, idx){
+    var sub = x.p.p * x.q; total += sub; cnt += x.q;
+    var nm = x.p.n[0].replace(/\s*\(\d+%\)\s*$/, "");
+    return (idx + 1) + ") " + nm + nic_label(x) + (x.p.dev && x.p.f.length < 2 ? "" : " · " + x.f.n[0]) + " × " + x.q + (x.p.p ? " = " + wonKo(sub) : "");
+  });
+  return "[무무베이프 주문 문의]\n" + lines.join("\n") + "\n\n합계: " + cnt + "개" + (total ? " / " + wonKo(total) : "") + "\n※ 받는 분 성함·연락처·주소는 이어서 보내드릴게요.";
+}
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 4000);
+}
+function sendKakao(){
+  var ta = $("sh-msg"); if(!ta) return;
+  ta.focus(); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  try { if(navigator.clipboard) navigator.clipboard.writeText(ta.value); } catch(e){}
+  toast(T("copied"));
+  var a = document.createElement("a"); a.href = SHOP.kakao; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+}
+function openSheet(){ $("sheet").hidden = false; document.body.style.overflow = "hidden"; renderSheet(cartItems()); $("sh-x").focus(); }
+function closeSheet(){ $("sheet").hidden = true; document.body.style.overflow = ""; $("cartbar").focus && $("cartbar").hidden === false && $("cartbar").focus(); route(); }
+function renderSheet(items){
+  $("sh-t").textContent = T("cartT");
+  var b = $("sh-body"); b.innerHTML = "";
+  if(!items.length){
+    b.appendChild(el("p", "empty", T("cartEmpty")));
+    var kb = el("a", "bigbtn", T("kakao")); kb.href = SHOP.kakao; kb.target = "_blank"; kb.rel = "noopener"; b.appendChild(kb);
+    return;
+  }
+  var total = 0;
+  items.forEach(function(x){
+    total += x.p.p * x.q;
+    var row = el("div", "cl");
+    row.appendChild(el("div", "t", x.p.n[LI[lang]].replace(/\s*\(\d+%\)\s*$/, "") + nic_label(x)));
+    var sc = el("span", "stp");
+    var m = el("button", "", "−"); m.onclick = function(){ setQty(x.p, x.n, x.i, x.q - 1); };
+    var pl = el("button", "", "+"); pl.onclick = function(){ setQty(x.p, x.n, x.i, x.q + 1); };
+    sc.appendChild(m); sc.appendChild(el("span", "", String(x.q))); sc.appendChild(pl);
+    row.appendChild(sc);
+    row.appendChild(el("div", "s", x.f.n[LI[lang]] + " · " + price(x.p.p)));
+    var rm = el("button", "rm", T("rm")); rm.onclick = function(){ setQty(x.p, x.n, x.i, 0); };
+    row.appendChild(rm);
+    b.appendChild(row);
+  });
+  var tt = el("div", "tot"); tt.appendChild(el("span", "", T("tot"))); tt.appendChild(el("span", "", total ? price(total) : ""));
+  b.appendChild(tt);
+  b.appendChild(el("p", "shn", T("ord")));
+  b.appendChild(el("p", "shn", T("pv")));
+  var ta = el("textarea", "msg"); ta.id = "sh-msg"; ta.readOnly = true; ta.value = cartMessage(items); b.appendChild(ta);
+  b.appendChild(el("p", "shn", T("sendNote")));
+  var sb = el("button", "bigbtn", T("send")); sb.onclick = sendKakao; b.appendChild(sb);
+  var dl = el("a", "dlink", SHOP.kakao.replace("https://", "")); dl.href = SHOP.kakao; dl.target = "_blank"; dl.rel = "noopener"; b.appendChild(dl);
+  var cl = el("button", "ghost", T("clear")); cl.onclick = function(){ cart = {}; saveCart(); renderCart(); }; b.appendChild(cl);
+}
+function renderCart(){
+  var items = cartItems(), cnt = 0, total = 0;
+  items.forEach(function(x){ cnt += x.q; total += x.p.p * x.q; });
+  var bar = $("cartbar");
+  bar.hidden = cnt === 0;
+  bar.textContent = "🛒 " + T("cartN").replace("{n}", cnt) + (total ? " · " + price(total) : "");
+  if(!$("sheet").hidden) renderSheet(items);
+}
+$("cartbar").onclick = openSheet;
+$("sh-x").onclick = closeSheet;
+$("sheet").addEventListener("click", function(e){ if(e.target === this) closeSheet(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+
+function renderAll(){ renderLangs(); renderStatic(); route(); renderCart(); if(window.__fitTop) window.__fitTop(); }
+
+window.addEventListener("hashchange", route);
+$("kakao").onclick = openSheet;
+$("tel").href = "tel:" + SHOP.tel.replace(/[^0-9+]/g, "");
+
+(function(){
+  var ok = false;
+  try { ok = sessionStorage.getItem("adult") === "1"; } catch(e){}
+  var gate = $("gate");
+  if(!ok) gate.classList.add("show");
+  $("yes").onclick = function(){ try{ sessionStorage.setItem("adult","1"); }catch(e){} gate.classList.remove("show"); };
+  $("no").onclick = function(){ $("blocked").style.display = "block"; };
+})();
+
+renderAll();
+
+/* 상단 로고 고정 (크기 고정) */
+(function(){
+  var top = document.getElementById("top"), sp = document.getElementById("spacer");
+  function fit(){ sp.style.height = top.offsetHeight + "px"; }
+  window.addEventListener("resize", fit);
+  window.addEventListener("load", fit);
+  window.__fitTop = fit;
+  fit();
+})();
+</script>
+</body>
+</html>
