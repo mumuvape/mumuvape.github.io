@@ -925,7 +925,8 @@ function viewDetail(v, p, n){
   v.appendChild(tg);
 
   var fl = p.f.filter(function(f){ return !state.only || inStock(f, fnic(p, f, n)); })
-  fl.sort(function(a, b){ return cmp(a.n[LI[lang]], b.n[LI[lang]]); });
+  // 농도 섞인 메뉴(mix)는 높은 농도 맛을 위에, 같은 농도끼리는 이름순
+  fl.sort(function(a, b){ return (p.mix ? fnic(p, b, n) - fnic(p, a, n) : 0) || cmp(a.n[LI[lang]], b.n[LI[lang]]); });
   if(!fl.length){ v.appendChild(el("div", "empty", T("empty"))); detail(v, p); return; }
   var list = el("div", "list"); list.style.marginTop = "10px";
   fl.forEach(function(f){
