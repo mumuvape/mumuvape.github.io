@@ -1,4 +1,5 @@
-  var srcs = Array.isArray(p.det) ? p.det : [(typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko)];
+  var dd = (Array.isArray(p.det) || typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko);
+  var srcs = Array.isArray(dd) ? dd : [dd];
   for (var i = 0; i < srcs.length; i++) {
     var im = document.createElement("img"); im.src = srcs[i]; im.className = "detimg"; im.loading = "lazy"; im.alt = p.n[LI[lang]];
     if (i > 0) im.style.marginTop = "0";
@@ -272,6 +273,10 @@ var BR = {
 var DESC = ["제품 설명이 들어갈 자리예요. 실제 설명은 알려주시면 넣어드릴게요.","Product description goes here.","此处为产品说明。","ここに商品説明が入ります。"];
 /* id: 영문/숫자만 / nic: 판매 중인 니코틴 농도 / img: 사진 (없으면 마스코트) / d: 설명 [한,영,중,일]
    f: 맛 목록. in: 재고가 있는 니코틴 농도 (샘플 데이터) */
+var DET_NEXA = {ko:["img/nexa-det-1-ko.jpg","img/nexa-det-2-ko.jpg"],
+ en:["img/nexa-det-1-en.jpg","img/nexa-det-2-en.jpg"],
+ zh:["img/nexa-det-1-zh.jpg","img/nexa-det-2-zh.jpg"],
+ ja:["img/nexa-det-1-ja.jpg","img/nexa-det-2-ja.jpg"]};
 var DET_KUMO = {ko:"img/200aadb5b181.webp",
  en:"img/df2b7e81811b.webp",
  zh:"img/e7f642944568.webp",
@@ -378,7 +383,7 @@ var PRODUCTS = [
       {n:["아이스 포카리","Ice Pocari","Ice Pocari","アイスポカリ"],c:"#8fd3ff",in:[1]},
       {n:["허니 유자티","Honey Yuza Tea","蜂蜜柚子茶","ハニーゆず茶"],c:"#f2d94e",in:[1]},
       {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#b5d96a",in:[1]}]},
-  {id:"nexau2", b:"넥사", n:["넥사 울트라2 40000 (1%)","NEXA ULTRA2 40000 (1%)","NEXA ULTRA2 40000 (1%)","NEXA ULTRA2 40000 (1%)"], p:30000, c:"#8b1e3f", nic:[1], img:"img/19bea14f2041.webp",
+  {id:"nexau2", b:"넥사", n:["넥사 울트라2 40000 (1%)","NEXA ULTRA2 40000 (1%)","NEXA ULTRA2 40000 (1%)","NEXA ULTRA2 40000 (1%)"], p:30000, c:"#8b1e3f", nic:[1], img:"img/19bea14f2041.webp", det:DET_NEXA,
    d:["40,000회 흡입 가능 · 액상 용량 25ml · 모드 변경 2가지 · 900mAh 배터리 · C타입 충전",
       "Up to 40,000 puffs · 25ml e-liquid · 2 switchable modes · 900mAh battery · USB-C charging",
       "可抽约40,000口 · 烟油容量25ml · 2种模式切换 · 900mAh电池 · Type-C充电",
