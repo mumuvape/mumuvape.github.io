@@ -288,6 +288,7 @@ var DET_NASTY2 = {ko:"img/7679080f57ed.webp",
  en:"img/b6b145d0c6c4.webp",
  zh:"img/6664df448dc5.webp",
  ja:"img/54e130b429a8.webp"};
+var DUO_N = ["드래곤바 듀오 30000 (0%)","Dragon Bar DUO 30000 (0%)","Dragon Bar DUO 30000 (0%)","Dragon Bar DUO 30000 (0%)"];
 var DUO_F = [
   {n:["바나나우유","Banana Milk","香蕉牛奶","バナナミルク"],c:"#ffe9a8",in:[0]},
   {n:["스피아민트","Spearmint","留兰香薄荷","スペアミント"],c:"#3ddbc4",in:[0]},
@@ -455,13 +456,13 @@ var PRODUCTS = [
       {n:["피치우롱티","Peach Oolong Tea","蜜桃乌龙茶","ピーチウーロン茶"],c:"#ffb38a",in:[0]},
       {n:["아이스콜라","Ice Cola","冰可乐","アイスコーラ"],c:"#7a4a2b",in:[0]},
       {n:["에너지드링크","Energy Drink","能量饮料","エナジードリンク"],c:"#ffd23d",in:[0]}]},
-  {id:"dragonduo", b:"드래곤바", grp:["dragonduo","dragonduopod"], on:["스타터킷","Starter Kit","入门套装","スターターキット"], n:["드래곤바 듀오 스타터킷 30000 (0%)","Dragon Bar DUO Starter Kit 30000 (0%)","Dragon Bar DUO 入门套装 30000 (0%)","Dragon Bar DUO スターターキット 30000 (0%)"], p:26900, c:"#ffb38a", nic:[0],
+  {id:"dragonduo", b:"드래곤바", grp:["dragonduo","dragonduopod"], on:["스타터킷","Starter Kit","入门套装","スターターキット"], n:DUO_N, p:26900, c:"#ffb38a", nic:[0], img:"img/dragonduo.jpg",
    d:["30,000회 흡입 가능 · 액상 용량 20ml · 1000mAh 배터리 · C타입 충전",
       "Up to 30,000 puffs · 20ml e-liquid · 1000mAh battery · USB-C charging",
       "可抽约30,000口 · 烟油容量20ml · 1000mAh电池 · Type-C充电",
       "最大30,000回吸引可能 · リキッド容量20ml · 1000mAhバッテリー · Type-C充電"],
    f:DUO_F},
-  {id:"dragonduopod", hide:1, b:"드래곤바", grp:["dragonduo","dragonduopod"], on:["액상팟","Pod","烟弹","ポッド"], n:["드래곤바 듀오 액상팟 30000 (0%)","Dragon Bar DUO Pod 30000 (0%)","Dragon Bar DUO 烟弹 30000 (0%)","Dragon Bar DUO ポッド 30000 (0%)"], p:15900, c:"#ffb38a", nic:[0],
+  {id:"dragonduopod", hide:1, b:"드래곤바", grp:["dragonduo","dragonduopod"], on:["액상팟","Pod","烟弹","ポッド"], n:DUO_N, p:15900, c:"#ffb38a", nic:[0], img:"img/dragonduo.jpg",
    d:["스타터킷에 끼워 쓰는 교체용 액상팟 · 30,000회 흡입 가능 · 액상 용량 20ml",
       "Replacement pod for the Starter Kit · Up to 30,000 puffs · 20ml e-liquid",
       "入门套装用替换烟弹 · 可抽约30,000口 · 烟油容量20ml",
@@ -1062,7 +1063,7 @@ function cartMessage(items){
   var total = 0, cnt = 0;
   var lines = items.map(function(x, idx){
     var sub = x.p.p * x.q; total += sub; cnt += x.q;
-    var nm = x.p.n[0].replace(/\s*\(\d+%\)\s*$/, "");
+    var nm = x.p.n[0].replace(/\s*\(\d+%\)\s*$/, "") + (x.p.on ? " " + x.p.on[0] : "");
     return (idx + 1) + ") " + nm + nic_label(x) + (x.p.dev && x.p.f.length < 2 ? "" : " · " + x.f.n[0]) + " × " + x.q + (x.p.p ? " = " + wonKo(sub) : "");
   });
   return "[무무베이프 주문 문의]\n" + lines.join("\n") + "\n\n합계: " + cnt + "개" + (total ? " / " + wonKo(total) : "") + "\n※ 받는 분 성함·연락처·주소는 이어서 보내드릴게요.";
@@ -1093,7 +1094,7 @@ function renderSheet(items){
   items.forEach(function(x){
     total += x.p.p * x.q;
     var row = el("div", "cl");
-    row.appendChild(el("div", "t", x.p.n[LI[lang]].replace(/\s*\(\d+%\)\s*$/, "") + nic_label(x)));
+    row.appendChild(el("div", "t", x.p.n[LI[lang]].replace(/\s*\(\d+%\)\s*$/, "") + (x.p.on ? " " + x.p.on[LI[lang]] : "") + nic_label(x)));
     var sc = el("span", "stp");
     var m = el("button", "", "−"); m.onclick = function(){ setQty(x.p, x.n, x.i, x.q - 1); };
     var pl = el("button", "", "+"); pl.onclick = function(){ setQty(x.p, x.n, x.i, x.q + 1); };
