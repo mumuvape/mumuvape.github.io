@@ -1,10 +1,4 @@
-  var dd = (Array.isArray(p.det) || typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko);
-  var srcs = Array.isArray(dd) ? dd : [dd];
-  for (var i = 0; i < srcs.length; i++) {
-    var im = document.createElement("img"); im.src = srcs[i]; im.className = "detimg"; im.loading = "lazy"; im.alt = p.n[LI[lang]];
-    if (i > 0) im.style.marginTop = "0";
-    v.appendChild(im);
-  }<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -793,7 +787,8 @@ function viewDevices(v){
 function detail(v, p){
   if(!p.det) return;
   v.appendChild(el("div", "h3", T("detT")));
-  var srcs = Array.isArray(p.det) ? p.det : [(typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko)];
+  var dd = (Array.isArray(p.det) || typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko);
+  var srcs = Array.isArray(dd) ? dd : [dd];
   for (var i = 0; i < srcs.length; i++) {
     var im = document.createElement("img"); im.src = srcs[i]; im.className = "detimg"; im.loading = "lazy"; im.alt = p.n[LI[lang]];
     if (i > 0) im.style.marginTop = "0";
