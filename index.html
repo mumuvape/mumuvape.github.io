@@ -288,6 +288,15 @@ var DET_NASTY2 = {ko:"img/7679080f57ed.webp",
  en:"img/b6b145d0c6c4.webp",
  zh:"img/6664df448dc5.webp",
  ja:"img/54e130b429a8.webp"};
+var DUO_F = [
+  {n:["바나나우유","Banana Milk","香蕉牛奶","バナナミルク"],c:"#ffe9a8",in:[0]},
+  {n:["스피아민트","Spearmint","留兰香薄荷","スペアミント"],c:"#3ddbc4",in:[0]},
+  {n:["피치우롱티","Peach Oolong Tea","蜜桃乌龙茶","ピーチウーロン茶"],c:"#ffb38a",in:[0]},
+  {n:["레드애플","Red Apple","红苹果","レッドアップル"],c:"#e5484d",in:[0]},
+  {n:["말차","Matcha","抹茶","抹茶"],c:"#7fa650",in:[0]},
+  {n:["아이스콜라","Ice Cola","冰可乐","アイスコーラ"],c:"#7a4a2b",in:[0]},
+  {n:["에너지드링크","Energy Drink","能量饮料","エナジードリンク"],c:"#ffd23d",in:[0]},
+  {n:["허니유자","Honey Yuzu","蜂蜜柚子","ハニーゆず"],c:"#f5c542",in:[]}];
 var PRODUCTS = [
   {id:"iceking", b:"엘프바", n:["엘프바 아이스킹 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)"], p:28000, c:"#6ec6ff", nic:[1,2], img:"img/5eed39ec26fe.webp",
    d:["25,000회 흡입 가능 · 5단계 쿨링 조절 · 3단계 파워 조절 · 액상 용량 23ml · 850mAh 배터리 · C타입 충전",
@@ -446,6 +455,18 @@ var PRODUCTS = [
       {n:["피치우롱티","Peach Oolong Tea","蜜桃乌龙茶","ピーチウーロン茶"],c:"#ffb38a",in:[0]},
       {n:["아이스콜라","Ice Cola","冰可乐","アイスコーラ"],c:"#7a4a2b",in:[0]},
       {n:["에너지드링크","Energy Drink","能量饮料","エナジードリンク"],c:"#ffd23d",in:[0]}]},
+  {id:"dragonduo", b:"드래곤바", grp:["dragonduo","dragonduopod"], on:["스타터킷","Starter Kit","入门套装","スターターキット"], n:["드래곤바 듀오 스타터킷 30000 (0%)","Dragon Bar DUO Starter Kit 30000 (0%)","Dragon Bar DUO 入门套装 30000 (0%)","Dragon Bar DUO スターターキット 30000 (0%)"], p:26900, c:"#ffb38a", nic:[0],
+   d:["30,000회 흡입 가능 · 액상 용량 20ml · 1000mAh 배터리 · C타입 충전",
+      "Up to 30,000 puffs · 20ml e-liquid · 1000mAh battery · USB-C charging",
+      "可抽约30,000口 · 烟油容量20ml · 1000mAh电池 · Type-C充电",
+      "最大30,000回吸引可能 · リキッド容量20ml · 1000mAhバッテリー · Type-C充電"],
+   f:DUO_F},
+  {id:"dragonduopod", hide:1, b:"드래곤바", grp:["dragonduo","dragonduopod"], on:["액상팟","Pod","烟弹","ポッド"], n:["드래곤바 듀오 액상팟 30000 (0%)","Dragon Bar DUO Pod 30000 (0%)","Dragon Bar DUO 烟弹 30000 (0%)","Dragon Bar DUO ポッド 30000 (0%)"], p:15900, c:"#ffb38a", nic:[0],
+   d:["스타터킷에 끼워 쓰는 교체용 액상팟 · 30,000회 흡입 가능 · 액상 용량 20ml",
+      "Replacement pod for the Starter Kit · Up to 30,000 puffs · 20ml e-liquid",
+      "入门套装用替换烟弹 · 可抽约30,000口 · 烟油容量20ml",
+      "スターターキット用の交換ポッド · 最大30,000回吸引可能 · リキッド容量20ml"],
+   f:DUO_F},
   {id:"nasty1", b:"네스티", n:["네스티 클리어 30000 (1%)","Nasty Clear 30000 (1%)","Nasty Clear 30000 (1%)","Nasty Clear 30000 (1%)"], p:33400, c:"#6ec6ff", nic:[1], img:"img/4a239d7d8660.webp",
    d:["30,000회 흡입 가능 · 액상 용량 18ml · 800mAh 배터리 · C타입 충전",
       "Up to 30,000 puffs · 18ml e-liquid · 800mAh battery · USB-C charging",
@@ -752,7 +773,7 @@ function viewList(v){
   }
 
   var prods = PRODUCTS.filter(function(p){
-    if(p.mod) return false;
+    if(p.mod || p.hide) return false;
     return state.nic === null ? p.nic.some(function(n){ return sc.indexOf(n) >= 0; }) : p.nic.indexOf(state.nic) >= 0;
   });
   var seen = {}, keys = [ALL];
@@ -836,6 +857,16 @@ function viewDetail(v, p, n){
   } else { tx.appendChild(el("p", "d", dd)); }
   dt.appendChild(tx); v.appendChild(dt);
 
+  if(p.grp){
+    v.appendChild(el("div", "h3", {ko:"구성 선택",en:"Choose an option",zh:"选择组合",ja:"構成を選ぶ"}[lang] || "구성 선택"));
+    var gc = el("div", "chips");
+    p.grp.forEach(function(id){
+      var q = findP(id); if(!q) return;
+      var c = el("button", "chip", q.on[LI[lang]] + " · " + price(q.p)); c.setAttribute("aria-pressed", String(q === p));
+      c.onclick = function(){ location.hash = "p-" + q.id + "-" + (q.nic.indexOf(n) >= 0 ? n : q.nic[0]); }; gc.appendChild(c);
+    });
+    v.appendChild(gc);
+  }
   if(!p.mod){
   v.appendChild(el("div", "h3", T("nicl")));
   var ch = el("div", "chips");
@@ -978,7 +1009,7 @@ function route(){
   if(p){
     var n = parseInt(a[2], 10);
     if(p.nic.indexOf(n) < 0) n = p.nic[0];
-    viewDetail(v, p, n); key = "p" + p.id;
+    viewDetail(v, p, n); key = "p" + (p.grp ? p.grp[0] : p.id);
   } else if(a[0] === "device"){
     state.page = "device"; viewDevices(v); key = "device";
   } else if(a[0] === "guide"){
