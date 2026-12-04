@@ -467,7 +467,7 @@ var PRODUCTS = [
       "Replacement pod for the Starter Kit · Up to 30,000 puffs · 20ml e-liquid",
       "入门套装用替换烟弹 · 可抽约30,000口 · 烟油容量20ml",
       "スターターキット用の交換ポッド · 最大30,000回吸引可能 · リキッド容量20ml"],
-   f:DUO_F},
+   f:DUO_F.map(function(f){ return f.n[0] === "허니유자" ? {n:f.n, c:f.c, in:[0]} : f; })},
   {id:"nasty1", b:"네스티", n:["네스티 클리어 30000 (1%)","Nasty Clear 30000 (1%)","Nasty Clear 30000 (1%)","Nasty Clear 30000 (1%)"], p:33400, c:"#6ec6ff", nic:[1], img:"img/4a239d7d8660.webp",
    d:["30,000회 흡입 가능 · 액상 용량 18ml · 800mAh 배터리 · C타입 충전",
       "Up to 30,000 puffs · 18ml e-liquid · 800mAh battery · USB-C charging",
