@@ -614,13 +614,13 @@ var PRODUCTS = [
       {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#a58ad9",in:[2]},
       {n:["더블슬로우블로우","Double Slow Blow","双倍 Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[2]},
       {n:["애플레몬에이드","Apple Lemonade","苹果柠檬水","アップルレモネード"],c:"#b6e36b",in:[2]}]},
-  {id:"nastydevice", dev:1, b:"네스티", n:["네스티원 디바이스","Nasty One Device","Nasty One Device","Nasty One Device"], p:23400, c:"#9aa0a6", nic:[0,2], img:"img/6a2571c635f3.webp",
+  {id:"nastydevice", dev:1, colr:1, b:"네스티", n:["네스티원 디바이스","Nasty One Device","Nasty One Device","Nasty One Device"], p:23400, c:"#9aa0a6", nic:[0,2], img:"img/6a2571c635f3.webp",
    tag:["디바이스","Device","设备","デバイス"],
    d:["네스티원 엔파드를 사용하기 위한 디바이스 · 팟(0%, 2%)은 따로 구매",
       "Device for Nasty One NPOD · Pods (0%, 2%) sold separately",
       "Nasty One NPOD 使用的设备 · 烟弹(0%、2%)另购",
       "Nasty One NPOD用デバイス · ポッド(0%・2%)は別売り"],
-   f:[{n:["디바이스","Device","设备","デバイス"],c:"#9aa0a6",in:[0,2]}]},
+   f:[{n:["블랙","Black","黑色","ブラック"],c:"#1a1a1a",in:[0,2]}]},
   {id:"malone", b:"말론바", n:["말론바 35000 (0%)","Malone Bar 35000 (0%)","Malone Bar 35000 (0%)","Malone Bar 35000 (0%)"], p:28000, c:"#f08fa8", nic:[0], img:"img/f8b76d747349.webp",
    d:["35,000회 흡입 가능 · 액상 용량 22ml · 650mAh 배터리 · 3단계 출력 조절 · C타입 충전",
       "Up to 35,000 puffs · 22ml e-liquid · 650mAh battery · 3 power levels · USB-C charging",
@@ -706,13 +706,14 @@ var PRODUCTS = [
       {n:["웨딩피치","Wedding Peach","婚礼蜜桃","ウェディングピーチ"],c:"#2b2b2b",in:[1]},
       {n:["스트로베리","Strawberry","草莓","ストロベリー"],c:"#f06fa8",in:[1]},
       {n:["스피아민트","Spearmint","留兰香薄荷","スペアミント"],c:"#5fe0d0",in:[1]}]},
-  {id:"firerosedev", dev:1, b:"펠릭스", grp:["firerose","firerosedev"], on:["기기","Device","设备","本体"], n:["펠릭스 디바이스","FELIX Firerose Device","FELIX Firerose 设备","FELIX Firerose 本体"], p:15000, c:"#1a1a1a", nic:[1], img:"img/firerose-dev.jpg", det:["img/firerose-det-1.jpg","img/firerose-det-2.jpg"],
+  {id:"firerosedev", dev:1, nonic:1, b:"펠릭스", grp:["firerose","firerosedev"], on:["기기","Device","设备","本体"], n:["펠릭스 디바이스","FELIX Firerose Device","FELIX Firerose 设备","FELIX Firerose 本体"], p:15000, c:"#1a1a1a", nic:[1], img:"img/firerose-dev.jpg", det:["img/firerose-det-1.jpg","img/firerose-det-2.jpg"],
    tag:["기기","Device","设备","本体"],
    d:["파이어로즈 액상팟 전용 기기 · 2,200mAh 배터리 · 팟은 따로 구매",
       "Device for Firerose pods · 2,200mAh battery · Pods sold separately",
       "Firerose烟弹专用设备 · 2,200mAh电池 · 烟弹另购",
       "Firerose ポッド専用本体 · 2,200mAhバッテリー · ポッド別売り"],
-   f:[{n:["블랙","Black","黑色","ブラック"],c:"#1a1a1a",in:[1]}]},
+   f:[{n:["스틸","Steel","钢灰色","スチール"],c:"#a8adb3",in:[1]},
+      {n:["블랙","Black","黑色","ブラック"],c:"#1a1a1a",in:[1]}]},
   {id:"luffbar", b:"러프바", n:["러프바 60000 (0%)","Luffbar 60000 (0%)","Luffbar 60000 (0%)","Luffbar 60000 (0%)"], p:34900, c:"#8a4fd1", nic:[0], img:"img/f8c90ea90339.webp",
    d:["60,000회 흡입 가능 · 650mAh 배터리 · C타입 충전",
       "Up to 60,000 puffs · 650mAh battery · USB-C charging",
@@ -1032,7 +1033,7 @@ function viewDetail(v, p, n){
     });
     v.appendChild(gc);
   }
-  if(!p.mod && !p.mix){
+  if(!p.mod && !p.mix && !p.nonic){
   v.appendChild(el("div", "h3", T("nicl")));
   var ch = el("div", "chips");
   p.nic.forEach(function(k){
@@ -1044,7 +1045,7 @@ function viewDetail(v, p, n){
   var ship = NOSHIP.indexOf(n) < 0;
   if(!ship) v.appendChild(el("div", "noship", T("noShip")));
 
-  v.appendChild(el("div", "h3", T(p.dev ? (p.f.length > 1 ? "colr" : "opt") : "fl")));
+  v.appendChild(el("div", "h3", T(p.dev ? (p.f.length > 1 || p.colr ? "colr" : "opt") : "fl")));
   var tg = el("button", "toggle"); tg.setAttribute("aria-pressed", String(state.only));
   var bx = el("span", "box", state.only ? "✓" : ""); bx.setAttribute("aria-hidden", "true");
   tg.appendChild(bx); tg.appendChild(el("span", "", T("only")));
