@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무무베이프 MUMUVAPE · 라인업</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{
   --bg:#ffffff; --surface:#ffffff; --ink:#16181b; --muted:#555b64; --line:#e6e6e6;
@@ -189,6 +189,78 @@ a.bigbtn{display:block;text-align:center;text-decoration:none;box-sizing:border-
 .top.compact .brandname{font-size:26px}
 .top.compact .brandname::after{height:4px;margin-top:3px}
 .top.compact .kicker,.top.compact .langbar{display:none}
+
+/* ===== 테마: 클린 화이트 (2026-12-06, 시안 1번). 위 규칙을 덮어씀 ===== */
+:root{--ink:#111113;--muted:#6b6b73;--line:#e4e4e7;--soft:#f4f4f5;--orange:#111113;--on-orange:#ffffff;--blue:#e8691f;--warm:#fff4ea;--warm-ink:#c2560c}
+body{font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+.brandname,h1,.brand h2,.promo b,.gate h2,.h3,.gh,.gh2,.sh-h,.nic .pct,.tab,.stinq b{font-family:"Noto Sans KR",system-ui,sans-serif !important;font-weight:900;letter-spacing:-.02em}
+.brandname{font-size:clamp(30px,8vw,44px)}
+.brandname::after{display:none}
+.top.compact .brandname{font-size:20px}
+.kicker{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.head img,.gate img,.ph img.mas{transform:none}
+h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
+.brand h2,.h3{font-size:20px;font-weight:800}
+.gh{font-size:23px;font-weight:800}.gh2{font-size:19px;font-weight:800;border-left:0;padding-left:0}
+.top.compact{border-bottom:1px solid #ececef}
+.search{border:0;background:var(--soft);border-radius:14px}
+.chip{border:1px solid var(--line);font-weight:700}
+.chip[aria-pressed="true"]{border-color:var(--ink)}
+.toggle .box{border:1.5px solid #c4c4ca;border-radius:6px}
+.promo{border:0;border-radius:16px;background:var(--warm)}
+.promo b{font-size:clamp(17px,4.6vw,21px);font-weight:800}
+.promo span{color:var(--muted);font-weight:500}
+.tabs{gap:10px}
+.tab{border:0;border-radius:18px;background:var(--soft);box-shadow:none;min-height:92px;font-size:clamp(13.5px,3.7vw,16px);font-weight:700}
+.tab:active{transform:scale(.97);box-shadow:none}
+.tab[aria-current="true"]{background:var(--warm);transform:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.nics{gap:12px}
+.nic{border:0;border-radius:22px;background:var(--soft);min-height:136px}
+.nic.chr{background:var(--soft)}
+.nic.org{background:var(--ink);color:#fff}
+.nic .pct{font-weight:900}
+.back{border:1px solid var(--line);border-radius:999px;font-weight:500}
+.grid{gap:16px 12px}
+.card{border:0;border-radius:0;background:transparent}
+.ph{border-bottom:0;border-radius:18px;background:var(--soft)}
+.ph img{mix-blend-mode:multiply}
+.ci{padding:8px 2px 4px}
+.cn{font-weight:500;font-size:15px}
+.cp{font-weight:700;font-size:15px}
+.cs{font-weight:500;color:var(--ok)}
+.badge{border:0;border-radius:999px;background:var(--ink);color:#fff}
+.dt .ph{border:0;border-radius:22px}
+.list{border:1px solid #ececef;border-radius:18px}
+.row{border-top:1px solid #f0f0f2}
+.dot{border:0;border-radius:6px;width:10px;height:30px}
+.tag{border:0;border-radius:999px}
+.brand .cnt{border:0;background:var(--soft);border-radius:999px;font-weight:500}
+.btn,.bigbtn,.gate button{border:0;border-radius:14px}
+.gate button{background:var(--soft)}
+.gate button.go{background:var(--ink);color:#fff}
+.addb,.stp .addb{border-radius:999px;padding:5px 13px}
+.stp button{border:1px solid var(--line);border-radius:999px}
+.cartbar{border:0;border-radius:999px;box-shadow:0 8px 24px rgba(17,17,19,.25);padding:12px 22px}
+.dock{height:calc(46px + env(safe-area-inset-bottom,0px));border-top:1px solid #ececef}
+.dock .kk{border-radius:10px;padding:8px 14px}
+.langbar button{border:1px solid var(--line);font-weight:500}
+.sheet-in{border:0;border-radius:22px;padding:16px 18px}
+.sh-h button{border:0;background:var(--soft);border-radius:999px}
+.cl{border-top:1px solid #f0f0f2}
+.tot{border-top:1px solid var(--line)}
+.msg{border:1px solid var(--line);border-radius:12px}
+.toast{border-radius:999px}
+.noship,.stinq{border:0;border-radius:16px;background:var(--soft)}
+.stinq b{color:var(--warm-ink)}
+.gc{border:1px solid var(--line);border-radius:16px}
+.gc[aria-pressed="true"]{border-color:var(--ink);background:var(--warm);box-shadow:inset 0 0 0 1px var(--ink)}
+.gst,.ginfo{border:1px solid var(--line);border-radius:14px}
+.gir{border-top:1px solid #f0f0f2}
+.gscc{border:1px solid var(--line)}
+.gscc:first-child{border-radius:12px 0 0 12px}.gscc:last-child{border-radius:0 12px 12px 0}
+.gt th,.gt td{border:1px solid var(--line)}
+.gwarn{border-top:1px solid var(--line)}
+.detimg{border-radius:0}
 </style>
 </head>
 <body>
