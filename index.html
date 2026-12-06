@@ -190,6 +190,9 @@ a.bigbtn{display:block;text-align:center;text-decoration:none;box-sizing:border-
 .top.compact .brandname::after{height:4px;margin-top:3px}
 .top.compact .kicker,.top.compact .langbar{display:none}
 
+.cp .was{color:#9a9aa2;font-weight:500;font-size:.85em;margin-right:6px;text-decoration-thickness:1.5px}
+.cp .now{color:#e5484d;font-weight:800}
+.cp .sale{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
 /* ===== 테마: 클린 화이트 (2026-12-06, 시안 1번). 위 규칙을 덮어씀 ===== */
 :root{--ink:#111113;--muted:#6b6b73;--line:#e4e4e7;--soft:#f4f4f5;--orange:#111113;--on-orange:#ffffff;--blue:#e8691f;--warm:#fff4ea;--warm-ink:#c2560c}
 body{font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
@@ -424,7 +427,7 @@ var PRODUCTS = [
       {n:["파인애플","Pineapple","菠萝","パイナップル"],c:"#ffe14d",in:[1]},
       {n:["아이스멘솔","Ice Menthol","冰薄荷","アイスメンソール"],c:"#6ec6ff",in:[1]},
       {n:["그레이프","Grape","葡萄","グレープ"],c:"#8a4fd1",in:[]}]},
-  {id:"tokyobar", b:"동경바", n:["동경바 50000 (1%)","TOKYO BAR 50000 (1%)","TOKYO BAR 50000 (1%)","TOKYO BAR 50000 (1%)"], p:29800, c:"#ff6b6b", nic:[1], det:DET_TOKYO, img:"img/7809704e6694.webp",
+  {id:"tokyobar", b:"동경바", n:["동경바 50000 (1%)","TOKYO BAR 50000 (1%)","TOKYO BAR 50000 (1%)","TOKYO BAR 50000 (1%)"], p:29800, op:30900, c:"#ff6b6b", nic:[1], det:DET_TOKYO, img:"img/7809704e6694.webp",
    d:["50,000회 흡입 가능 · 액상 용량 35ml · 750mAh 배터리 · 쿨링 3단계 조절 · C타입 충전",
       "Up to 50,000 puffs · 35ml e-liquid · 750mAh battery · 3 cooling levels · USB-C charging",
       "可抽约50,000口 · 烟油容量35ml · 750mAh电池 · 3档冷感调节 · Type-C充电",
@@ -837,6 +840,7 @@ function pick(o){ return o[lang] || o.ko; }
 function bname(b){ return (lang !== "ko" && BR[b] && BR[b][lang]) || b; }
 function price(n){ if(!n) return T("askp"); return lang === "ko" ? n.toLocaleString("ko-KR") + "원" : "₩" + n.toLocaleString("en-US"); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function priceEl(p){ var d = el("div", "cp"); if(p.op && p.p && p.op > p.p){ d.appendChild(el("s", "was", price(p.op))); d.appendChild(el("span", "now", price(p.p))); d.appendChild(el("span", "sale", {ko:"할인",en:"SALE",zh:"特价",ja:"セール"}[lang] || "SALE")); } else d.textContent = price(p.p); return d; }
 function findP(id){ return PRODUCTS.filter(function(p){return p.id === id})[0]; }
 function inStock(f, n){ return f.in.indexOf(n) >= 0; }
 // 맛마다 농도가 다른 메뉴(mix:1)는 맛의 nk가 그 맛의 농도
@@ -933,7 +937,7 @@ function viewList(v){
     var ci = el("div", "ci");
     ci.appendChild(el("div", "cb", bname(p.b)));
     ci.appendChild(el("div", "cn", p.n[LI[lang]]));
-    ci.appendChild(el("div", "cp", price(p.p)));
+    ci.appendChild(priceEl(p));
     var have = p.f.filter(function(f){ return ns.some(function(n){ return inStock(f, n); }); }).length;
     ci.appendChild(el("div", "cs", p.dev ? T("inS") : T("fc").replace("{a}", have).replace("{b}", p.f.length)));
     a.appendChild(ci); g.appendChild(a);
@@ -957,7 +961,7 @@ function viewDevices(v){
     var ci = el("div", "ci");
     ci.appendChild(el("div", "cb", bname(p.b)));
     ci.appendChild(el("div", "cn", p.n[LI[lang]]));
-    ci.appendChild(el("div", "cp", price(p.p)));
+    ci.appendChild(priceEl(p));
     ci.appendChild(el("div", "cs", p.f.map(function(f){ return f.n[LI[lang]]; }).join(" · ")));
     a.appendChild(ci); g.appendChild(a);
   });
@@ -989,7 +993,7 @@ function viewDetail(v, p, n){
   var tx = el("div", "tx");
   tx.appendChild(el("div", "cb", bname(p.b)));
   tx.appendChild(el("h1", "", p.n[LI[lang]]));
-  tx.appendChild(el("div", "cp", price(p.p)));
+  tx.appendChild(priceEl(p));
   var dd = p.d[LI[lang]];
   if(dd.indexOf(" · ") > 0){
     var ul = el("ul", "spec");
