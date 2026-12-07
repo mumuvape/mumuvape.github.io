@@ -1296,11 +1296,11 @@ ja:{h:"あなたに合う製品を探す",s:"いくつか答えるだけで、�
   bud:["デバイスの予算は？",[["50","5万ウォン以下"],["70","7万ウォン以下"],["any","気にしない"]]]},
  r:{nic:"ニコチン{n}%",flav:"好きな味{n}種類",puff:"{n}回吸引",ice:"クーリング調整可",pod:"デバイス別売り",best:"人気製品",mtl:"口吸いに最適",dtl:"肺吸いに最適",bat:"バッテリー{n}mAh",small:"小さくて軽い",col:"{n}色",easy:"使いやすい",bud:"予算内",beg:"初心者におすすめ"}}
 };
-// 기기 특징 점수 (0~3): m 입호흡, d 폐호흡, b 배터리, s 작고 가벼움, e 쓰기 쉬움
+// 기기 특징 점수 (0~3): m 입호흡, d 폐호흡 (매장 폐호흡 기기는 프릭스·하복2뿐, d 2 미만은 폐호흡 추천에서 빠짐), b 배터리, s 작고 가벼움, e 쓰기 쉬움
 var QZD = {
- dooms:{m:2,d:1,b:1,s:2,e:3}, jellomax:{m:3,d:1,b:1,s:1,e:2}, jello:{m:3,d:0,b:0,s:2,e:2}, jello1225:{m:3,d:0,b:0,s:2,e:1},
- xros6:{m:3,d:1,b:1,s:3,e:3}, vmatei3:{m:3,d:1,b:0,s:3,e:3}, malones:{m:2,d:2,b:2,s:1,e:1}, malonedev:{m:1,d:3,b:1,s:0,e:1},
- malonegon:{m:1,d:3,b:1,s:0,e:1}, prix:{m:1,d:3,b:3,s:0,e:1}, havok2:{m:1,d:3,b:3,s:0,e:0}, valmaxpro:{m:2,d:2,b:3,s:1,e:2}
+ dooms:{m:3,d:0,b:1,s:2,e:3}, jellomax:{m:3,d:0,b:1,s:1,e:2}, jello:{m:3,d:0,b:0,s:2,e:2}, jello1225:{m:3,d:0,b:0,s:2,e:1},
+ xros6:{m:3,d:0,b:1,s:3,e:3}, vmatei3:{m:3,d:0,b:0,s:3,e:3}, malones:{m:3,d:0,b:2,s:1,e:1}, malonedev:{m:3,d:0,b:1,s:0,e:1},
+ malonegon:{m:3,d:0,b:1,s:0,e:1}, prix:{m:2,d:3,b:3,s:0,e:1}, havok2:{m:1,d:3,b:3,s:0,e:0}, valmaxpro:{m:3,d:0,b:3,s:1,e:2}
 };
 // 맛 분류 (한국어 맛 이름 기준)
 var QZK = {
@@ -1352,7 +1352,7 @@ function qzDev(a, R){
     if(!p.f.some(function(f){ return inStock(f, 0); })) return;
     var s = 0, why = [], inh = a.inh === "u" || !a.inh ? (a.exp === "vape" ? null : "mtl") : a.inh;
     if(inh === "mtl"){ s += q.m * 8; if(q.m >= 3) why.push(R.mtl); }
-    else if(inh === "dtl"){ s += q.d * 8; if(q.d >= 3) why.push(R.dtl); }
+    else if(inh === "dtl"){ if(q.d < 2) return; s += q.d * 8; if(q.d >= 3) why.push(R.dtl); }
     else s += Math.max(q.m, q.d) * 5;
     (a.pri || []).forEach(function(k){
       if(k === "bat"){ s += q.b * 6; if(q.b >= 2) why.push(qzFmt(R.bat, qzNum(p.d[0], /(\d[\d,]*)\s*mAh/).toLocaleString("en-US"))); }
