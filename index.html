@@ -232,6 +232,15 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .cp{font-weight:700;font-size:15px}
 .cs{font-weight:500;color:var(--ok)}
 .badge{border:0;border-radius:999px;background:var(--ink);color:#fff}
+.bdgs{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.bdgs .badge{position:static}
+.badge.best{background:#e5484d;color:#fff}
+.bnote{font-size:13px;color:#8a8a92;margin-top:2px}
+.bund{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 6px}
+.bc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--soft);text-decoration:none;color:var(--ink)}
+.bc img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:#fff;flex:none}
+.bc .bn{font-size:14px;font-weight:500;line-height:1.3}
+.bc .cp{font-size:14px;margin-top:2px}
 .dt .ph{border:0;border-radius:22px}
 .list{border:1px solid #ececef;border-radius:18px}
 .row{border-top:1px solid #f0f0f2}
@@ -462,7 +471,7 @@ var PRODUCTS = [
       {n:["아이스라임","Ice Lime","冰青柠","アイスライム"],c:"#9be15d",in:[1]},
       {n:["오렌지밀키스","Orange Milkiss","橙味牛奶苏打","オレンジミルキス"],c:"#ffb347",in:[1]},
       {n:["허니자몽티","Honey Grapefruit Tea","蜂蜜西柚茶","ハニーグレープフルーツティー"],c:"#ff7f6b",in:[1]}]},
-  {id:"dojorenewal", b:"도조 오팔", n:["도조 오팔 20000 리뉴얼 (1%)","Dojo Opal 20000 Renewal (1%)","Dojo Opal 20000 新版 (1%)","Dojo Opal 20000 リニューアル (1%)"], p:27000, c:"#a0305f", nic:[1], img:"img/a707ce744d46.webp",
+  {id:"dojorenewal", best:1, b:"도조 오팔", n:["도조 오팔 20000 리뉴얼 (1%)","Dojo Opal 20000 Renewal (1%)","Dojo Opal 20000 新版 (1%)","Dojo Opal 20000 リニューアル (1%)"], p:27000, c:"#a0305f", nic:[1], img:"img/a707ce744d46.webp",
    tag:["리뉴얼","Renewal","新版","リニューアル"],
    d:["20,000회 흡입 가능 · 액상 용량 20ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
       "Up to 20,000 puffs · 20ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
@@ -518,7 +527,7 @@ var PRODUCTS = [
       {n:["마지 메론","Mazi Melon","蜜瓜","マジメロン"],c:"#b6e36b",in:[1]},
       {n:["미도리 애플","Midori Apple","青苹果","緑アップル"],c:"#7ed957",in:[1]},
       {n:["후와후와 블루베리","Fuwafuwa Buru-beri","蓝莓","ふわふわブルーベリー"],c:"#4a63d9",in:[1]}]},
-  {id:"dragon1", b:"드래곤바", n:["드래곤바 50000 (1%)","Dragon Bar 50000 (1%)","Dragon Bar 50000 (1%)","Dragon Bar 50000 (1%)"], p:35000, c:"#e5484d", nic:[1], img:"img/8c8a97cadfc2.webp",
+  {id:"dragon1", best:1, b:"드래곤바", n:["드래곤바 50000 (1%)","Dragon Bar 50000 (1%)","Dragon Bar 50000 (1%)","Dragon Bar 50000 (1%)"], p:35000, c:"#e5484d", nic:[1], img:"img/8c8a97cadfc2.webp",
    d:["50,000회 흡입 가능 · 액상 용량 30ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
       "Up to 50,000 puffs · 30ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
       "可抽约50,000口 · 烟油容量30ml · 1000mAh电池 · 2档功率调节 · Type-C充电",
@@ -529,7 +538,7 @@ var PRODUCTS = [
       {n:["애플알로에","Apple Aloe","苹果芦荟","アップルアロエ"],c:"#9be15d",in:[1]},
       {n:["바나나우유","Banana Milk","香蕉牛奶","バナナミルク"],c:"#ffe9a8",in:[1]},
       {n:["블루라즈","Bluerazz","蓝覆盆子","ブルーラズ"],c:"#3d8bff",in:[1]}]},
-  {id:"dragon0", b:"드래곤바", n:["드래곤바 50000 (0%)","Dragon Bar 50000 (0%)","Dragon Bar 50000 (0%)","Dragon Bar 50000 (0%)"], p:28900, c:"#f4a261", nic:[0], img:"img/ce32ed937ace.webp",
+  {id:"dragon0", best:1, b:"드래곤바", n:["드래곤바 50000 (0%)","Dragon Bar 50000 (0%)","Dragon Bar 50000 (0%)","Dragon Bar 50000 (0%)"], p:28900, c:"#f4a261", nic:[0], img:"img/ce32ed937ace.webp",
    d:["50,000회 흡입 가능 · 액상 용량 30ml · 1000mAh 배터리 · 2단계 출력 조절 · C타입 충전",
       "Up to 50,000 puffs · 30ml e-liquid · 1000mAh battery · 2 power levels · USB-C charging",
       "可抽约50,000口 · 烟油容量30ml · 1000mAh电池 · 2档功率调节 · Type-C充电",
@@ -585,7 +594,7 @@ var PRODUCTS = [
       {n:["더블슬로우블로우","Double Slow Blow","双倍 Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[2]},
       {n:["아틱민트","Arctic Mint","北极薄荷","アークティックミント"],c:"#6ec6ff",in:[2]},
       {n:["판타지파인애플","Fantasy Pineapple","幻想菠萝","ファンタジーパイナップル"],c:"#ffe14d",in:[2]}]},
-  {id:"nastyone0", b:"네스티", n:["네스티원 엔파드 40000 (0%)","Nasty One NPOD 40000 (0%)","Nasty One NPOD 40000 (0%)","Nasty One NPOD 40000 (0%)"], p:22500, c:"#ffb38a", nic:[0], det:DET_NASTY0, img:"img/30c4ab332302.webp",
+  {id:"nastyone0", with:["nastydevice"], best:1, b:"네스티", n:["네스티원 엔파드 40000 (0%)","Nasty One NPOD 40000 (0%)","Nasty One NPOD 40000 (0%)","Nasty One NPOD 40000 (0%)"], p:22500, c:"#ffb38a", nic:[0], det:DET_NASTY0, img:"img/30c4ab332302.webp",
    d:["디바이스 별도 구매 필요 · 40,000회 흡입 가능 · 액상 용량 22ml",
       "Device sold separately · Up to 40,000 puffs · 22ml e-liquid",
       "需另购设备 · 可抽约40,000口 · 烟油容量22ml",
@@ -600,7 +609,7 @@ var PRODUCTS = [
       {n:["아틱민트","Arctic Mint","北极薄荷","アークティックミント"],c:"#6ec6ff",in:[0]},
       {n:["빔토불","Vimto Bull","Vimto Bull","ビムトブル"],c:"#8e2c6e",in:[0]},
       {n:["VCT(바닐라커스타드토바코)","VCT (Vanilla Custard Tobacco)","VCT（香草奶油烟草）","VCT（バニラカスタードタバコ）"],c:"#c9a063",in:[0]}]},
-  {id:"nastyone2", b:"네스티", n:["네스티원 엔파드 40000 (2%)","Nasty One NPOD 40000 (2%)","Nasty One NPOD 40000 (2%)","Nasty One NPOD 40000 (2%)"], p:23900, c:"#f08fa8", nic:[2], det:DET_NASTY2, img:"img/4c695331b6da.webp",
+  {id:"nastyone2", with:["nastydevice"], b:"네스티", n:["네스티원 엔파드 40000 (2%)","Nasty One NPOD 40000 (2%)","Nasty One NPOD 40000 (2%)","Nasty One NPOD 40000 (2%)"], p:23900, c:"#f08fa8", nic:[2], det:DET_NASTY2, img:"img/4c695331b6da.webp",
    d:["디바이스 별도 구매 필요 · 40,000회 흡입 가능 · 액상 용량 22ml",
       "Device sold separately · Up to 40,000 puffs · 22ml e-liquid",
       "需另购设备 · 可抽约40,000口 · 烟油容量22ml",
@@ -612,7 +621,7 @@ var PRODUCTS = [
       {n:["알로에그레이프","Aloe Grape","芦荟葡萄","アロエグレープ"],c:"#a58ad9",in:[2]},
       {n:["더블슬로우블로우","Double Slow Blow","双倍 Slow Blow","ダブルスローブロー"],c:"#5b3fa0",in:[2]},
       {n:["애플레몬에이드","Apple Lemonade","苹果柠檬水","アップルレモネード"],c:"#b6e36b",in:[2]}]},
-  {id:"nastydevice", dev:1, colr:1, b:"네스티", n:["네스티원 디바이스","Nasty One Device","Nasty One Device","Nasty One Device"], p:23400, c:"#9aa0a6", nic:[0,2], img:"img/6a2571c635f3.webp",
+  {id:"nastydevice", with:["nastyone0","nastyone2"], dev:1, colr:1, b:"네스티", n:["네스티원 디바이스","Nasty One Device","Nasty One Device","Nasty One Device"], p:23400, c:"#9aa0a6", nic:[0,2], img:"img/6a2571c635f3.webp",
    tag:["디바이스","Device","设备","デバイス"],
    d:["네스티원 엔파드를 사용하기 위한 디바이스 · 팟(0%, 2%)은 따로 구매",
       "Device for Nasty One NPOD · Pods (0%, 2%) sold separately",
@@ -642,7 +651,7 @@ var PRODUCTS = [
       {n:["키위","Kiwi","猕猴桃","キウイ"],c:"#9bc53d",in:[0]},
       {n:["스트로베리요거트","Strawberry Yogurt","草莓酸奶","ストロベリーヨーグルト"],c:"#ff8fa3",in:[0]},
       {n:["자스민 그린티","Jasmine Green Tea","茉莉绿茶","ジャスミン緑茶"],c:"#a8d08d",in:[0]}]},
-  {id:"kaorin", mix:1, b:"카오린", n:["카오린팟 0%/1%","Kaorin Pod 0%/1%","Kaorin Pod 0%/1%","Kaorin Pod 0%/1%"], p:19000, c:"#9bc53d", nic:[0,1], img:"img/7212e97c54fa.webp",
+  {id:"kaorin", with:["kaorindevice"], mix:1, b:"카오린", n:["카오린팟 0%/1%","Kaorin Pod 0%/1%","Kaorin Pod 0%/1%","Kaorin Pod 0%/1%"], p:19000, c:"#9bc53d", nic:[0,1], img:"img/7212e97c54fa.webp",
    d:["디바이스 별도 구매 필요",
       "Device sold separately",
       "需另购设备",
@@ -661,7 +670,7 @@ var PRODUCTS = [
       {n:["프렌치요거트","French Yogurt","法式酸奶","フレンチヨーグルト"],c:"#f5e6c8",nk:1,in:[1]},
       {n:["히비 자허블","Hibi Grapefruit Honey Black Tea","Hibi 西柚蜂蜜红茶","Hibi グレープフルーツハニーブラックティー"],c:"#c0398f",nk:1,in:[1]},
       {n:["유키말차","Yuki Matcha","雪抹茶","ユキ抹茶"],c:"#8fbf6a",nk:1,in:[1]}]},
-  {id:"kaorindevice", dev:1, b:"카오린", n:["카오린 디바이스","Kaorin Device","Kaorin Device","Kaorin Device"], p:13000, c:"#2b2b2b", nic:[0,1], img:"img/50e4f30f647a.webp",
+  {id:"kaorindevice", with:["kaorin"], dev:1, b:"카오린", n:["카오린 디바이스","Kaorin Device","Kaorin Device","Kaorin Device"], p:13000, c:"#2b2b2b", nic:[0,1], img:"img/50e4f30f647a.webp",
    tag:["디바이스","Device","设备","デバイス"],
    d:["카오린팟을 사용하기 위한 디바이스 · 팟(0%, 1%)은 따로 구매",
       "Device for Kaorin Pod · Pods (0%, 1%) sold separately",
@@ -692,7 +701,7 @@ var PRODUCTS = [
       {n:["소프트토바코","Soft Tobacco","柔和烟草","ソフトタバコ"],c:"#c9a26b",in:[2]},
       {n:["로스트토바코","Roast Tobacco","烘焙烟草","ローストタバコ"],c:"#8b5a2b",in:[2]},
       {n:["클래식토바코","Classic Tobacco","经典烟草","クラシックタバコ"],c:"#a0703c",in:[2]}]},
-  {id:"firerose", b:"펠릭스", grp:["firerose","firerosedev"], on:["액상팟","Pod","烟弹","ポッド"], n:["펠릭스 파이어로즈 30000 (1%)","FELIX Firerose 30000 (1%)","FELIX Firerose 30000 (1%)","FELIX Firerose 30000 (1%)"], p:20000, c:"#e5484d", nic:[1], img:"img/firerose-pod.jpg", det:["img/firerose-det-1.jpg","img/firerose-det-2.jpg"],
+  {id:"firerose", with:["firerosedev"], b:"펠릭스", grp:["firerose","firerosedev"], on:["액상팟","Pod","烟弹","ポッド"], n:["펠릭스 파이어로즈 30000 (1%)","FELIX Firerose 30000 (1%)","FELIX Firerose 30000 (1%)","FELIX Firerose 30000 (1%)"], p:20000, c:"#e5484d", nic:[1], img:"img/firerose-pod.jpg", det:["img/firerose-det-1.jpg","img/firerose-det-2.jpg"],
    d:["파이어로즈 기기에 끼워 쓰는 액상팟 · 30,000회 흡입 가능 · 액상 용량 18ml · 기기 별도 구매",
       "Pod for the Firerose device · Up to 30,000 puffs · 18ml e-liquid · Device sold separately",
       "Firerose设备专用烟弹 · 可抽约30,000口 · 烟油容量18ml · 设备需另购",
@@ -704,7 +713,7 @@ var PRODUCTS = [
       {n:["웨딩피치","Wedding Peach","婚礼蜜桃","ウェディングピーチ"],c:"#2b2b2b",in:[1]},
       {n:["스트로베리","Strawberry","草莓","ストロベリー"],c:"#f06fa8",in:[1]},
       {n:["스피아민트","Spearmint","留兰香薄荷","スペアミント"],c:"#5fe0d0",in:[1]}]},
-  {id:"firerosedev", dev:1, nonic:1, b:"펠릭스", grp:["firerose","firerosedev"], on:["기기","Device","设备","本体"], n:["펠릭스 디바이스","FELIX Firerose Device","FELIX Firerose 设备","FELIX Firerose 本体"], p:15000, c:"#1a1a1a", nic:[1], img:"img/firerose-dev.jpg", det:["img/firerose-det-1.jpg","img/firerose-det-2.jpg"],
+  {id:"firerosedev", with:["firerose"], dev:1, nonic:1, b:"펠릭스", grp:["firerose","firerosedev"], on:["기기","Device","设备","本体"], n:["펠릭스 디바이스","FELIX Firerose Device","FELIX Firerose 设备","FELIX Firerose 本体"], p:15000, c:"#1a1a1a", nic:[1], img:"img/firerose-dev.jpg", det:["img/firerose-det-1.jpg","img/firerose-det-2.jpg"],
    tag:["디바이스","Device","设备","デバイス"],
    d:["파이어로즈 액상팟 전용 기기 · 2,200mAh 배터리 · 2단계 출력 조절 · 팟은 따로 구매",
       "Device for Firerose pods · 2,200mAh battery · 2 power levels · Pods sold separately",
@@ -746,7 +755,7 @@ var PRODUCTS = [
       {n:["건메탈","Gunmetal","枪灰色","ガンメタル"],c:"#5a5d63",in:[0]},
       {n:["메탈실버","Metal Silver","金属银","メタルシルバー"],c:"#c4c7cc",in:[0]},
       {n:["샌드골드","Sand Gold","沙金色","サンドゴールド"],c:"#d9cfb8",in:[0]}]},
-  {id:"dooms", mod:1, dev:1, tag:["입문자추천","Beginner Pick","新手推荐","初心者おすすめ"], tagc:"#e8691f", b:"오키노", n:["둠스 DOOMS","DOOMS","DOOMS","DOOMS"], p:50000, c:"#2b2b2b", nic:[0], img:"img/bbff21354522.webp", det:["img/dooms-det-1.jpg","img/dooms-det-2.jpg","img/dooms-det-3.jpg","img/dooms-det-4.jpg"],
+  {id:"dooms", best:1, mod:1, dev:1, tag:["입문자추천","Beginner Pick","新手推荐","初心者おすすめ"], tagc:"#e8691f", b:"오키노", n:["둠스 DOOMS","DOOMS","DOOMS","DOOMS"], p:50000, c:"#2b2b2b", nic:[0], img:"img/bbff21354522.webp", det:["img/dooms-det-1.jpg","img/dooms-det-2.jpg","img/dooms-det-3.jpg","img/dooms-det-4.jpg"],
    d:["배터리 2000mAh · USB-C 충전 · 팟 0.4Ω / 0.6Ω · 팟 용량 4.7ml",
       "2000mAh battery · USB-C charging · 0.4Ω / 0.6Ω pods · 4.7ml pod capacity",
       "2000mAh电池 · USB-C充电 · 烟弹0.4Ω / 0.6Ω · 烟弹容量4.7ml",
@@ -754,7 +763,7 @@ var PRODUCTS = [
    f:[{n:["블랙","Black","黑色","ブラック"],c:"#2b2b2b",in:[0]},
       {n:["화이트","White","白色","ホワイト"],c:"#f2f2f2",in:[0]},
       {n:["실버","Silver","银色","シルバー"],c:"#b8b8b8",in:[0]}]},
-  {id:"jellomax", mod:1, dev:1, b:"헬베이프", n:["젤로맥스 JELLO MAX","JELLO MAX","JELLO MAX","JELLO MAX"], p:65000, c:"#c0c0c0", nic:[0], img:"img/ee4bcfdee9a5.webp", det:DET_JELLOMAX,
+  {id:"jellomax", best:1, mod:1, dev:1, b:"헬베이프", n:["젤로맥스 JELLO MAX","JELLO MAX","JELLO MAX","JELLO MAX"], p:65000, c:"#c0c0c0", nic:[0], img:"img/ee4bcfdee9a5.webp", det:DET_JELLOMAX,
    d:["배터리 1900mAh · USB-C 충전 · 팟 0.6Ω / 1.0Ω · 팟 용량 4ml / 5ml",
       "1900mAh battery · USB-C charging · 0.6Ω / 1.0Ω pods · 4ml / 5ml pod capacity",
       "1900mAh电池 · USB-C充电 · 烟弹0.6Ω / 1.0Ω · 烟弹容量4ml / 5ml",
@@ -810,7 +819,7 @@ var PRODUCTS = [
       "1500mAh电池 · USB-C充电 · 烟弹0.4Ω / 0.7Ω / 1.0Ω · 烟弹容量3ml",
       "バッテリー1500mAh · USB-C充電 · ポッド0.4Ω / 0.7Ω / 1.0Ω · ポッド容量3ml"],
    f:[{n:["블랙","Black","黑色","ブラック"],c:"#2b2b2b",in:[0]}]},
-  {id:"valmaxpro", mod:1, dev:1, b:"유웰", n:["발라리안 맥스프로 MAX PRO","Valyrian MAX PRO","Valyrian MAX PRO","Valyrian MAX PRO"], p:78000, c:"#b9b0d8", nic:[0], img:"img/valmaxpro.jpg", det:["img/valmaxpro-det-01.jpg","img/valmaxpro-det-02.gif","img/valmaxpro-det-03.jpg","img/valmaxpro-det-04.jpg","img/valmaxpro-det-05.jpg","img/valmaxpro-det-06.gif","img/valmaxpro-det-07.jpg","img/valmaxpro-det-08.gif","img/valmaxpro-det-09.jpg","img/valmaxpro-det-10.gif","img/valmaxpro-det-11.jpg","img/valmaxpro-det-12.jpg","img/valmaxpro-det-13.gif","img/valmaxpro-det-14.gif","img/valmaxpro-det-15.gif","img/valmaxpro-det-16.jpg","img/valmaxpro-det-17.jpg","img/valmaxpro-det-18.gif","img/valmaxpro-det-19.jpg","img/valmaxpro-det-20.jpg","img/valmaxpro-det-21.jpg","img/valmaxpro-det-22.jpg","img/valmaxpro-det-23.jpg","img/valmaxpro-det-24.jpg","img/valmaxpro-det-25.jpg","img/valmaxpro-det-26.jpg"],
+  {id:"valmaxpro", best:1, mod:1, dev:1, b:"유웰", n:["발라리안 맥스프로 MAX PRO","Valyrian MAX PRO","Valyrian MAX PRO","Valyrian MAX PRO"], p:78000, c:"#b9b0d8", nic:[0], img:"img/valmaxpro.jpg", det:["img/valmaxpro-det-01.jpg","img/valmaxpro-det-02.gif","img/valmaxpro-det-03.jpg","img/valmaxpro-det-04.jpg","img/valmaxpro-det-05.jpg","img/valmaxpro-det-06.gif","img/valmaxpro-det-07.jpg","img/valmaxpro-det-08.gif","img/valmaxpro-det-09.jpg","img/valmaxpro-det-10.gif","img/valmaxpro-det-11.jpg","img/valmaxpro-det-12.jpg","img/valmaxpro-det-13.gif","img/valmaxpro-det-14.gif","img/valmaxpro-det-15.gif","img/valmaxpro-det-16.jpg","img/valmaxpro-det-17.jpg","img/valmaxpro-det-18.gif","img/valmaxpro-det-19.jpg","img/valmaxpro-det-20.jpg","img/valmaxpro-det-21.jpg","img/valmaxpro-det-22.jpg","img/valmaxpro-det-23.jpg","img/valmaxpro-det-24.jpg","img/valmaxpro-det-25.jpg","img/valmaxpro-det-26.jpg"],
    d:["배터리 2600mAh · USB-C 충전 · 팟 0.5Ω / 0.6Ω / 0.8Ω · 팟 용량 6ml",
       "2600mAh battery · USB-C charging · 0.5Ω / 0.6Ω / 0.8Ω pods · 6ml pod capacity",
       "2600mAh电池 · USB-C充电 · 烟弹0.5Ω / 0.6Ω / 0.8Ω · 烟弹容量6ml",
@@ -872,7 +881,10 @@ function photo(p, n){
   if(src){ i.src = src; i.alt = p.n[LI[lang]]; }
   else { i.src = MAS; i.alt = ""; i.className = "mas"; }
   d.appendChild(i);
-  if(p.tag){ var bg = el("span", "badge", p.tag[LI[lang]]); if(p.tagc) bg.style.background = p.tagc, bg.style.color = "#fff"; d.appendChild(bg); }
+  var bs = el("div", "bdgs");
+  if(p.best) bs.appendChild(el("span", "badge best", "BEST"));
+  if(p.tag){ var bg = el("span", "badge", p.tag[LI[lang]]); if(p.tagc) bg.style.background = p.tagc, bg.style.color = "#fff"; bs.appendChild(bg); }
+  if(bs.firstChild) d.appendChild(bs);
   return d;
 }
 
@@ -995,7 +1007,22 @@ function trImg(s){
   var still = /^valmaxpro-det-(02|08|18)$/.test(m[1]);
   return "img/" + m[1] + "-" + lang + (m[2] === "gif" && !still ? ".gif" : ".jpg");
 }
+function bundle(v, p){
+  var qs = (p.with || []).map(findP).filter(function(q){ return q && !q.hide; });
+  if(!qs.length) return;
+  v.appendChild(el("div", "h3", {ko:"같이 사면 좋아요",en:"Goes well with",zh:"搭配购买",ja:"一緒にどうぞ"}[lang]));
+  v.appendChild(el("div", "bnote", p.dev ? {ko:"이 기기에 끼워 쓰는 팟이에요",en:"Pods that fit this device",zh:"适用于本设备的烟弹",ja:"このデバイスに使えるポッドです"}[lang] : {ko:"이 팟을 쓰려면 기기가 필요해요",en:"You need this device to use the pod",zh:"使用此烟弹需要该设备",ja:"このポッドにはデバイスが必要です"}[lang]));
+  var g = el("div", "bund");
+  qs.forEach(function(q){
+    var a = el("a", "bc"); a.href = "#p-" + q.id + "-" + q.nic[0];
+    var im = document.createElement("img"); im.src = q.img || MAS; im.alt = ""; a.appendChild(im);
+    var t = el("div", "bt"); t.appendChild(el("div", "bn", q.n[LI[lang]])); t.appendChild(priceEl(q)); a.appendChild(t);
+    g.appendChild(a);
+  });
+  v.appendChild(g);
+}
 function detail(v, p){
+  bundle(v, p);
   if(!p.det) return;
   v.appendChild(el("div", "h3", T("detT")));
   var dd = (Array.isArray(p.det) || typeof p.det === "string") ? p.det : (p.det[lang] || p.det.ko);
