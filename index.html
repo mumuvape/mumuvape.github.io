@@ -1083,7 +1083,7 @@ function viewDevices(v){
 // 상세 이미지 번역본: img/x.jpg → img/x-en.jpg (아래 규칙에 맞는 파일만, 나머지는 원본 사용)
 function trImg(s){
   if(lang === "ko") return s;
-  var m = /^img\/((?:dooms|prix|duo|valmaxpro|malones)-det-\w+)\.(jpg|png|gif)$/.exec(s);
+  var m = /^img\/((?:dooms|prix|duo|valmaxpro|malones|havok2)-det-\w+)\.(jpg|png|gif)$/.exec(s);
   if(!m || /^malones-det-(02|14|26|30)$/.test(m[1])) return s;
   var still = /^valmaxpro-det-(02|08|18)$/.test(m[1]);
   return "img/" + m[1] + "-" + lang + (m[2] === "gif" && !still ? ".gif" : ".jpg");
