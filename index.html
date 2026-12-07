@@ -213,6 +213,7 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .promo{border:0;border-radius:16px;background:var(--warm)}
 .promo b{font-size:clamp(17px,4.6vw,21px);font-weight:800}
 .promo span{color:var(--muted);font-weight:500}
+.promo .ex{font-style:normal;color:#a3a3ab;font-size:12px}
 .tabs{gap:10px}
 .tab{border:0;border-radius:18px;background:var(--soft);box-shadow:none;min-height:92px;font-size:clamp(13.5px,3.7vw,16px);font-weight:700}
 .tab:active{transform:scale(.97);box-shadow:none}
@@ -366,7 +367,8 @@ var NICS = [0,1,2,3,5];
 var PROMOS = [
   {k:"b",
    t:{ko:"일회용·팟 적립", en:"Disposable & pod rewards", zh:"一次性产品·烟弹积分", ja:"使い捨て・ポッド ポイント特典"},
-   d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정\n다른 제품끼리 섞어도 돼요", en:"Buy 1: 5% points · Buy 10: 1 free\nMix any products to make 10", zh:"买1个返5%积分 · 买10个送1个\n不同产品可混搭凑满10个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント\n違う製品を組み合わせて10個でもOK"}}
+   d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정\n다른 제품끼리 섞어도 돼요", en:"Buy 1: 5% points · Buy 10: 1 free\nMix any products to make 10", zh:"买1个返5%积分 · 买10个送1个\n不同产品可混搭凑满10个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント\n違う製品を組み合わせて10個でもOK"},
+   ex:{ko:"(에어릭스팟 제외)", en:"(except Airix Pods)", zh:"（Airix烟弹除外）", ja:"（Airixポッドを除く）"}}
 ];
 var BR = {
   "에어릭스":{en:"Airix",zh:"Airix",ja:"Airix"},
@@ -955,7 +957,7 @@ function viewList(v){
   if(state.cat === "all"){
     var pr = el("div", "promos");
     PROMOS.forEach(function(p){
-      var e = el("div", "promo " + p.k); e.appendChild(el("b", "", pick(p.t))); e.appendChild(el("span", "", pick(p.d))); pr.appendChild(e);
+      var e = el("div", "promo " + p.k); e.appendChild(el("b", "", pick(p.t))); var sp = el("span", "", pick(p.d)); if(p.ex){ sp.appendChild(document.createTextNode(" ")); sp.appendChild(el("i", "ex", pick(p.ex))); } e.appendChild(sp); pr.appendChild(e);
     });
     v.appendChild(pr);
   }
