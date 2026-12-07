@@ -241,6 +241,38 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .bc img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:#fff;flex:none}
 .bc .bn{font-size:14px;font-weight:500;line-height:1.3}
 .bc .cp{font-size:14px;margin-top:2px}
+.qz{background:var(--warm);border-radius:22px;padding:18px 16px}
+.qzgo{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;background:var(--ink);color:#fff;padding:14px 18px;width:100%;cursor:pointer;margin-top:4px}
+.qzp{height:6px;border-radius:99px;background:#fff;overflow:hidden;margin-top:4px}
+.qzp i{display:block;height:100%;background:#e8691f;border-radius:99px;transition:width .25s}
+.qzc{font-size:12px;color:var(--muted);margin-top:6px}
+.qzq{font-size:19px;font-weight:800;margin:6px 0 4px;line-height:1.35}
+.qzm{font-size:13px;color:var(--muted);margin:0 0 4px}
+.qzo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qzo.big{grid-template-columns:1fr}
+.qzop{font:inherit;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer}
+.qzop b{display:block;font-size:15px;font-weight:700}
+.qzop span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.qzop[aria-pressed="true"]{border-color:#e8691f;box-shadow:inset 0 0 0 1px #e8691f;background:#fff6ee}
+.qznav{display:flex;gap:8px;margin-top:12px}
+.qzb{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.qzgo2{margin-left:auto;background:var(--ink);color:#fff;border-color:var(--ink)}
+.qzgo2:disabled{opacity:.35;cursor:default}
+.qzh{font-size:17px;font-weight:800;margin:6px 0 8px}
+.qzz{font-size:13px;color:#e8691f;font-weight:600;margin:-4px 0 8px}
+.qzrs{display:grid;gap:10px}
+.qzr{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:12px;text-decoration:none;color:var(--ink)}
+.qzr img{width:88px;height:88px;object-fit:cover;border-radius:12px;background:var(--soft);flex:none}
+.qzrb{min-width:0;flex:1}
+.qzn{font-size:15px;font-weight:700;line-height:1.3}
+.qzrb .cp{font-size:14px;margin-top:2px}
+.qzw{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.qzw span{font-size:11.5px;font-weight:600;background:#fff1e6;color:#c2560f;border-radius:999px;padding:3px 8px}
+.qzf{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.qzsee{font-size:13px;font-weight:700;color:#e8691f;margin-top:6px}
+.rw{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;background:#fff1e6;border-radius:14px;padding:10px 12px;margin:10px 0 4px}
+.rw b{grid-row:span 2;align-self:center;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
+.rw span{font-size:13.5px;font-weight:600;color:#7a3a0c}
 .dt .ph{border:0;border-radius:22px}
 .list{border:1px solid #ececef;border-radius:18px}
 .row{border-top:1px solid #f0f0f2}
@@ -1040,6 +1072,7 @@ function viewDetail(v, p, n){
   tx.appendChild(el("div", "cb", bname(p.b)));
   tx.appendChild(el("h1", "", p.n[LI[lang]]));
   tx.appendChild(priceEl(p));
+  var rw = rewardEl(p); if(rw) tx.appendChild(rw);
   var dd = p.d[LI[lang]];
   if(dd.indexOf(" · ") > 0){
     var ul = el("ul", "spec");
@@ -1168,6 +1201,7 @@ function viewGuide(v){
   var g = GD[lang] || GD.ko; tabs(v);
   var w = el("div", "gd");
   var hd = el("div", "gsec"); hd.appendChild(el("h2", "gh", g.h)); hd.appendChild(el("p", "gp", g.s)); w.appendChild(hd);
+  w.appendChild(quiz());
   var u = GU[lang] || GU.ko; var gt = state.gtype || 0;
   var s1 = el("div", "gsec"); s1.appendChild(el("h3", "gh2", u.h1)); var cs = el("div", "gcards");
   ["d","v"].forEach(function(k, i){
@@ -1192,6 +1226,216 @@ function viewGuide(v){
   s5.appendChild(inf); w.appendChild(s5);
   w.appendChild(el("p", "gwarn", g.warn));
   v.appendChild(w);
+}
+
+/* ===== 나에게 맞는 제품 찾기 (처음이세요? 화면) ===== */
+var QZT = {
+ko:{h:"나에게 맞는 제품 찾기",s:"몇 가지만 답하면 취향에 맞는 제품을 골라드려요.",start:"추천 받기 →",next:"다음 →",back:"← 이전",again:"처음부터 다시",multi:"여러 개 골라도 돼요",
+ res:"이런 제품을 추천해요",see:"자세히 보기 →",none:"조건에 맞는 제품이 지금은 없어요. 조건을 바꿔 보세요.",also:"오래 쓰실 거라면 기기도 고려해 보세요",
+ note:"재고와 취향에 따라 직원이 더 잘 맞는 제품을 추천해 드릴 수 있어요.",zero:"담배를 피우지 않으셨다면 니코틴 0% 제품을 추천해요.",fl:"추천 맛",
+ q:{exp:["지금 무엇을 피우세요?",[["smoke","연초 (일반 담배)"],["heat","궐련형 (아이코스 등)"],["vape","액상 전자담배를 써봤어요"],["none","처음이에요"]]],
+  type:["어떤 방식이 좋으세요?",[["disp","간편하게","충전만 하고 다 쓰면 새 걸로 바꿔요"],["dev","오래, 경제적으로","액상을 채워 쓰는 기기예요"],["unsure","잘 모르겠어요","간편한 것부터 추천해 드려요"]]],
+  nic:["니코틴은 어느 정도가 좋으세요?",[["0","0%","니코틴 없이"],["1","1%","적당히"],["2","2%","강하게"],["u","잘 모르겠어요","답하신 내용으로 골라드려요"]]],
+  flav:["좋아하는 맛을 골라주세요",[["cool","시원한 민트·멘솔"],["fruit","과일"],["sweet","달콤한 음료·디저트"],["tea","차"],["tob","담배맛"],["any","다 좋아요"]],1],
+  ice:["시원한 느낌(쿨링)은요?",[["hi","아주 시원한 게 좋아요"],["mid","적당히"],["no","시원한 건 싫어요"]]],
+  use:["얼마나 자주 피우세요?",[["light","가끔, 가볍게"],["mid","하루에 몇 번"],["heavy","하루 종일 자주"]]],
+  inh:["어떻게 들이마시는 게 편하세요?",[["mtl","입호흡","담배처럼 입에 머금었다가 들이마셔요"],["dtl","폐호흡","바로 깊게 들이마셔요 · 연기가 많아요"],["u","잘 모르겠어요","답하신 내용으로 골라드려요"]]],
+  pri:["기기에서 중요한 걸 골라주세요",[["bat","배터리가 오래가는 것"],["small","작고 가벼운 것"],["col","색상이 다양한 것"],["easy","쓰기 쉬운 것"]],1],
+  bud:["기기 예산은 어느 정도예요?",[["50","5만원 이하"],["70","7만원 이하"],["any","상관없어요"]]]},
+ r:{nic:"니코틴 {n}%",flav:"좋아하는 맛 {n}가지",puff:"{n}회 흡입",ice:"쿨링 조절 가능",pod:"기기 따로 필요",best:"인기 제품",mtl:"입호흡에 잘 맞아요",dtl:"폐호흡에 잘 맞아요",bat:"배터리 {n}mAh",small:"작고 가벼워요",col:"색상 {n}가지",easy:"쓰기 쉬워요",bud:"예산 안",beg:"입문자에게 좋아요"}},
+en:{h:"Find your match",s:"Answer a few questions and we'll pick products for you.",start:"Get recommendations →",next:"Next →",back:"← Back",again:"Start over",multi:"You can pick more than one",
+ res:"We recommend these",see:"View details →",none:"Nothing matches right now. Try changing your answers.",also:"If you'll use it long-term, consider a device",
+ note:"Our staff can suggest an even better match based on stock and taste.",zero:"If you don't smoke, we recommend 0% nicotine products.",fl:"Suggested flavors",
+ q:{exp:["What do you smoke now?",[["smoke","Cigarettes"],["heat","Heated tobacco (IQOS etc.)"],["vape","I've used e-liquid vapes"],["none","I'm new to this"]]],
+  type:["Which style do you prefer?",[["disp","Simple","Just charge it, replace when empty"],["dev","Long-term, better value","A device you refill with e-liquid"],["unsure","Not sure","We'll start with simple ones"]]],
+  nic:["How much nicotine?",[["0","0%","No nicotine"],["1","1%","Moderate"],["2","2%","Strong"],["u","Not sure","We'll pick from your answers"]]],
+  flav:["Pick flavors you like",[["cool","Mint & menthol"],["fruit","Fruit"],["sweet","Sweet drinks & desserts"],["tea","Tea"],["tob","Tobacco"],["any","All good"]],1],
+  ice:["How about the cooling feel?",[["hi","Very cool"],["mid","Moderate"],["no","No cooling"]]],
+  use:["How often do you vape?",[["light","Now and then"],["mid","A few times a day"],["heavy","All day"]]],
+  inh:["How do you like to inhale?",[["mtl","Mouth-to-lung","Hold in your mouth first, like a cigarette"],["dtl","Direct-to-lung","Straight into the lungs · bigger clouds"],["u","Not sure","We'll pick from your answers"]]],
+  pri:["What matters most in a device?",[["bat","Long battery life"],["small","Small and light"],["col","Lots of colors"],["easy","Easy to use"]],1],
+  bud:["What's your device budget?",[["50","Up to ₩50,000"],["70","Up to ₩70,000"],["any","No limit"]]]},
+ r:{nic:"{n}% nicotine",flav:"{n} flavors you like",puff:"{n} puffs",ice:"Adjustable cooling",pod:"Device sold separately",best:"Popular",mtl:"Great for MTL",dtl:"Great for DTL",bat:"{n}mAh battery",small:"Small and light",col:"{n} colors",easy:"Easy to use",bud:"Within budget",beg:"Good for beginners"}},
+zh:{h:"找到适合我的产品",s:"回答几个问题，为您挑选合适的产品。",start:"获取推荐 →",next:"下一步 →",back:"← 上一步",again:"重新开始",multi:"可以多选",
+ res:"为您推荐",see:"查看详情 →",none:"目前没有符合条件的产品，请换个选项试试。",also:"如果打算长期使用，也可以考虑主机",
+ note:"店员可以根据库存和口味为您推荐更合适的产品。",zero:"如果您不吸烟，推荐尼古丁0%的产品。",fl:"推荐口味",
+ q:{exp:["您现在抽什么？",[["smoke","传统香烟"],["heat","加热烟（IQOS等）"],["vape","用过烟油电子烟"],["none","第一次接触"]]],
+  type:["您喜欢哪种方式？",[["disp","简单方便","充电使用，用完换新"],["dev","长期、更划算","自行填充烟油的主机"],["unsure","不太清楚","先为您推荐简单的"]]],
+  nic:["尼古丁浓度想要多少？",[["0","0%","无尼古丁"],["1","1%","适中"],["2","2%","较强"],["u","不太清楚","根据您的回答挑选"]]],
+  flav:["请选择喜欢的口味",[["cool","薄荷·清凉"],["fruit","水果"],["sweet","甜味饮料·甜点"],["tea","茶"],["tob","烟草味"],["any","都可以"]],1],
+  ice:["清凉感要多少？",[["hi","越凉越好"],["mid","适中"],["no","不要清凉"]]],
+  use:["您多久抽一次？",[["light","偶尔，轻度"],["mid","一天几次"],["heavy","一整天经常"]]],
+  inh:["您习惯怎么吸？",[["mtl","口吸","像香烟一样先含在口中再吸入"],["dtl","肺吸","直接深吸入肺 · 烟雾多"],["u","不太清楚","根据您的回答挑选"]]],
+  pri:["主机最看重什么？",[["bat","续航久"],["small","小巧轻便"],["col","颜色多"],["easy","容易使用"]],1],
+  bud:["主机预算是多少？",[["50","5万韩元以下"],["70","7万韩元以下"],["any","不限"]]]},
+ r:{nic:"尼古丁{n}%",flav:"喜欢的口味{n}种",puff:"{n}口",ice:"可调清凉度",pod:"需另购主机",best:"热门产品",mtl:"适合口吸",dtl:"适合肺吸",bat:"电池{n}mAh",small:"小巧轻便",col:"{n}种颜色",easy:"容易使用",bud:"在预算内",beg:"适合新手"}},
+ja:{h:"あなたに合う製品を探す",s:"いくつか答えるだけで、好みに合う製品を選びます。",start:"おすすめを見る →",next:"次へ →",back:"← 戻る",again:"最初からやり直す",multi:"複数選べます",
+ res:"おすすめの製品",see:"詳しく見る →",none:"今は条件に合う製品がありません。条件を変えてみてください。",also:"長く使うならデバイスもおすすめです",
+ note:"在庫やお好みに合わせて、スタッフがさらに合う製品をご案内できます。",zero:"たばこを吸わない方には、ニコチン0%の製品をおすすめします。",fl:"おすすめの味",
+ q:{exp:["今、何を吸っていますか？",[["smoke","紙巻きたばこ"],["heat","加熱式たばこ（IQOSなど）"],["vape","リキッド式を使ったことがある"],["none","はじめてです"]]],
+  type:["どのタイプがいいですか？",[["disp","手軽に","充電して使い、なくなったら交換"],["dev","長く、お得に","リキッドを入れて使うデバイス"],["unsure","よくわからない","手軽なものからおすすめします"]]],
+  nic:["ニコチンはどのくらいがいいですか？",[["0","0%","ニコチンなし"],["1","1%","ほどほど"],["2","2%","強め"],["u","よくわからない","回答内容から選びます"]]],
+  flav:["好きな味を選んでください",[["cool","ミント・メンソール"],["fruit","フルーツ"],["sweet","甘いドリンク・デザート"],["tea","お茶"],["tob","たばこ味"],["any","なんでもOK"]],1],
+  ice:["清涼感（クーリング）は？",[["hi","とても冷たいのが好き"],["mid","ほどほど"],["no","冷たいのは苦手"]]],
+  use:["どのくらいの頻度で吸いますか？",[["light","たまに、軽く"],["mid","1日に数回"],["heavy","1日中よく吸う"]]],
+  inh:["どう吸い込むのが楽ですか？",[["mtl","口吸い（MTL）","たばこのように口に含んでから吸う"],["dtl","肺吸い（DTL）","直接深く吸い込む · 煙が多い"],["u","よくわからない","回答内容から選びます"]]],
+  pri:["デバイスで大事なことは？",[["bat","バッテリーが長持ち"],["small","小さくて軽い"],["col","色が豊富"],["easy","使いやすい"]],1],
+  bud:["デバイスの予算は？",[["50","5万ウォン以下"],["70","7万ウォン以下"],["any","気にしない"]]]},
+ r:{nic:"ニコチン{n}%",flav:"好きな味{n}種類",puff:"{n}回吸引",ice:"クーリング調整可",pod:"デバイス別売り",best:"人気製品",mtl:"口吸いに最適",dtl:"肺吸いに最適",bat:"バッテリー{n}mAh",small:"小さくて軽い",col:"{n}色",easy:"使いやすい",bud:"予算内",beg:"初心者におすすめ"}}
+};
+// 기기 특징 점수 (0~3): m 입호흡, d 폐호흡, b 배터리, s 작고 가벼움, e 쓰기 쉬움
+var QZD = {
+ dooms:{m:2,d:1,b:1,s:2,e:3}, jellomax:{m:3,d:1,b:1,s:1,e:2}, jello:{m:3,d:0,b:0,s:2,e:2}, jello1225:{m:3,d:0,b:0,s:2,e:1},
+ xros6:{m:3,d:1,b:1,s:3,e:3}, vmatei3:{m:3,d:1,b:0,s:3,e:3}, malones:{m:2,d:2,b:2,s:1,e:1}, malonedev:{m:1,d:3,b:1,s:0,e:1},
+ malonegon:{m:1,d:3,b:1,s:0,e:1}, prix:{m:1,d:3,b:3,s:0,e:1}, havok2:{m:1,d:3,b:3,s:0,e:0}, valmaxpro:{m:2,d:2,b:3,s:1,e:2}
+};
+// 맛 분류 (한국어 맛 이름 기준)
+var QZK = {
+ cool:/민트|멘솔|아이스|쿨|알레스카|아틱|프로스트|스피아|스피어/,
+ fruit:/애플|사과|그레이프|포도|피치|복숭아|모모|망고|레몬|라임|자몽|유자|리치|베리|이치고|체리|키위|멜론|메론|머스켓|머스캣|파인|패션|백향과|마르키사|바나나|알로에|오렌지|후르츠|블루라즈/,
+ sweet:/콜라|사이다|소다|포카리|에너지|요거트|우유|밀키스|스무디|구미|커스타드|바닐라|라떼|도링크|에이드|사와|와인|킥|피즈|빔토|비피|퍼킹팹|팝/,
+ tea:/티$|티 |녹차|우롱|말차|자스민|녹두|그린티/,
+ tob:/토바코|VCT/
+};
+var QZPOD = /디바이스 별도|기기 별도|끼워 쓰는/;
+function qzNum(s, re){ var m = re.exec(s || ""); return m ? parseInt(m[1].replace(/,/g, ""), 10) : 0; }
+function qzKeys(a){ return a.type === "dev" ? ["exp","type","inh","pri","bud"] : ["exp","type","nic","flav","ice","use"]; }
+function qzFmt(s, n){ return s.replace("{n}", n); }
+
+function qzDisp(a, R){
+  var pref = a.nic === "u" || !a.nic ? ({smoke:[1,2], heat:[1,2], vape:[1,2,0], none:[0]}[a.exp] || [1]) : [parseInt(a.nic, 10)];
+  var fl = a.flav || ["any"], any = fl.indexOf("any") >= 0;
+  var out = [];
+  PRODUCTS.forEach(function(p){
+    if(p.mod || p.dev || p.hide || !p.f || !p.f.length) return;
+    var n = null, ni = 0;
+    for(var i = 0; i < pref.length; i++){ if(p.nic.indexOf(pref[i]) >= 0){ n = pref[i]; ni = i; break; } }
+    if(n === null) return;
+    var stock = p.f.filter(function(f){ return inStock(f, fnic(p, f, n)); });
+    if(!stock.length) return;
+    var match = stock.filter(function(f){
+      var k = f.n[0], cool = QZK.cool.test(k);
+      if(a.ice === "no" && cool) return false;
+      if(any) return true;
+      return fl.some(function(c){ return QZK[c] && QZK[c].test(k); });
+    });
+    if(!match.length) return;
+    var d = p.d[0], puff = qzNum(d, /([\d,]+)회 흡입/), pod = QZPOD.test(d);
+    var s = 40 - ni * 10, why = [qzFmt(R.nic, n)];
+    s += Math.min(match.length, 5) * 6; if(!any) why.push(qzFmt(R.flav, match.length));
+    if(a.ice === "hi"){ var c = match.filter(function(f){ return QZK.cool.test(f.n[0]); }).length; s += Math.min(c, 4) * 3; if(/쿨링/.test(d)){ s += 8; why.push(R.ice); } }
+    if(a.ice === "no"){ s -= Math.round((stock.length - match.length) / stock.length * 10); }
+    if(puff){ if(a.use === "heavy") s += puff >= 40000 ? 14 : 0; else if(a.use === "light") s += puff <= 30000 ? 8 : 0; else s += puff >= 30000 ? 6 : 0; why.push(qzFmt(R.puff, puff.toLocaleString(lang === "ko" ? "ko-KR" : "en-US"))); }
+    if(pod){ s -= a.exp === "vape" ? 2 : 12; why.push(R.pod); }
+    if(p.best){ s += 6; why.push(R.best); }
+    out.push({p:p, n:n, s:s, why:why, fl:match});
+  });
+  return out.sort(function(x, y){ return y.s - x.s; });
+}
+function qzDev(a, R){
+  var out = [];
+  PRODUCTS.forEach(function(p){
+    var q = QZD[p.id]; if(!q || p.hide) return;
+    if(!p.f.some(function(f){ return inStock(f, 0); })) return;
+    var s = 0, why = [], inh = a.inh === "u" || !a.inh ? (a.exp === "vape" ? null : "mtl") : a.inh;
+    if(inh === "mtl"){ s += q.m * 8; if(q.m >= 3) why.push(R.mtl); }
+    else if(inh === "dtl"){ s += q.d * 8; if(q.d >= 3) why.push(R.dtl); }
+    else s += Math.max(q.m, q.d) * 5;
+    (a.pri || []).forEach(function(k){
+      if(k === "bat"){ s += q.b * 6; if(q.b >= 2) why.push(qzFmt(R.bat, qzNum(p.d[0], /(\d[\d,]*)\s*mAh/).toLocaleString("en-US"))); }
+      if(k === "small"){ s += q.s * 6; if(q.s >= 2) why.push(R.small); }
+      if(k === "easy"){ s += q.e * 6; if(q.e >= 3) why.push(R.easy); }
+      if(k === "col"){ s += Math.min(p.f.length, 6) * 3; if(p.f.length >= 3) why.push(qzFmt(R.col, p.f.length)); }
+    });
+    if(a.exp === "none" || a.exp === "smoke" || a.exp === "heat"){ s += q.e * 3; if(q.e >= 3 && why.indexOf(R.easy) < 0) why.push(R.beg); }
+    var lim = {"50":50000, "70":70000}[a.bud];
+    if(lim){ if(p.p > lim) s -= 40; else why.push(R.bud); }
+    if(p.best){ s += 5; why.push(R.best); }
+    out.push({p:p, n:0, s:s, why:why, fl:[]});
+  });
+  return out.sort(function(x, y){ return y.s - x.s; });
+}
+function qzCard(x, t){
+  var p = x.p, a = el("a", "qzr"); a.href = "#p-" + p.id + "-" + x.n;
+  var im = document.createElement("img"); im.src = p.img || MAS; im.alt = ""; a.appendChild(im);
+  var b = el("div", "qzrb");
+  b.appendChild(el("div", "cb", bname(p.b)));
+  b.appendChild(el("div", "qzn", p.n[LI[lang]]));
+  b.appendChild(priceEl(p));
+  var w = el("div", "qzw"); x.why.forEach(function(s){ w.appendChild(el("span", "", s)); }); b.appendChild(w);
+  if(x.fl.length) b.appendChild(el("div", "qzf", t.fl + " · " + x.fl.slice(0, 4).map(function(f){ return f.n[LI[lang]]; }).join(", ")));
+  b.appendChild(el("div", "qzsee", t.see));
+  a.appendChild(b); return a;
+}
+function qzDraw(box){
+  var t = QZT[lang] || QZT.ko, z = state.qz || (state.qz = {step:-1, a:{}}), a = z.a;
+  box.innerHTML = "";
+  box.appendChild(el("h3", "gh2", t.h));
+  var go = function(){ qzDraw(box); var y = box.getBoundingClientRect().top + window.scrollY - 120; if(window.scrollY > y) window.scrollTo(0, y); };
+  if(z.step < 0){
+    box.appendChild(el("p", "gp", t.s));
+    var st = el("button", "qzgo", t.start); st.type = "button"; st.onclick = function(){ z.step = 0; go(); }; box.appendChild(st);
+    return;
+  }
+  var keys = qzKeys(a);
+  if(z.step >= keys.length){
+    var R = t.r, list = a.type === "dev" ? qzDev(a, R) : qzDisp(a, R);
+    box.appendChild(el("p", "qzh", t.res));
+    if(a.exp === "none" && a.type !== "dev") box.appendChild(el("p", "qzz", t.zero));
+    if(!list.length) box.appendChild(el("p", "gp", t.none));
+    var g = el("div", "qzrs"); list.slice(0, 3).forEach(function(x){ g.appendChild(qzCard(x, t)); }); box.appendChild(g);
+    if(a.type === "unsure"){
+      var dv = qzDev({exp:a.exp, inh:"u", pri:["easy"], bud:"any"}, R)[0];
+      if(dv){ box.appendChild(el("p", "qzh", t.also)); var g2 = el("div", "qzrs"); g2.appendChild(qzCard(dv, t)); box.appendChild(g2); }
+    }
+    box.appendChild(el("p", "gp", t.note));
+    var nav = el("div", "qznav");
+    var bk = el("button", "qzb", t.back); bk.type = "button"; bk.onclick = function(){ z.step = keys.length - 1; go(); }; nav.appendChild(bk);
+    var ag = el("button", "qzb", t.again); ag.type = "button"; ag.onclick = function(){ state.qz = {step:0, a:{}}; go(); }; nav.appendChild(ag);
+    box.appendChild(nav);
+    return;
+  }
+  var key = keys[z.step], q = t.q[key], multi = !!q[2];
+  var pg = el("div", "qzp"); var bar = el("i"); bar.style.width = ((z.step + 1) / keys.length * 100) + "%"; pg.appendChild(bar); box.appendChild(pg);
+  box.appendChild(el("div", "qzc", (z.step + 1) + " / " + keys.length));
+  box.appendChild(el("p", "qzq", q[0]));
+  if(multi) box.appendChild(el("p", "qzm", t.multi));
+  var ops = el("div", "qzo" + (q[1][0][2] ? " big" : ""));
+  q[1].forEach(function(o){
+    var cur = a[key], on = multi ? (cur || []).indexOf(o[0]) >= 0 : cur === o[0];
+    var b = el("button", "qzop"); b.type = "button"; b.setAttribute("aria-pressed", String(on));
+    b.appendChild(el("b", "", o[1])); if(o[2]) b.appendChild(el("span", "", o[2]));
+    b.onclick = function(){
+      if(multi){
+        var c = (a[key] || []).slice(), i = c.indexOf(o[0]);
+        if(i >= 0) c.splice(i, 1); else if(o[0] === "any") c = ["any"]; else { c = c.filter(function(x){ return x !== "any"; }); c.push(o[0]); }
+        a[key] = c; qzDraw(box);
+      } else { a[key] = o[0]; z.step++; go(); }
+    };
+    ops.appendChild(b);
+  });
+  box.appendChild(ops);
+  var nav = el("div", "qznav");
+  var bk = el("button", "qzb", t.back); bk.type = "button"; bk.onclick = function(){ z.step--; go(); }; nav.appendChild(bk);
+  if(multi){ var nx = el("button", "qzb qzgo2", t.next); nx.type = "button"; nx.disabled = !(a[key] || []).length; nx.onclick = function(){ z.step++; go(); }; nav.appendChild(nx); }
+  box.appendChild(nav);
+}
+function quiz(){ var box = el("div", "gsec qz"); box.id = "qz"; qzDraw(box); return box; }
+
+/* ===== 적립 혜택 (일회용 상세 가격 밑) ===== */
+var RWT = {
+ ko:{h:"적립 혜택", a:"1개 사면 {n} 적립", b:"10개 사면 1개 더 드려요"},
+ en:{h:"Rewards", a:"Buy 1: earn {n} in points", b:"Buy 10, get 1 free"},
+ zh:{h:"积分优惠", a:"买1个返{n}积分", b:"买10个送1个"},
+ ja:{h:"ポイント特典", a:"1個購入で{n}ポイント", b:"10個購入で1個プレゼント"}
+};
+function rewardEl(p){
+  if(p.mod || p.dev || !p.p || QZPOD.test(p.d[0])) return null;
+  var t = RWT[lang] || RWT.ko, d = el("div", "rw");
+  d.appendChild(el("b", "", t.h));
+  d.appendChild(el("span", "", t.a.replace("{n}", price(Math.round(p.p * 0.05)))));
+  d.appendChild(el("span", "", t.b));
+  return d;
 }
 
 function route(){
