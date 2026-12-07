@@ -275,7 +275,7 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .rw b{flex:none;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
 .rwt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rw span{font-size:13.5px;font-weight:600;color:#7a3a0c}
-.rw .rwc{font-size:12.5px;font-weight:500;color:#a0582a}
+.rw .rwc{font-size:12.5px;font-weight:500;color:#a0582a;white-space:pre-line}
 .dt .ph{border:0;border-radius:22px}
 .list{border:1px solid #ececef;border-radius:18px}
 .row{border-top:1px solid #f0f0f2}
@@ -548,7 +548,7 @@ var PRODUCTS = [
       {n:["마지 메론","Mazi Melon","蜜瓜","マジメロン"],c:"#b6e36b",in:[0]},
       {n:["미도리 애플","Midori Apple","青苹果","緑アップル"],c:"#7ed957",in:[0]},
       {n:["후와후와 블루베리","Fuwafuwa Buru-beri","蓝莓","ふわふわブルーベリー"],c:"#4a63d9",in:[0]}]},
-  {id:"kumo50", b:"쿠모카시 레이어드바", n:["쿠모카시 레이어드바 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)"], p:34900, c:"#ff9ec4", nic:[1], det:DET_KUMO, img:"img/a963da5610cf.webp",
+  {id:"kumo50", rwb:24900, rwa:[" (니코틴팟 제외)"," (excl. nicotine pod)","（不含尼古丁弹）","（ニコチンポッド除く）"], rwc:["다른 제품과 섞어서 10개면 그대로 1개 더 드려요\n레이어드바 1%만 10개면, 증정 1개의 니코틴팟(10,000원)은 따로 결제해요","Mix with other products: buy 10, get 1 free as usual\nLayered Bar 1% only: the free one's nicotine pod (₩10,000) is paid separately","与其他产品混搭满10个，照常送1个\n只买Layered Bar 1% 10个时，赠品的尼古丁弹（10,000韩元）需另付","他の製品と組み合わせて10個なら、そのまま1個プレゼント\nLayered Bar 1%だけで10個の場合、プレゼント分のニコチンポッド（10,000ウォン）は別途お支払い"], b:"쿠모카시 레이어드바", n:["쿠모카시 레이어드바 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)","Kumo Cassi Layered Bar 50000 (1%)"], p:34900, c:"#ff9ec4", nic:[1], det:DET_KUMO, img:"img/a963da5610cf.webp",
    d:["50,000회 흡입 가능 · 액상 용량 30ml · 800mAh 배터리 · C타입 충전",
       "Up to 50,000 puffs · 30ml e-liquid · 800mAh battery · USB-C charging",
       "可抽约50,000口 · 烟油容量30ml · 800mAh电池 · Type-C充电",
@@ -1438,7 +1438,7 @@ function rewardEl(p){
   var t = RWT[lang] || RWT.ko, d = el("div", "rw");
   d.appendChild(el("b", "", t.h));
   var tx = el("div", "rwt");
-  if(!p.no5) tx.appendChild(el("span", "", t.a.replace("{n}", price(Math.round(p.p * 0.05)))));
+  if(!p.no5) tx.appendChild(el("span", "", t.a.replace("{n}", price(Math.round((p.rwb || p.p) * 0.05))) + (p.rwa ? p.rwa[LI[lang]] : "")));
   tx.appendChild(el("span", "", t.b));
   tx.appendChild(el("span", "rwc", p.rwc ? p.rwc[LI[lang]] : t.c));
   d.appendChild(tx);
