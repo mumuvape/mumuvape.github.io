@@ -274,22 +274,24 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzbn{display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:14px 14px;border-radius:20px;background:linear-gradient(135deg,#ff8a3d,#e8691f);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(232,105,31,.28)}
 .qzbi{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center}
 .qzbi svg{width:34px;height:34px}
-.qzbt{flex:1;min-width:0;word-break:keep-all}
+.qzbt{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 .qzbt b{display:block;font-size:17px;font-weight:800;line-height:1.3}
 .qzbt span{display:block;font-size:12.5px;opacity:.92;margin-top:2px;line-height:1.4}
 .qzbb{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#e8691f;font-weight:900;font-size:18px;display:grid;place-items:center}
-.gift{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e5484d;border-radius:18px;padding:12px 14px;margin:0 0 14px;word-break:keep-all}
+.gift{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e5484d;border-radius:18px;padding:12px 14px;margin:0 0 14px;word-break:keep-all;overflow-wrap:anywhere}
 .gfi{flex:none;width:44px;height:44px;border-radius:12px;background:#fdecec;display:grid;place-items:center;font-size:24px}
 .gft{min-width:0}
 .gft b{display:block;font-size:16.5px;font-weight:800;line-height:1.3;color:#1b1b1f}
 .gftag{display:inline-block;font-size:11px;font-weight:800;background:#e5484d;color:#fff;border-radius:999px;padding:2px 8px;margin-bottom:3px}
 .gfs{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .dt .gift{margin:10px 0 4px}
+.promo .fx{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:#1f6fc4;background:#eaf3fd;border-radius:10px;padding:6px 10px;white-space:normal}
+.rw .rwf{font-size:12.5px;font-weight:700;color:#1f6fc4}
 .lq{background:var(--warm);border-radius:22px;padding:16px;margin:0 0 14px}
 .lqh{display:block;font-size:19px;font-weight:900}
 .lqs{margin:2px 0 10px;font-size:13px;color:var(--muted)}
 .lqg{display:grid;grid-template-columns:1fr;gap:8px}
-.lqi{background:#fff;border-radius:16px;padding:14px;word-break:keep-all;box-shadow:inset 0 0 0 2px #e8691f}
+.lqi{background:#fff;border-radius:16px;padding:14px;word-break:keep-all;overflow-wrap:anywhere;box-shadow:inset 0 0 0 2px #e8691f}
 .lqi.w{box-shadow:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:10px 14px}
 .lqi.w .lqn{font-size:12.5px;font-weight:600;color:var(--muted)}
 .lqi.w .lql{margin:0;font-size:12px}
@@ -402,7 +404,8 @@ var PROMOS = [
   {k:"b",
    t:{ko:"일회용·팟 적립", en:"Disposable & pod rewards", zh:"一次性产品·烟弹积分", ja:"使い捨て・ポッド ポイント特典"},
    d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정\n다른 제품끼리 섞어도 돼요", en:"Buy 1: 5% points · Buy 10: 1 free\nMix any products to make 10", zh:"买1个返5%积分 · 买10个送1个\n不同产品可混搭凑满10个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント\n違う製品を組み合わせて10個でもOK"},
-   ex:{ko:"(에어릭스팟 제외)", en:"(except Airix Pods)", zh:"（Airix烟弹除外）", ja:"（Airixポッドを除く）"}}
+   ex:{ko:"(에어릭스팟 제외)", en:"(except Airix Pods)", zh:"（Airix烟弹除外）", ja:"（Airixポッドを除く）"},
+   fx:{en:"No Korean phone number? Buy 5 or more and get 5% off instead", zh:"没有韩国手机号？购买5个以上直接享95折", ja:"韓国の電話番号がない方は、5個以上のご購入で5%割引"}}
 ];
 var BR = {
   "에어릭스":{en:"Airix",zh:"Airix",ja:"Airix"},
@@ -991,7 +994,7 @@ function viewList(v){
   if(state.cat === "all"){
     var pr = el("div", "promos");
     PROMOS.forEach(function(p){
-      var e = el("div", "promo " + p.k); e.appendChild(el("b", "", pick(p.t))); var sp = el("span", "", pick(p.d)); if(p.ex){ sp.appendChild(document.createTextNode(" ")); sp.appendChild(el("i", "ex", pick(p.ex))); } e.appendChild(sp); pr.appendChild(e);
+      var e = el("div", "promo " + p.k); e.appendChild(el("b", "", pick(p.t))); var sp = el("span", "", pick(p.d)); if(p.ex){ sp.appendChild(document.createTextNode(" ")); sp.appendChild(el("i", "ex", pick(p.ex))); } e.appendChild(sp); if(p.fx && p.fx[lang]) e.appendChild(el("span", "fx", p.fx[lang])); pr.appendChild(e);
     });
     v.appendChild(pr);
   }
@@ -1540,6 +1543,7 @@ function rewardEl(p){
   d.appendChild(el("b", "", t.h));
   var tx = el("div", "rwt");
   if(!p.no5) tx.appendChild(el("span", "", t.a.replace("{n}", price(Math.round((p.rwb || p.p) * 0.05))) + (p.rwa ? p.rwa[LI[lang]] : "")));
+  if(lang !== "ko" && !p.no5) tx.appendChild(el("span", "rwf", ({en:"No Korean phone number? 5% off when you buy 5+", zh:"没有韩国手机号？买5个以上享95折", ja:"韓国の電話番号がない方は5個以上で5%割引"}[lang]) + (p.rwa ? p.rwa[LI[lang]] : "")));
   tx.appendChild(el("span", "", t.b));
   tx.appendChild(el("span", "rwc", p.rwc ? p.rwc[LI[lang]] : t.c));
   d.appendChild(tx);
