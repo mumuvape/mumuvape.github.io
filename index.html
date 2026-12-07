@@ -397,7 +397,7 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 var SHOP = {
   kakao: "https://open.kakao.com/o/sJa3QSYi",
   tel: "010-2695-9036",
-  updated: "2026-12-03"
+  updated: "2026-12-07"
 };
 var NICS = [0,1,2,3,5];
 var PROMOS = [
@@ -1473,10 +1473,10 @@ function qzDraw(box){
 }
 /* ===== 12월 기기 구매 증정 이벤트 (2027-01-01 0시에 자동으로 사라짐) ===== */
 var GIFT = {end:"2027-01-01T00:00:00+09:00",
- ko:{tag:"12월 한정", t:"기기 사면 이벤트 액상 증정", s:"12월 한 달간 · 액상 충전형 기기 구매 시"},
- en:{tag:"December only", t:"Free event e-liquid with a device", s:"All December · with any refillable device purchase"},
- zh:{tag:"12月限定", t:"购买主机送活动烟油", s:"12月全月 · 购买烟油充电型主机即送"},
- ja:{tag:"12月限定", t:"デバイス購入でイベントリキッドプレゼント", s:"12月中 · リキッド充電式デバイスご購入で"}};
+ ko:{tag:"12월 한정", t:"기기 사면 이벤트 액상 1병 증정", s:"12월 한 달간 · 액상 충전형 기기 구매 시"},
+ en:{tag:"December only", t:"Free bottle of event e-liquid with a device", s:"All December · with any refillable device purchase"},
+ zh:{tag:"12月限定", t:"购买主机送活动烟油1瓶", s:"12月全月 · 购买烟油充电型主机即送"},
+ ja:{tag:"12月限定", t:"デバイス購入でイベントリキッド1本プレゼント", s:"12月中 · リキッド充電式デバイスご購入で"}};
 function giftOn(){ return Date.now() < new Date(GIFT.end).getTime(); }
 function giftEl(){
   if(!giftOn()) return null;
