@@ -251,7 +251,7 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzm{font-size:13px;color:var(--muted);margin:0 0 4px}
 .qzo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .qzo.big{grid-template-columns:1fr}
-.qzop{font:inherit;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer}
+.qzop{font:inherit;word-break:keep-all;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer}
 .qzop b{display:block;font-size:15px;font-weight:700}
 .qzop span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 .qzop[aria-pressed="true"]{border-color:#e8691f;box-shadow:inset 0 0 0 1px #e8691f;background:#fff6ee}
@@ -271,6 +271,13 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzw span{font-size:11.5px;font-weight:600;background:#fff1e6;color:#c2560f;border-radius:999px;padding:3px 8px}
 .qzf{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 .qzsee{font-size:13px;font-weight:700;color:#e8691f;margin-top:6px}
+.qzbn{display:flex;align-items:center;gap:12px;margin:4px 0 14px;padding:14px 14px;border-radius:20px;background:linear-gradient(135deg,#ff8a3d,#e8691f);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(232,105,31,.28)}
+.qzbi{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center}
+.qzbi svg{width:34px;height:34px}
+.qzbt{flex:1;min-width:0;word-break:keep-all}
+.qzbt b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+.qzbt span{display:block;font-size:12.5px;opacity:.92;margin-top:2px;line-height:1.4}
+.qzbb{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#e8691f;font-weight:900;font-size:18px;display:grid;place-items:center}
 .rw{display:flex;align-items:center;gap:10px;background:#fff1e6;border-radius:14px;padding:10px 12px;margin:10px 0 4px}
 .rw b{flex:none;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
 .rwt{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -961,6 +968,7 @@ function viewList(v){
     });
     v.appendChild(pr);
   }
+  v.appendChild(qzBanner());
   v.appendChild(el("p", "notice", T("notice")));
   var sc = scope();
   if(state.nic !== null && sc.indexOf(state.nic) < 0) state.nic = null;
@@ -1015,6 +1023,7 @@ function viewList(v){
 var POSTER = {ko:"img/a8b9b0fff6a4.webp",en:"img/d0b9aae793a6.webp",zh:"img/f837ab4f497b.webp",ja:"img/f83cc6803ad8.webp"};
 function viewDevices(v){
   tabs(v);
+  v.appendChild(qzBanner());
   var po = document.createElement("img"); po.src = POSTER[lang] || POSTER.ko; po.className = "detimg"; po.alt = "cost comparison"; po.style.marginTop = "0"; v.appendChild(po);
   var gb = el("a", "stinq", {ko:"처음이세요? 사용법 보기 →",en:"First time? See how to use →",zh:"新手？查看使用方法 →",ja:"はじめての方へ 使い方を見る →"}[lang] || "→");
   gb.href = "#guide"; gb.style.cssText = "display:block;text-align:center;font-weight:700;text-decoration:none;color:inherit;margin:12px 0";
@@ -1424,6 +1433,20 @@ function qzDraw(box){
   if(multi){ var nx = el("button", "qzb qzgo2", t.next); nx.type = "button"; nx.disabled = !(a[key] || []).length; nx.onclick = function(){ z.step++; go(); }; nav.appendChild(nx); }
   box.appendChild(nav);
 }
+var QZB = {
+ ko:{t:"뭘 고를지 모르겠다면?", s:"30초 질문으로 딱 맞는 제품 추천받기", b:"추천받기 →"},
+ en:{t:"Not sure what to pick?", s:"Answer a few questions for your perfect match · 30 sec", b:"Start →"},
+ zh:{t:"不知道选哪个？", s:"回答几个问题，推荐最适合您的产品 · 30秒", b:"开始 →"},
+ ja:{t:"どれを選べばいいか迷ったら？", s:"いくつかの質問でぴったりの製品をおすすめ · 30秒", b:"スタート →"}
+};
+function qzBanner(){
+  var t = QZB[lang] || QZB.ko, a = el("a", "qzbn"); a.href = "#guide";
+  var ic = el("div", "qzbi"); ic.innerHTML = GI.q; a.appendChild(ic);
+  var tx = el("div", "qzbt"); tx.appendChild(el("b", "", t.t)); tx.appendChild(el("span", "", t.s)); a.appendChild(tx);
+  var ar = el("span", "qzbb", "→"); ar.setAttribute("aria-hidden", "true"); a.appendChild(ar); a.setAttribute("aria-label", t.t + " " + t.b);
+  a.onclick = function(){ state.qz = {step:0, a:{}}; state.qzJump = 1; };
+  return a;
+}
 function quiz(){ var box = el("div", "gsec qz"); box.id = "qz"; qzDraw(box); return box; }
 
 /* ===== 적립 혜택 (일회용 상세 가격 밑) ===== */
@@ -1464,6 +1487,7 @@ function route(){
   }
   if(key !== lastKey) window.scrollTo(0, 0);
   lastKey = key;
+  if(state.qzJump && $("qz")){ state.qzJump = 0; var qe = $("qz"); setTimeout(function(){ window.scrollTo(0, qe.getBoundingClientRect().top + window.scrollY - 110); }, 30); }
 }
 
 /* ===== 장바구니 (주문 문의 목록) ===== */
