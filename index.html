@@ -28,7 +28,7 @@ h1{letter-spacing:.02em;font-family:"Black Han Sans","Noto Sans KR",sans-serif;f
 .promo{border:2.5px solid var(--line);border-radius:0;padding:12px 14px;box-shadow:none}
 .promo{background:var(--chrome);color:var(--ink);border-left:12px solid var(--orange)}
 .promo b{display:block;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(20px,5.2vw,28px);line-height:1.15}
-.promo span{font-size:13px;font-weight:700}
+.promo span{font-size:13px;font-weight:700;white-space:pre-line}
 .notice{font-size:13.5px;color:var(--muted);margin:0 0 6px}
 .tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px}
 .search{width:100%;padding:12px 14px;border-radius:0;border:2.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
@@ -271,8 +271,9 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzf{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 .qzsee{font-size:13px;font-weight:700;color:#e8691f;margin-top:6px}
 .rw{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;background:#fff1e6;border-radius:14px;padding:10px 12px;margin:10px 0 4px}
-.rw b{grid-row:span 2;align-self:center;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
+.rw b{grid-row:span 3;align-self:center;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
 .rw span{font-size:13.5px;font-weight:600;color:#7a3a0c}
+.rw .rwc{font-size:12.5px;font-weight:500;color:#a0582a}
 .dt .ph{border:0;border-radius:22px}
 .list{border:1px solid #ececef;border-radius:18px}
 .row{border-top:1px solid #f0f0f2}
@@ -364,7 +365,7 @@ var NICS = [0,1,2,3,5];
 var PROMOS = [
   {k:"b",
    t:{ko:"일회용 적립", en:"Disposable rewards", zh:"一次性产品积分", ja:"使い捨てポイント特典"},
-   d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정", en:"Buy 1: 5% points · Buy 10: 1 free", zh:"买1个返5%积分 · 买10个送1个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント"}}
+   d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정\n다른 제품끼리 섞어도 돼요", en:"Buy 1: 5% points · Buy 10: 1 free\nMix any products to make 10", zh:"买1个返5%积分 · 买10个送1个\n不同产品可混搭凑满10个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント\n違う製品を組み合わせて10個でもOK"}}
 ];
 var BR = {
   "에어릭스":{en:"Airix",zh:"Airix",ja:"Airix"},
@@ -1424,10 +1425,10 @@ function quiz(){ var box = el("div", "gsec qz"); box.id = "qz"; qzDraw(box); ret
 
 /* ===== 적립 혜택 (일회용 상세 가격 밑) ===== */
 var RWT = {
- ko:{h:"적립 혜택", a:"1개당 {n} 적립", b:"10개 사면 1개 더 드려요"},
- en:{h:"Rewards", a:"Earn {n} in points each", b:"Buy 10, get 1 free"},
- zh:{h:"积分优惠", a:"每个返{n}积分", b:"买10个送1个"},
- ja:{h:"ポイント特典", a:"1個につき{n}ポイント", b:"10個購入で1個プレゼント"}
+ ko:{h:"적립 혜택", a:"1개당 {n} 적립", b:"10개 사면 1개 더 드려요", c:"다른 제품끼리 섞어서 10개도 돼요"},
+ en:{h:"Rewards", a:"Earn {n} in points each", b:"Buy 10, get 1 free", c:"Mix any products to make 10"},
+ zh:{h:"积分优惠", a:"每个返{n}积分", b:"买10个送1个", c:"不同产品可混搭凑满10个"},
+ ja:{h:"ポイント特典", a:"1個につき{n}ポイント", b:"10個購入で1個プレゼント", c:"違う製品を組み合わせて10個でもOK"}
 };
 function rewardEl(p){
   if(p.mod || p.dev || !p.p || QZPOD.test(p.d[0])) return null;
@@ -1435,6 +1436,7 @@ function rewardEl(p){
   d.appendChild(el("b", "", t.h));
   d.appendChild(el("span", "", t.a.replace("{n}", price(Math.round(p.p * 0.05)))));
   d.appendChild(el("span", "", t.b));
+  d.appendChild(el("span", "rwc", t.c));
   return d;
 }
 
