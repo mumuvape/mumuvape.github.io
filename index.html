@@ -278,6 +278,13 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzbt b{display:block;font-size:17px;font-weight:800;line-height:1.3}
 .qzbt span{display:block;font-size:12.5px;opacity:.92;margin-top:2px;line-height:1.4}
 .qzbb{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#e8691f;font-weight:900;font-size:18px;display:grid;place-items:center}
+.gift{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e5484d;border-radius:18px;padding:12px 14px;margin:0 0 14px;word-break:keep-all}
+.gfi{flex:none;width:44px;height:44px;border-radius:12px;background:#fdecec;display:grid;place-items:center;font-size:24px}
+.gft{min-width:0}
+.gft b{display:block;font-size:16.5px;font-weight:800;line-height:1.3;color:#1b1b1f}
+.gftag{display:inline-block;font-size:11px;font-weight:800;background:#e5484d;color:#fff;border-radius:999px;padding:2px 8px;margin-bottom:3px}
+.gfs{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.dt .gift{margin:10px 0 4px}
 .lq{background:var(--warm);border-radius:22px;padding:16px;margin:0 0 14px}
 .lqh{display:block;font-size:19px;font-weight:900}
 .lqs{margin:2px 0 10px;font-size:13px;color:var(--muted)}
@@ -1044,6 +1051,7 @@ var POSTER = {ko:"img/a8b9b0fff6a4.webp",en:"img/d0b9aae793a6.webp",zh:"img/f837
 function viewDevices(v){
   tabs(v);
   v.appendChild(qzBanner());
+  var gf = giftEl(); if(gf) v.appendChild(gf);
   v.appendChild(lqCard());
   var po = document.createElement("img"); po.src = POSTER[lang] || POSTER.ko; po.className = "detimg"; po.alt = "cost comparison"; po.style.marginTop = "0"; v.appendChild(po);
   var gb = el("a", "stinq", {ko:"처음이세요? 사용법 보기 →",en:"First time? See how to use →",zh:"新手？查看使用方法 →",ja:"はじめての方へ 使い方を見る →"}[lang] || "→");
@@ -1107,6 +1115,7 @@ function viewDetail(v, p, n){
   tx.appendChild(el("h1", "", p.n[LI[lang]]));
   tx.appendChild(priceEl(p));
   var rw = rewardEl(p); if(rw) tx.appendChild(rw);
+  if(p.mod){ var gd = giftEl(); if(gd) tx.appendChild(gd); }
   if(p.mod) tx.appendChild(lqBox());
   var dd = p.d[LI[lang]];
   if(dd.indexOf(" · ") > 0){
@@ -1455,6 +1464,21 @@ function qzDraw(box){
   if(multi){ var nx = el("button", "qzb qzgo2", t.next); nx.type = "button"; nx.disabled = !(a[key] || []).length; nx.onclick = function(){ z.step++; go(); }; nav.appendChild(nx); }
   box.appendChild(nav);
 }
+/* ===== 12월 기기 구매 증정 이벤트 (2027-01-01 0시에 자동으로 사라짐) ===== */
+var GIFT = {end:"2027-01-01T00:00:00+09:00",
+ ko:{tag:"12월 한정", t:"기기 사면 이벤트 액상 증정", s:"12월 한 달간 · 액상 충전형 기기 구매 시"},
+ en:{tag:"December only", t:"Free event e-liquid with a device", s:"All December · with any refillable device purchase"},
+ zh:{tag:"12月限定", t:"购买主机送活动烟油", s:"12月全月 · 购买烟油充电型主机即送"},
+ ja:{tag:"12月限定", t:"デバイス購入でイベントリキッドプレゼント", s:"12月中 · リキッド充電式デバイスご購入で"}};
+function giftOn(){ return Date.now() < new Date(GIFT.end).getTime(); }
+function giftEl(){
+  if(!giftOn()) return null;
+  var t = GIFT[lang] || GIFT.ko, d = el("div", "gift");
+  var ic = el("span", "gfi", "🎁"); ic.setAttribute("aria-hidden", "true"); d.appendChild(ic);
+  var tx = el("div", "gft"); var h = el("b", "", t.t); tx.appendChild(el("span", "gftag", t.tag)); tx.appendChild(h); tx.appendChild(el("span", "gfs", t.s));
+  d.appendChild(tx); return d;
+}
+
 /* ===== 액상 묶음 행사 (기기 화면·기기 상세) ===== */
 var LQ = {
  ko:{h:"액상 2+1 행사 중", s:"3병 묶음으로 사면 이만큼 저렴해요", note:"액상 종류에 따라 가격이 달라요 · 자세한 건 매장에 물어보세요", b:"액상 2+1",
