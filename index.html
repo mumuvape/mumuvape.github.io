@@ -1424,10 +1424,10 @@ function quiz(){ var box = el("div", "gsec qz"); box.id = "qz"; qzDraw(box); ret
 
 /* ===== 적립 혜택 (일회용 상세 가격 밑) ===== */
 var RWT = {
- ko:{h:"적립 혜택", a:"1개 사면 {n} 적립", b:"10개 사면 1개 더 드려요"},
- en:{h:"Rewards", a:"Buy 1: earn {n} in points", b:"Buy 10, get 1 free"},
- zh:{h:"积分优惠", a:"买1个返{n}积分", b:"买10个送1个"},
- ja:{h:"ポイント特典", a:"1個購入で{n}ポイント", b:"10個購入で1個プレゼント"}
+ ko:{h:"적립 혜택", a:"1개당 {n} 적립", b:"10개 사면 1개 더 드려요"},
+ en:{h:"Rewards", a:"Earn {n} in points each", b:"Buy 10, get 1 free"},
+ zh:{h:"积分优惠", a:"每个返{n}积分", b:"买10个送1个"},
+ ja:{h:"ポイント特典", a:"1個につき{n}ポイント", b:"10個購入で1個プレゼント"}
 };
 function rewardEl(p){
   if(p.mod || p.dev || !p.p || QZPOD.test(p.d[0])) return null;
