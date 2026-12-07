@@ -270,8 +270,9 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzw span{font-size:11.5px;font-weight:600;background:#fff1e6;color:#c2560f;border-radius:999px;padding:3px 8px}
 .qzf{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 .qzsee{font-size:13px;font-weight:700;color:#e8691f;margin-top:6px}
-.rw{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;background:#fff1e6;border-radius:14px;padding:10px 12px;margin:10px 0 4px}
-.rw b{grid-row:span 3;align-self:center;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
+.rw{display:flex;align-items:center;gap:10px;background:#fff1e6;border-radius:14px;padding:10px 12px;margin:10px 0 4px}
+.rw b{flex:none;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
+.rwt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rw span{font-size:13.5px;font-weight:600;color:#7a3a0c}
 .rw .rwc{font-size:12.5px;font-weight:500;color:#a0582a}
 .dt .ph{border:0;border-radius:22px}
@@ -364,7 +365,7 @@ var SHOP = {
 var NICS = [0,1,2,3,5];
 var PROMOS = [
   {k:"b",
-   t:{ko:"일회용 적립", en:"Disposable rewards", zh:"一次性产品积分", ja:"使い捨てポイント特典"},
+   t:{ko:"일회용·팟 적립", en:"Disposable & pod rewards", zh:"一次性产品·烟弹积分", ja:"使い捨て・ポッド ポイント特典"},
    d:{ko:"1개 구매 5% 적립 · 10개 구매 1개 추가증정\n다른 제품끼리 섞어도 돼요", en:"Buy 1: 5% points · Buy 10: 1 free\nMix any products to make 10", zh:"买1个返5%积分 · 买10个送1个\n不同产品可混搭凑满10个", ja:"1個購入で5%ポイント・10個購入で1個プレゼント\n違う製品を組み合わせて10個でもOK"}}
 ];
 var BR = {
@@ -713,7 +714,7 @@ var PRODUCTS = [
       {n:["그린","Green","绿色","グリーン"],c:"#3fbf7f",in:[0,1]},
       {n:["퍼플","Purple","紫色","パープル"],c:"#8a4fd1",in:[0,1]},
       {n:["블루","Blue","蓝色","ブルー"],c:"#3d8bff",in:[0,1]}]},
-  {id:"airix", b:"에어릭스", n:["에어릭스팟 (2%)","Airix Pod (2%)","Airix Pod (2%)","Airix Pod (2%)"], p:7500, c:"#6ec6ff", nic:[2], img:"img/airix.jpg",
+  {id:"airix", no5:1, b:"에어릭스", n:["에어릭스팟 (2%)","Airix Pod (2%)","Airix Pod (2%)","Airix Pod (2%)"], p:7500, c:"#6ec6ff", nic:[2], img:"img/airix.jpg",
    d:["하카 시그니처 호환 팟 · 디바이스 별도 구매 필요 · 액상 용량 2.15ml",
       "HAKA Signature-compatible pod · Device sold separately · 2.15ml e-liquid",
       "兼容HAKA Signature的烟弹 · 需另购设备 · 烟油容量2.15ml",
@@ -1431,12 +1432,14 @@ var RWT = {
  ja:{h:"ポイント特典", a:"1個につき{n}ポイント", b:"10個購入で1個プレゼント", c:"違う製品を組み合わせて10個でもOK"}
 };
 function rewardEl(p){
-  if(p.mod || p.dev || !p.p || QZPOD.test(p.d[0])) return null;
+  if(p.mod || p.dev || !p.p) return null;
   var t = RWT[lang] || RWT.ko, d = el("div", "rw");
   d.appendChild(el("b", "", t.h));
-  d.appendChild(el("span", "", t.a.replace("{n}", price(Math.round(p.p * 0.05)))));
-  d.appendChild(el("span", "", t.b));
-  d.appendChild(el("span", "rwc", t.c));
+  var tx = el("div", "rwt");
+  if(!p.no5) tx.appendChild(el("span", "", t.a.replace("{n}", price(Math.round(p.p * 0.05)))));
+  tx.appendChild(el("span", "", t.b));
+  tx.appendChild(el("span", "rwc", t.c));
+  d.appendChild(tx);
   return d;
 }
 
