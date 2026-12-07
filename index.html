@@ -714,7 +714,7 @@ var PRODUCTS = [
       {n:["그린","Green","绿色","グリーン"],c:"#3fbf7f",in:[0,1]},
       {n:["퍼플","Purple","紫色","パープル"],c:"#8a4fd1",in:[0,1]},
       {n:["블루","Blue","蓝色","ブルー"],c:"#3d8bff",in:[0,1]}]},
-  {id:"airix", no5:1, b:"에어릭스", n:["에어릭스팟 (2%)","Airix Pod (2%)","Airix Pod (2%)","Airix Pod (2%)"], p:7500, c:"#6ec6ff", nic:[2], img:"img/airix.jpg",
+  {id:"airix", no5:1, rwc:["에어릭스팟끼리만 10개 · 맛은 섞어도 돼요","Airix Pods only · flavors can be mixed","仅限Airix烟弹凑满10个 · 口味可混搭","Airixポッドのみ10個 · 味の組み合わせOK"], b:"에어릭스", n:["에어릭스팟 (2%)","Airix Pod (2%)","Airix Pod (2%)","Airix Pod (2%)"], p:7500, c:"#6ec6ff", nic:[2], img:"img/airix.jpg",
    d:["하카 시그니처 호환 팟 · 디바이스 별도 구매 필요 · 액상 용량 2.15ml",
       "HAKA Signature-compatible pod · Device sold separately · 2.15ml e-liquid",
       "兼容HAKA Signature的烟弹 · 需另购设备 · 烟油容量2.15ml",
@@ -1438,7 +1438,7 @@ function rewardEl(p){
   var tx = el("div", "rwt");
   if(!p.no5) tx.appendChild(el("span", "", t.a.replace("{n}", price(Math.round(p.p * 0.05)))));
   tx.appendChild(el("span", "", t.b));
-  tx.appendChild(el("span", "rwc", t.c));
+  tx.appendChild(el("span", "rwc", p.rwc ? p.rwc[LI[lang]] : t.c));
   d.appendChild(tx);
   return d;
 }
