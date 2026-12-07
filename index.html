@@ -278,6 +278,24 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .qzbt b{display:block;font-size:17px;font-weight:800;line-height:1.3}
 .qzbt span{display:block;font-size:12.5px;opacity:.92;margin-top:2px;line-height:1.4}
 .qzbb{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#e8691f;font-weight:900;font-size:18px;display:grid;place-items:center}
+.lq{background:var(--warm);border-radius:22px;padding:16px;margin:0 0 14px}
+.lqh{display:block;font-size:19px;font-weight:900}
+.lqs{margin:2px 0 10px;font-size:13px;color:var(--muted)}
+.lqg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lqi{background:#fff;border-radius:16px;padding:12px;word-break:keep-all}
+.lqi.w{background:linear-gradient(160deg,#eaf4ff,#fff);box-shadow:inset 0 0 0 2px #7fb3ea}
+.lqn{font-size:13px;font-weight:700;line-height:1.35}
+.lqt{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:800;background:#2f7fd1;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:1px}
+.lql{font-size:12px;color:var(--muted);margin-top:8px}
+.lqp{font-size:21px;font-weight:900;color:#e8691f;line-height:1.2;white-space:nowrap}
+.lqi.w .lqp{color:#1f6fc4}
+.lqq{font-size:12.5px;color:var(--muted);margin-top:3px}
+.lqnote{margin:8px 0 0;font-size:12px;color:var(--muted);word-break:keep-all}
+.rw.lqb{background:#f2f7fd}
+.rw.lqb b{background:#2f7fd1}
+.rw .lqr{color:#33404d;font-weight:500}
+.rw .lqr strong{color:#e8691f;font-weight:800}
+.rw .lqr.w strong{color:#1f6fc4}
 .rw{display:flex;align-items:center;gap:10px;background:#fff1e6;border-radius:14px;padding:10px 12px;margin:10px 0 4px}
 .rw b{flex:none;font-size:12px;font-weight:800;background:#e8691f;color:#fff;border-radius:999px;padding:3px 9px}
 .rwt{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -1024,6 +1042,7 @@ var POSTER = {ko:"img/a8b9b0fff6a4.webp",en:"img/d0b9aae793a6.webp",zh:"img/f837
 function viewDevices(v){
   tabs(v);
   v.appendChild(qzBanner());
+  v.appendChild(lqCard());
   var po = document.createElement("img"); po.src = POSTER[lang] || POSTER.ko; po.className = "detimg"; po.alt = "cost comparison"; po.style.marginTop = "0"; v.appendChild(po);
   var gb = el("a", "stinq", {ko:"처음이세요? 사용법 보기 →",en:"First time? See how to use →",zh:"新手？查看使用方法 →",ja:"はじめての方へ 使い方を見る →"}[lang] || "→");
   gb.href = "#guide"; gb.style.cssText = "display:block;text-align:center;font-weight:700;text-decoration:none;color:inherit;margin:12px 0";
@@ -1086,6 +1105,7 @@ function viewDetail(v, p, n){
   tx.appendChild(el("h1", "", p.n[LI[lang]]));
   tx.appendChild(priceEl(p));
   var rw = rewardEl(p); if(rw) tx.appendChild(rw);
+  if(p.mod) tx.appendChild(lqBox());
   var dd = p.d[LI[lang]];
   if(dd.indexOf(" · ") > 0){
     var ul = el("ul", "spec");
@@ -1433,6 +1453,38 @@ function qzDraw(box){
   if(multi){ var nx = el("button", "qzb qzgo2", t.next); nx.type = "button"; nx.disabled = !(a[key] || []).length; nx.onclick = function(){ z.step++; go(); }; nav.appendChild(nx); }
   box.appendChild(nav);
 }
+/* ===== 액상 묶음 행사 (기기 화면·기기 상세) ===== */
+var LQ = {
+ ko:{h:"액상 2+1 행사 중", s:"3병 묶음으로 사면 이만큼 저렴해요", note:"액상 종류에 따라 가격이 달라요 · 자세한 건 매장에 물어보세요", b:"액상 2+1",
+  it:[{n:"2+1 액상", s:"2+1 액상", pl:"병당 약", pv:"13,300원~", q:"3병 40,000~50,000원"}, {n:"겨울맞이 이벤트 액상", s:"겨울 이벤트 액상", tag:"이벤트", pl:"병당", pv:"10,000원", q:"3병 30,000원", w:1}]},
+ en:{h:"E-liquid 2+1 deal", s:"Buy 3 bottles and save", note:"Prices vary by e-liquid · Ask us in store for details", b:"E-liquid 2+1",
+  it:[{n:"2+1 e-liquids", s:"2+1 e-liquids", pl:"Per bottle from about", pv:"₩13,300", q:"3 bottles ₩40,000–50,000"}, {n:"Winter event e-liquids", s:"Winter event", tag:"Event", pl:"Per bottle", pv:"₩10,000", q:"3 bottles ₩30,000", w:1}]},
+ zh:{h:"烟油买2送1活动中", s:"买3瓶更划算", note:"价格因烟油种类而异 · 详情请到店咨询", b:"烟油买2送1",
+  it:[{n:"买2送1烟油", s:"买2送1烟油", pl:"每瓶约", pv:"13,300韩元起", q:"3瓶 40,000~50,000韩元"}, {n:"冬季活动烟油", s:"冬季活动烟油", tag:"活动", pl:"每瓶", pv:"10,000韩元", q:"3瓶 30,000韩元", w:1}]},
+ ja:{h:"リキッド 2+1 実施中", s:"3本まとめ買いでこんなにお得", note:"リキッドの種類で価格が変わります · 詳しくは店頭でどうぞ", b:"リキッド 2+1",
+  it:[{n:"2+1 リキッド", s:"2+1 リキッド", pl:"1本あたり約", pv:"13,300ウォン〜", q:"3本 40,000〜50,000ウォン"}, {n:"冬の限定イベントリキッド", s:"冬のイベントリキッド", tag:"イベント", pl:"1本あたり", pv:"10,000ウォン", q:"3本 30,000ウォン", w:1}]}
+};
+function lqCard(){
+  var t = LQ[lang] || LQ.ko, d = el("div", "lq");
+  d.appendChild(el("b", "lqh", t.h)); d.appendChild(el("p", "lqs", t.s));
+  var g = el("div", "lqg");
+  t.it.forEach(function(x){
+    var c = el("div", "lqi" + (x.w ? " w" : ""));
+    var top = el("div", "lqn", x.n); if(x.tag) top.appendChild(el("span", "lqt", x.tag)); c.appendChild(top);
+    c.appendChild(el("div", "lql", x.pl)); c.appendChild(el("div", "lqp", x.pv)); c.appendChild(el("div", "lqq", x.q));
+    g.appendChild(c);
+  });
+  d.appendChild(g); d.appendChild(el("p", "lqnote", t.note));
+  return d;
+}
+function lqBox(){
+  var t = LQ[lang] || LQ.ko, d = el("div", "rw lqb");
+  d.appendChild(el("b", "", t.b));
+  var tx = el("div", "rwt");
+  t.it.forEach(function(x){ var r = el("span", "lqr" + (x.w ? " w" : "")); r.appendChild(document.createTextNode(x.s + " · " + x.pl + " ")); r.appendChild(el("strong", "", x.pv)); tx.appendChild(r); });
+  d.appendChild(tx); return d;
+}
+
 var QZB = {
  ko:{t:"뭘 고를지 모르겠다면?", s:"30초 질문으로 딱 맞는 제품 추천받기", b:"추천받기 →"},
  en:{t:"Not sure what to pick?", s:"Answer a few questions for your perfect match · 30 sec", b:"Start →"},
