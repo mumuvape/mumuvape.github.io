@@ -376,6 +376,12 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .wlc .wlf{font-weight:800;font-size:16px;word-break:keep-all}
 .wlc .stp{margin-top:4px}
 .wlc.out img{opacity:.4}
+.wlo{display:flex;align-items:center;gap:12px;background:var(--warm);border:2px solid #e8691f;border-radius:18px;padding:14px;margin:16px 0 4px}
+.lqt2{flex:none;background:#e8691f;color:#fff;font-weight:900;font-size:18px;padding:8px 10px;border-radius:12px}
+.wlot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;word-break:keep-all;overflow-wrap:anywhere}
+.wlot b{font-size:16px}
+.wlot span{font-size:13px;color:var(--muted)}
+.wlok{flex:none;background:#fee500;color:#191919;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .tot.bd{color:#2a5bd7;font-size:14px}
 .tab{padding-left:2px;padding-right:2px;overflow-wrap:anywhere;font-size:clamp(12px,3.4vw,16px)}
 </style>
@@ -1600,10 +1606,10 @@ function rewardEl(p){
 
 /* ===== 액상 탭: 겨울나기 액상 (맛·재고는 PRODUCTS의 winterlq) ===== */
 var WL = {
- ko:{tag:"겨울 한정", h:"겨울나기 액상", s:"크래프트 5종 · DXXX 2종, 모두 7가지 맛", q3:"3병", v3:"30,000원", u3:"병당 10,000원", q1:"1병", v1:"15,000원", n:"맛은 섞어서 3병 고르셔도 돼요 · 장바구니에 3병 묶음가가 자동으로 계산돼요", fl:"맛 고르기", o:"다른 액상은 2+1 행사 중이에요 (3병 40,000~50,000원) · 매장에 물어보세요", so:"품절"},
- en:{tag:"Winter only", h:"Winter E-liquids", s:"5 from CRAFT · 2 from DXXX, 7 flavors in all", q3:"3 bottles", v3:"₩30,000", u3:"₩10,000 per bottle", q1:"1 bottle", v1:"₩15,000", n:"Mix any flavors for the 3-pack · The cart applies the 3-pack price automatically", fl:"Pick your flavors", o:"Other e-liquids are on a 2+1 deal (3 bottles ₩40,000–50,000) · Ask us in store", so:"Sold out"},
- zh:{tag:"冬季限定", h:"冬季烟油", s:"CRAFT 5款 · DXXX 2款，共7种口味", q3:"3瓶", v3:"₩30,000", u3:"每瓶₩10,000", q1:"1瓶", v1:"₩15,000", n:"口味可混搭选3瓶 · 购物车会自动按3瓶优惠价计算", fl:"选择口味", o:"其他烟油正在买2送1（3瓶40,000~50,000韩元）· 详情请到店咨询", so:"售罄"},
- ja:{tag:"冬季限定", h:"冬越しリキッド", s:"CRAFT 5種・DXXX 2種、全7フレーバー", q3:"3本", v3:"₩30,000", u3:"1本あたり₩10,000", q1:"1本", v1:"₩15,000", n:"味を混ぜて3本選んでもOK・カートで3本セット価格が自動計算されます", fl:"フレーバーを選ぶ", o:"その他のリキッドは2+1実施中（3本40,000〜50,000ウォン）・店頭でお尋ねください", so:"品切れ"}
+ ko:{tag:"겨울 한정", h:"겨울나기 액상", s:"크래프트 5종 · DXXX 2종, 모두 7가지 맛", q3:"3병", v3:"30,000원", u3:"병당 10,000원", q1:"1병", v1:"15,000원", n:"맛은 섞어서 3병 고르셔도 돼요 · 장바구니에 3병 묶음가가 자동으로 계산돼요", fl:"맛 고르기", o:"다른 액상도 2+1 행사 중이에요", o2:"종류가 많아서 매장에 문의 주세요", so:"품절"},
+ en:{tag:"Winter only", h:"Winter E-liquids", s:"5 from CRAFT · 2 from DXXX, 7 flavors in all", q3:"3 bottles", v3:"₩30,000", u3:"₩10,000 per bottle", q1:"1 bottle", v1:"₩15,000", n:"Mix any flavors for the 3-pack · The cart applies the 3-pack price automatically", fl:"Pick your flavors", o:"Other e-liquids are 2+1 too", o2:"There are lots to choose from, so please ask us", so:"Sold out"},
+ zh:{tag:"冬季限定", h:"冬季烟油", s:"CRAFT 5款 · DXXX 2款，共7种口味", q3:"3瓶", v3:"₩30,000", u3:"每瓶₩10,000", q1:"1瓶", v1:"₩15,000", n:"口味可混搭选3瓶 · 购物车会自动按3瓶优惠价计算", fl:"选择口味", o:"其他烟油也在买2送1", o2:"种类很多，请向门店咨询", so:"售罄"},
+ ja:{tag:"冬季限定", h:"冬越しリキッド", s:"CRAFT 5種・DXXX 2種、全7フレーバー", q3:"3本", v3:"₩30,000", u3:"1本あたり₩10,000", q1:"1本", v1:"₩15,000", n:"味を混ぜて3本選んでもOK・カートで3本セット価格が自動計算されます", fl:"フレーバーを選ぶ", o:"その他のリキッドも2+1実施中", o2:"種類が多いので店舗にお問い合わせください", so:"品切れ"}
 };
 function viewLiquid(v){
   tabs(v);
@@ -1630,7 +1636,7 @@ function viewLiquid(v){
     g.appendChild(c);
   });
   v.appendChild(g);
-  v.appendChild(el("p", "notice", t.o));
+  var ob = el("div", "wlo"); ob.appendChild(el("span", "lqt2", "2+1")); var ot = el("div", "wlot"); ot.appendChild(el("b", "", t.o)); ot.appendChild(el("span", "", t.o2)); ob.appendChild(ot); var ok = el("a", "wlok", ({ko:"카톡 문의",en:"Ask us",zh:"咨询",ja:"問い合わせ"})[lang]); ok.href = SHOP.kakao; ok.target = "_blank"; ok.rel = "noopener"; ob.appendChild(ok); v.appendChild(ob);
 }
 function route(){
   var a = (location.hash || "").slice(1).split("-");
