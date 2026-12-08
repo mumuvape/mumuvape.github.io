@@ -74,7 +74,7 @@ section.brand{margin-top:26px}
 @media (max-width:420px){.promos{grid-template-columns:1fr}}
 .brandname,h1,.brand h2,.promo b,.gate h2{font-family:"Do Hyeon","Noto Sans KR",system-ui,sans-serif;font-weight:400;letter-spacing:0}
 .brandname{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.02em}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--bg);padding:12px 0;margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--bg);padding:12px 0;margin-top:6px}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:clamp(14px,3.9vw,19px);line-height:1.2;text-align:center;word-break:keep-all;padding:10px 6px;border:2.5px solid var(--ink);border-radius:0;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
 .tab .ti{width:40px;height:40px;display:block}
 .tab .ti svg{width:100%;height:100%}
@@ -344,6 +344,28 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 .gt th,.gt td{border:1px solid var(--line)}
 .gwarn{border-top:1px solid var(--line)}
 .detimg{border-radius:0}
+.lqi.w{text-decoration:none;color:inherit;display:block}
+.wl{background:linear-gradient(135deg,#eaf3ff,#f6f0ff);border:2px solid #5b8def;border-radius:22px;padding:18px 16px;margin:4px 0 6px}
+.wlh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wlh b{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;font-size:26px}
+.wlt{background:#5b8def;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.wls{margin:6px 0 12px;color:var(--muted);font-size:14px;word-break:keep-all}
+.wlp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+.wlb{background:#fff;border-radius:16px;padding:12px;text-align:center;border:2px solid #5b8def}
+.wlb.s{border-color:var(--line)}
+.wlq{font-size:14px;font-weight:700;color:var(--muted)}
+.wlv{font-size:clamp(19px,6.4vw,30px);font-weight:900;color:#2a5bd7;line-height:1.2;overflow-wrap:anywhere}
+.wlb.s .wlv{font-size:clamp(16px,4.6vw,22px);color:var(--ink)}
+.wlu{display:inline-block;margin-top:4px;background:#2a5bd7;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;}
+.wln{margin:12px 0 0;font-size:13px;color:#2a5bd7;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.wlg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wlc{background:var(--soft);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.wlc img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#fff}
+.wlc .wlf{font-weight:800;font-size:16px;word-break:keep-all}
+.wlc .stp{margin-top:4px}
+.wlc.out img{opacity:.4}
+.tot.bd{color:#2a5bd7;font-size:14px}
+.tab{padding-left:2px;padding-right:2px;overflow-wrap:anywhere;font-size:clamp(12px,3.4vw,16px)}
 </style>
 </head>
 <body>
@@ -397,7 +419,7 @@ h1{font-size:clamp(24px,6.4vw,32px);font-weight:800}
 var SHOP = {
   kakao: "https://open.kakao.com/o/sJa3QSYi",
   tel: "010-2695-9036",
-  updated: "2026-12-07"
+  updated: "2026-12-08"
 };
 var NICS = [0,1,2,3,5];
 var PROMOS = [
@@ -466,6 +488,15 @@ var DUO_F = [
   {n:["에너지드링크","Energy Drink","能量饮料","エナジードリンク"],c:"#ffd23d",in:[0]},
   {n:["허니유자","Honey Yuzu","蜂蜜柚子","ハニーゆず"],c:"#f5c542",in:[]}];
 var PRODUCTS = [
+  {id:"winterlq", hide:1, dev:1, lqd:1, b3:30000, b:"겨울나기", n:["겨울나기 액상","Winter E-liquid","冬季烟油","冬越しリキッド"], p:15000, c:"#5b8def", nic:[0], img:"img/wlq-1.jpg",
+   f:[{n:["스프라이트","Sprite","雪碧","スプライト"],c:"#c8e65a",br:"크래프트",im:"img/wlq-1.jpg",in:[0]},
+      {n:["백도라즈베리","White Peach Raspberry","白桃覆盆子","白桃ラズベリー"],c:"#f6b3c4",br:"크래프트",im:"img/wlq-2.jpg",in:[0]},
+      {n:["체리콜라","Cherry Cola","樱桃可乐","チェリーコーラ"],c:"#a0213a",br:"크래프트",im:"img/wlq-3.jpg",in:[0]},
+      {n:["멘솔","Menthol","薄荷","メンソール"],c:"#6ec6ff",br:"크래프트",im:"img/wlq-4.jpg",in:[0]},
+      {n:["포도","Grape","葡萄","グレープ"],c:"#7a4fb5",br:"크래프트",im:"img/wlq-5.jpg",in:[0]},
+      {n:["아이스샷","Ice Shot","冰爽","アイスショット"],c:"#3d6fd8",br:"DXXX",im:"img/wlq-6.jpg",in:[0]},
+      {n:["타바코샷","Tobacco Shot","烟草","タバコショット"],c:"#8a5a3b",br:"DXXX",im:"img/wlq-7.jpg",in:[0]}]},
+
   {id:"iceking", b:"엘프바", n:["엘프바 아이스킹 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)","Elf Bar Ice King 25000 (1%/2%)"], p:28000, c:"#6ec6ff", nic:[1,2], img:"img/5eed39ec26fe.webp",
    d:["25,000회 흡입 가능 · 5단계 쿨링 조절 · 3단계 파워 조절 · 액상 용량 23ml · 850mAh 배터리 · C타입 충전",
       "Up to 25,000 puffs · 5 cooling levels · 3 power levels · 23ml e-liquid · 850mAh battery · USB-C charging",
@@ -912,10 +943,10 @@ var PRODUCTS = [
 
 var LANGS = [["ko","한국어"],["en","English"],["zh","中文"],["ja","日本語"]];
 var S = {
- ko:{tabDev:"액상 충전형 전자담배",devSub:"액상을 직접 채워 쓰는 충전식 기기예요.",stT:"매장문의",stS:"이 농도는 매장으로 직접 문의해 주세요.",detT:"상세 설명",h1:"니코틴 농도를 골라주세요",sub:"농도를 고르면 제품이 나오고, 제품을 누르면 맛과 재고를 볼 수 있어요.",notice:"재고는 실시간과 약간 다를 수 있어요. 주문 전에 아래 버튼으로 한 번 더 확인해 주세요.",tabAll:"일회용 전자담배",colr:"색상",ad:"담기",opt:"상품",cartT:"주문 문의 목록",cartN:"담은 제품 {n}개",cartEmpty:"담은 제품이 없어요.",tot:"합계",send:"카카오톡으로 보내기",sendNote:"누르면 목록이 복사되고 카카오톡이 열려요. 채팅창에 붙여넣기 해서 보내주세요.",copied:"복사됐어요! 카톡 채팅창에 붙여넣기 해주세요.",noShip:"이 농도는 택배가 불가해요. 매장 방문으로만 구매할 수 있어요.",rm:"삭제",ord:"주문이 확정된 것이 아니에요. 사장님이 목록을 확인한 뒤 연락드려요.",pv:"보낼 내용",clear:"모두 비우기",tabHigh:"고농도",askp:"가격 문의",nicw:"니코틴",pc:"제품 {n}개",fc:"재고 있는 맛 {a}/{b}",fl:"맛 목록",nicl:"니코틴 농도",b1:"← 농도 선택",b2:"← 제품 목록",all:"전체",only:"재고 있는 것만 보기",kakao:"카카오톡 문의",tel:"전화",inS:"재고 있음",outS:"품절",empty:"조건에 맞는 항목이 없어요.",stamp:"재고 기준일",gt:"만 19세 이상인가요?",gp:"이 페이지는 성인만 볼 수 있어요.",yes:"네, 만 19세 이상입니다",no:"아니요",blocked:"미성년자는 이용할 수 없어요.",title:"무무베이프 MUMUVAPE · 라인업"},
- en:{tabDev:"Refillable e-cigs",devSub:"Rechargeable devices you fill with your own e-liquid.",stT:"Store inquiry",stS:"Please ask us in store about this strength.",detT:"Details",h1:"Choose nicotine strength",sub:"Pick a strength to see products. Tap a product to see flavors and stock.",notice:"Stock may differ slightly from real time. Please confirm with us using the buttons below before ordering.",tabAll:"Disposables",colr:"Color",ad:"Add",opt:"Item",cartT:"Order inquiry list",cartN:"{n} items added",cartEmpty:"Nothing added yet.",tot:"Total",send:"Send via KakaoTalk",sendNote:"Tap to copy the list and open KakaoTalk. Paste it into the chat and send.",copied:"Copied! Paste it into the KakaoTalk chat.",noShip:"This strength cannot be shipped. Available in-store only.",rm:"Remove",ord:"This is not a confirmed order. The shop will check the list and contact you.",pv:"Message to send",clear:"Clear all",tabHigh:"High nicotine",askp:"Ask for price",nicw:"Nicotine",pc:"{n} products",fc:"Flavors in stock {a}/{b}",fl:"Flavors",nicl:"Nicotine strength",b1:"← Strengths",b2:"← Products",all:"All",only:"In stock only",kakao:"Ask on KakaoTalk",tel:"Call",inS:"In stock",outS:"Sold out",empty:"Nothing matches.",stamp:"Stock as of",gt:"Are you 19 or older?",gp:"This page is for adults only.",yes:"Yes, I'm 19 or older",no:"No",blocked:"Minors cannot use this page.",title:"MUMUVAPE · Lineup & Stock"},
- zh:{tabDev:"可填充烟油电子烟",devSub:"可自行填充烟油的充电式设备。",stT:"请到店咨询",stS:"该浓度请直接到店咨询。",detT:"商品详情",h1:"请选择尼古丁浓度",sub:"选择浓度查看产品，点击产品可查看口味和库存。",notice:"库存可能与实时情况略有差异，下单前请通过下方按钮再次确认。",tabAll:"一次性电子烟",colr:"颜色",ad:"加入",opt:"商品",cartT:"咨询清单",cartN:"已添加{n}件",cartEmpty:"还没有添加商品。",tot:"合计",send:"通过KakaoTalk发送",sendNote:"点击后将复制清单并打开KakaoTalk，请粘贴到聊天窗口发送。",copied:"已复制！请粘贴到KakaoTalk聊天窗口。",noShip:"该浓度不支持快递，仅限到店购买。",rm:"删除",ord:"这不是确认订单，店家确认清单后会联系您。",pv:"发送内容",clear:"全部清空",tabHigh:"高浓度",askp:"价格咨询",nicw:"尼古丁",pc:"{n}款产品",fc:"有货口味 {a}/{b}",fl:"口味列表",nicl:"尼古丁浓度",b1:"← 选择浓度",b2:"← 产品列表",all:"全部",only:"仅显示有货",kakao:"KakaoTalk 咨询",tel:"电话",inS:"有货",outS:"售罄",empty:"没有符合条件的项目。",stamp:"库存更新日",gt:"您已年满19周岁吗？",gp:"本页面仅限成年人浏览。",yes:"是，我已满19周岁",no:"否",blocked:"未成年人无法使用本页面。",title:"MUMUVAPE · 产品阵容与库存"},
- ja:{tabDev:"リキッド充填式",devSub:"リキッドを自分で入れて使う充電式デバイスです。",stT:"店舗にお問い合わせ",stS:"この濃度は店舗に直接お問い合わせください。",detT:"詳細説明",h1:"ニコチン濃度を選んでください",sub:"濃度を選ぶと製品が表示されます。製品をタップするとフレーバーと在庫を確認できます。",notice:"在庫はリアルタイムと多少異なる場合があります。ご注文前に下のボタンでご確認ください。",tabAll:"使い捨て電子タバコ",colr:"カラー",ad:"追加",opt:"商品",cartT:"お問い合わせリスト",cartN:"{n}点追加済み",cartEmpty:"まだ追加されていません。",tot:"合計",send:"KakaoTalkで送る",sendNote:"タップするとリストがコピーされKakaoTalkが開きます。チャットに貼り付けて送信してください。",copied:"コピーしました！KakaoTalkのチャットに貼り付けてください。",noShip:"この濃度は配送できません。店舗でのみご購入いただけます。",rm:"削除",ord:"これは注文確定ではありません。店舗がリストを確認してご連絡します。",pv:"送信内容",clear:"すべてクリア",tabHigh:"高濃度",askp:"価格はお問い合わせください",nicw:"ニコチン",pc:"{n}製品",fc:"在庫ありフレーバー {a}/{b}",fl:"フレーバー一覧",nicl:"ニコチン濃度",b1:"← 濃度選択",b2:"← 製品一覧",all:"すべて",only:"在庫ありのみ表示",kakao:"KakaoTalkで問い合わせ",tel:"電話",inS:"在庫あり",outS:"売り切れ",empty:"該当する項目がありません。",stamp:"在庫更新日",gt:"19歳以上ですか？",gp:"このページは成人のみご覧いただけます。",yes:"はい、19歳以上です",no:"いいえ",blocked:"未成年の方はご利用いただけません。",title:"MUMUVAPE · ラインナップ・在庫"}
+ ko:{tabDev:"액상 충전형 전자담배",tabLq:"액상",devSub:"액상을 직접 채워 쓰는 충전식 기기예요.",stT:"매장문의",stS:"이 농도는 매장으로 직접 문의해 주세요.",detT:"상세 설명",h1:"니코틴 농도를 골라주세요",sub:"농도를 고르면 제품이 나오고, 제품을 누르면 맛과 재고를 볼 수 있어요.",notice:"재고는 실시간과 약간 다를 수 있어요. 주문 전에 아래 버튼으로 한 번 더 확인해 주세요.",tabAll:"일회용 전자담배",colr:"색상",ad:"담기",opt:"상품",cartT:"주문 문의 목록",cartN:"담은 제품 {n}개",cartEmpty:"담은 제품이 없어요.",tot:"합계",send:"카카오톡으로 보내기",sendNote:"누르면 목록이 복사되고 카카오톡이 열려요. 채팅창에 붙여넣기 해서 보내주세요.",copied:"복사됐어요! 카톡 채팅창에 붙여넣기 해주세요.",noShip:"이 농도는 택배가 불가해요. 매장 방문으로만 구매할 수 있어요.",rm:"삭제",ord:"주문이 확정된 것이 아니에요. 사장님이 목록을 확인한 뒤 연락드려요.",pv:"보낼 내용",clear:"모두 비우기",tabHigh:"고농도",askp:"가격 문의",nicw:"니코틴",pc:"제품 {n}개",fc:"재고 있는 맛 {a}/{b}",fl:"맛 목록",nicl:"니코틴 농도",b1:"← 농도 선택",b2:"← 제품 목록",all:"전체",only:"재고 있는 것만 보기",kakao:"카카오톡 문의",tel:"전화",inS:"재고 있음",outS:"품절",empty:"조건에 맞는 항목이 없어요.",stamp:"재고 기준일",gt:"만 19세 이상인가요?",gp:"이 페이지는 성인만 볼 수 있어요.",yes:"네, 만 19세 이상입니다",no:"아니요",blocked:"미성년자는 이용할 수 없어요.",title:"무무베이프 MUMUVAPE · 라인업"},
+ en:{tabDev:"Refillable e-cigs",tabLq:"E-liquids",devSub:"Rechargeable devices you fill with your own e-liquid.",stT:"Store inquiry",stS:"Please ask us in store about this strength.",detT:"Details",h1:"Choose nicotine strength",sub:"Pick a strength to see products. Tap a product to see flavors and stock.",notice:"Stock may differ slightly from real time. Please confirm with us using the buttons below before ordering.",tabAll:"Disposables",colr:"Color",ad:"Add",opt:"Item",cartT:"Order inquiry list",cartN:"{n} items added",cartEmpty:"Nothing added yet.",tot:"Total",send:"Send via KakaoTalk",sendNote:"Tap to copy the list and open KakaoTalk. Paste it into the chat and send.",copied:"Copied! Paste it into the KakaoTalk chat.",noShip:"This strength cannot be shipped. Available in-store only.",rm:"Remove",ord:"This is not a confirmed order. The shop will check the list and contact you.",pv:"Message to send",clear:"Clear all",tabHigh:"High nicotine",askp:"Ask for price",nicw:"Nicotine",pc:"{n} products",fc:"Flavors in stock {a}/{b}",fl:"Flavors",nicl:"Nicotine strength",b1:"← Strengths",b2:"← Products",all:"All",only:"In stock only",kakao:"Ask on KakaoTalk",tel:"Call",inS:"In stock",outS:"Sold out",empty:"Nothing matches.",stamp:"Stock as of",gt:"Are you 19 or older?",gp:"This page is for adults only.",yes:"Yes, I'm 19 or older",no:"No",blocked:"Minors cannot use this page.",title:"MUMUVAPE · Lineup & Stock"},
+ zh:{tabDev:"可填充烟油电子烟",tabLq:"烟油",devSub:"可自行填充烟油的充电式设备。",stT:"请到店咨询",stS:"该浓度请直接到店咨询。",detT:"商品详情",h1:"请选择尼古丁浓度",sub:"选择浓度查看产品，点击产品可查看口味和库存。",notice:"库存可能与实时情况略有差异，下单前请通过下方按钮再次确认。",tabAll:"一次性电子烟",colr:"颜色",ad:"加入",opt:"商品",cartT:"咨询清单",cartN:"已添加{n}件",cartEmpty:"还没有添加商品。",tot:"合计",send:"通过KakaoTalk发送",sendNote:"点击后将复制清单并打开KakaoTalk，请粘贴到聊天窗口发送。",copied:"已复制！请粘贴到KakaoTalk聊天窗口。",noShip:"该浓度不支持快递，仅限到店购买。",rm:"删除",ord:"这不是确认订单，店家确认清单后会联系您。",pv:"发送内容",clear:"全部清空",tabHigh:"高浓度",askp:"价格咨询",nicw:"尼古丁",pc:"{n}款产品",fc:"有货口味 {a}/{b}",fl:"口味列表",nicl:"尼古丁浓度",b1:"← 选择浓度",b2:"← 产品列表",all:"全部",only:"仅显示有货",kakao:"KakaoTalk 咨询",tel:"电话",inS:"有货",outS:"售罄",empty:"没有符合条件的项目。",stamp:"库存更新日",gt:"您已年满19周岁吗？",gp:"本页面仅限成年人浏览。",yes:"是，我已满19周岁",no:"否",blocked:"未成年人无法使用本页面。",title:"MUMUVAPE · 产品阵容与库存"},
+ ja:{tabDev:"リキッド充填式",tabLq:"リキッド",devSub:"リキッドを自分で入れて使う充電式デバイスです。",stT:"店舗にお問い合わせ",stS:"この濃度は店舗に直接お問い合わせください。",detT:"詳細説明",h1:"ニコチン濃度を選んでください",sub:"濃度を選ぶと製品が表示されます。製品をタップするとフレーバーと在庫を確認できます。",notice:"在庫はリアルタイムと多少異なる場合があります。ご注文前に下のボタンでご確認ください。",tabAll:"使い捨て電子タバコ",colr:"カラー",ad:"追加",opt:"商品",cartT:"お問い合わせリスト",cartN:"{n}点追加済み",cartEmpty:"まだ追加されていません。",tot:"合計",send:"KakaoTalkで送る",sendNote:"タップするとリストがコピーされKakaoTalkが開きます。チャットに貼り付けて送信してください。",copied:"コピーしました！KakaoTalkのチャットに貼り付けてください。",noShip:"この濃度は配送できません。店舗でのみご購入いただけます。",rm:"削除",ord:"これは注文確定ではありません。店舗がリストを確認してご連絡します。",pv:"送信内容",clear:"すべてクリア",tabHigh:"高濃度",askp:"価格はお問い合わせください",nicw:"ニコチン",pc:"{n}製品",fc:"在庫ありフレーバー {a}/{b}",fl:"フレーバー一覧",nicl:"ニコチン濃度",b1:"← 濃度選択",b2:"← 製品一覧",all:"すべて",only:"在庫ありのみ表示",kakao:"KakaoTalkで問い合わせ",tel:"電話",inS:"在庫あり",outS:"売り切れ",empty:"該当する項目がありません。",stamp:"在庫更新日",gt:"19歳以上ですか？",gp:"このページは成人のみご覧いただけます。",yes:"はい、19歳以上です",no:"いいえ",blocked:"未成年の方はご利用いただけません。",title:"MUMUVAPE · ラインナップ・在庫"}
 };
 var LI = {ko:0,en:1,zh:2,ja:3};
 var lang = "en";
@@ -987,7 +1018,7 @@ var HIGH = [3,5];
 function scope(){ return state.cat === "high" ? HIGH : NICS; }
 function tabs(v){
   var w = el("div", "tabs");
-  [["menu","#home",T("tabAll"),GI.d],["device","#device",T("tabDev"),GI.v],["guide","#guide",(GD[lang] || GD.ko).tab,GI.q]].forEach(function(x){
+  [["menu","#home",T("tabAll"),GI.d],["device","#device",T("tabDev"),GI.v],["liquid","#liquid",T("tabLq"),GI.l],["guide","#guide",(GD[lang] || GD.ko).tab,GI.q]].forEach(function(x){
     var a = el("a", "tab"); var ic = el("span", "ti"); ic.setAttribute("aria-hidden", "true"); ic.innerHTML = x[3]; a.appendChild(ic); a.appendChild(el("span", "", x[2])); a.href = x[1]; a.setAttribute("aria-current", String(state.page === x[0])); w.appendChild(a);
   });
   v.appendChild(w);
@@ -1214,6 +1245,7 @@ ja:{tab:"はじめての方へ",h:"はじめてですか？お気軽にどうぞ
  warn:"このページは19歳以上の方向けの製品案内です。ニコチンには依存性があります。"}
 };
 var GI = {
+ l:'<svg viewBox="0 0 96 96"><path d="M40 6h16l4 18H36z" fill="#16181b"/><rect x="34" y="24" width="28" height="10" fill="#16181b"/><rect x="26" y="34" width="44" height="56" rx="6" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="32" y="52" width="32" height="26" fill="#ff9a57"/></svg>',
  d:'<svg viewBox="0 0 96 96"><rect x="40" y="6" width="16" height="12" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="26" y="18" width="44" height="72" fill="#ff9a57" stroke="#16181b" stroke-width="3"/><rect x="42" y="30" width="12" height="28" fill="#fff" stroke="#16181b" stroke-width="2.5"/><rect x="42" y="68" width="12" height="8" fill="#16181b"/></svg>',
  p:'<svg viewBox="0 0 96 96"><rect x="40" y="14" width="16" height="14" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="30" y="28" width="36" height="56" fill="#fff" stroke="#16181b" stroke-width="3"/><rect x="34" y="52" width="28" height="28" fill="#ff9a57"/></svg>',
  v:'<svg viewBox="0 0 96 96"><rect x="34" y="8" width="28" height="14" fill="#fff" stroke="#16181b" stroke-width="3" stroke-dasharray="5 4"/><rect x="22" y="24" width="52" height="66" fill="#16181b"/><rect x="30" y="34" width="36" height="8" fill="#ff9a57"/><rect x="30" y="48" width="36" height="8" fill="#ff9a57"/><rect x="30" y="62" width="22" height="8" fill="#ff9a57"/></svg>',
@@ -1489,20 +1521,20 @@ function giftEl(){
 /* ===== 액상 묶음 행사 (기기 화면·기기 상세) ===== */
 var LQ = {
  ko:{h:"액상 2+1 행사 중", s:"3병 묶음으로 사면 이만큼 저렴해요", note:"액상 종류에 따라 가격이 달라요 · 자세한 건 매장에 물어보세요", b:"액상 2+1",
-  it:[{n:"2+1 액상", s:"2+1 액상", pl:"병당 약", pv:"13,300원~", q:"3병 40,000~50,000원"}, {n:"겨울맞이 이벤트 액상", s:"겨울 이벤트 액상", tag:"이벤트", pl:"병당", pv:"10,000원", q:"3병 30,000원", w:1}]},
+  it:[{n:"2+1 액상", s:"2+1 액상", pl:"병당 약", pv:"13,300원~", q:"3병 40,000~50,000원"}, {n:"겨울나기 액상 7종", s:"겨울나기 액상", tag:"이벤트", pl:"3병 사면 병당", pv:"10,000원", q:"1병 15,000원 · 3병 30,000원 →", w:1}]},
  en:{h:"E-liquid 2+1 deal", s:"Buy 3 bottles and save", note:"Prices vary by e-liquid · Ask us in store for details", b:"E-liquid 2+1",
-  it:[{n:"2+1 e-liquids", s:"2+1 e-liquids", pl:"Per bottle from about", pv:"₩13,300", q:"3 bottles ₩40,000–50,000"}, {n:"Winter event e-liquids", s:"Winter event", tag:"Event", pl:"Per bottle", pv:"₩10,000", q:"3 bottles ₩30,000", w:1}]},
+  it:[{n:"2+1 e-liquids", s:"2+1 e-liquids", pl:"Per bottle from about", pv:"₩13,300", q:"3 bottles ₩40,000–50,000"}, {n:"Winter e-liquids (7)", s:"Winter e-liquid", tag:"Event", pl:"Per bottle in a 3-pack", pv:"₩10,000", q:"1 for ₩15,000 · 3 for ₩30,000 →", w:1}]},
  zh:{h:"烟油买2送1活动中", s:"买3瓶更划算", note:"价格因烟油种类而异 · 详情请到店咨询", b:"烟油买2送1",
-  it:[{n:"买2送1烟油", s:"买2送1烟油", pl:"每瓶约", pv:"13,300韩元起", q:"3瓶 40,000~50,000韩元"}, {n:"冬季活动烟油", s:"冬季活动烟油", tag:"活动", pl:"每瓶", pv:"10,000韩元", q:"3瓶 30,000韩元", w:1}]},
+  it:[{n:"买2送1烟油", s:"买2送1烟油", pl:"每瓶约", pv:"13,300韩元起", q:"3瓶 40,000~50,000韩元"}, {n:"冬季烟油 7款", s:"冬季烟油", tag:"活动", pl:"买3瓶每瓶", pv:"10,000韩元", q:"1瓶15,000 · 3瓶30,000韩元 →", w:1}]},
  ja:{h:"リキッド 2+1 実施中", s:"3本まとめ買いでこんなにお得", note:"リキッドの種類で価格が変わります · 詳しくは店頭でどうぞ", b:"リキッド 2+1",
-  it:[{n:"2+1 リキッド", s:"2+1 リキッド", pl:"1本あたり約", pv:"13,300ウォン〜", q:"3本 40,000〜50,000ウォン"}, {n:"冬の限定イベントリキッド", s:"冬のイベントリキッド", tag:"イベント", pl:"1本あたり", pv:"10,000ウォン", q:"3本 30,000ウォン", w:1}]}
+  it:[{n:"2+1 リキッド", s:"2+1 リキッド", pl:"1本あたり約", pv:"13,300ウォン〜", q:"3本 40,000〜50,000ウォン"}, {n:"冬越しリキッド 7種", s:"冬越しリキッド", tag:"イベント", pl:"3本で1本あたり", pv:"10,000ウォン", q:"1本15,000 · 3本30,000ウォン →", w:1}]}
 };
 function lqCard(){
   var t = LQ[lang] || LQ.ko, d = el("div", "lq");
   d.appendChild(el("b", "lqh", t.h)); d.appendChild(el("p", "lqs", t.s));
   var g = el("div", "lqg");
   t.it.forEach(function(x){
-    var c = el("div", "lqi" + (x.w ? " w" : ""));
+    var c = el(x.w ? "a" : "div", "lqi" + (x.w ? " w" : "")); if(x.w) c.href = "#liquid";
     var top = el("div", "lqn", x.n); if(x.tag) top.appendChild(el("span", "lqt", x.tag)); c.appendChild(top);
     c.appendChild(el("div", "lql", x.pl)); c.appendChild(el("div", "lqp", x.pv)); c.appendChild(el("div", "lqq", x.q));
     g.appendChild(c);
@@ -1554,6 +1586,40 @@ function rewardEl(p){
   return d;
 }
 
+/* ===== 액상 탭: 겨울나기 액상 (맛·재고는 PRODUCTS의 winterlq) ===== */
+var WL = {
+ ko:{tag:"겨울 한정", h:"겨울나기 액상", s:"크래프트 5종 · DXXX 2종, 모두 7가지 맛", q3:"3병", v3:"30,000원", u3:"병당 10,000원", q1:"1병", v1:"15,000원", n:"맛은 섞어서 3병 고르셔도 돼요 · 장바구니에 3병 묶음가가 자동으로 계산돼요", fl:"맛 고르기", o:"다른 액상은 2+1 행사 중이에요 (3병 40,000~50,000원) · 매장에 물어보세요", so:"품절"},
+ en:{tag:"Winter only", h:"Winter E-liquids", s:"5 from CRAFT · 2 from DXXX, 7 flavors in all", q3:"3 bottles", v3:"₩30,000", u3:"₩10,000 per bottle", q1:"1 bottle", v1:"₩15,000", n:"Mix any flavors for the 3-pack · The cart applies the 3-pack price automatically", fl:"Pick your flavors", o:"Other e-liquids are on a 2+1 deal (3 bottles ₩40,000–50,000) · Ask us in store", so:"Sold out"},
+ zh:{tag:"冬季限定", h:"冬季烟油", s:"CRAFT 5款 · DXXX 2款，共7种口味", q3:"3瓶", v3:"₩30,000", u3:"每瓶₩10,000", q1:"1瓶", v1:"₩15,000", n:"口味可混搭选3瓶 · 购物车会自动按3瓶优惠价计算", fl:"选择口味", o:"其他烟油正在买2送1（3瓶40,000~50,000韩元）· 详情请到店咨询", so:"售罄"},
+ ja:{tag:"冬季限定", h:"冬越しリキッド", s:"CRAFT 5種・DXXX 2種、全7フレーバー", q3:"3本", v3:"₩30,000", u3:"1本あたり₩10,000", q1:"1本", v1:"₩15,000", n:"味を混ぜて3本選んでもOK・カートで3本セット価格が自動計算されます", fl:"フレーバーを選ぶ", o:"その他のリキッドは2+1実施中（3本40,000〜50,000ウォン）・店頭でお尋ねください", so:"品切れ"}
+};
+function viewLiquid(v){
+  tabs(v);
+  var p = findP("winterlq"), t = WL[lang] || WL.ko;
+  var h = el("div", "wl");
+  var top = el("div", "wlh"); top.appendChild(el("span", "wlt", t.tag)); top.appendChild(el("b", "", t.h)); h.appendChild(top);
+  h.appendChild(el("p", "wls", t.s));
+  var pr = el("div", "wlp");
+  var a = el("div", "wlb"); a.appendChild(el("div", "wlq", t.q3)); a.appendChild(el("div", "wlv", t.v3)); a.appendChild(el("div", "wlu", t.u3)); pr.appendChild(a);
+  var b = el("div", "wlb s"); b.appendChild(el("div", "wlq", t.q1)); b.appendChild(el("div", "wlv", t.v1)); pr.appendChild(b);
+  h.appendChild(pr);
+  h.appendChild(el("p", "wln", t.n));
+  v.appendChild(h);
+  v.appendChild(el("div", "h3", t.fl));
+  var g = el("div", "wlg");
+  p.f.forEach(function(f, i){
+    var s = inStock(f, 0), c = el("div", "wlc" + (s ? "" : " out"));
+    var im = document.createElement("img"); im.src = f.im; im.alt = f.n[LI[lang]]; im.loading = "lazy"; c.appendChild(im);
+    c.appendChild(el("div", "cb", f.br));
+    c.appendChild(el("div", "wlf", f.n[LI[lang]]));
+    var box = el("span", "stp");
+    if(s) drawCtl(box, p, 0, i); else box.appendChild(el("span", "tag out", t.so));
+    c.appendChild(box);
+    g.appendChild(c);
+  });
+  v.appendChild(g);
+  v.appendChild(el("p", "notice", t.o));
+}
 function route(){
   var a = (location.hash || "").slice(1).split("-");
   var v = $("view"); v.innerHTML = "";
@@ -1565,6 +1631,8 @@ function route(){
     viewDetail(v, p, n); key = "p" + (p.grp ? p.grp[0] : p.id);
   } else if(a[0] === "device"){
     state.page = "device"; viewDevices(v); key = "device";
+  } else if(a[0] === "liquid"){
+    state.page = "liquid"; viewLiquid(v); key = "liquid";
   } else if(a[0] === "guide"){
     state.page = "guide"; viewGuide(v); key = "guide"; $("stamp").style.display = "none";
   } else {
@@ -1611,6 +1679,7 @@ function drawCtl(box, p, n, i){
   box.appendChild(m); box.appendChild(el("span", "", String(q))); box.appendChild(pl);
 }
 function nic_label(x){ return x.p.dev ? "" : " (" + x.n + "%)"; }
+function bdisc(items){ var q = 0, p = null; items.forEach(function(x){ if(x.p.b3){ q += x.q; p = x.p; } }); return p ? Math.floor(q / 3) * (3 * p.p - p.b3) : 0; }
 function wonKo(n){ return n.toLocaleString("ko-KR") + "원"; }
 function cartMessage(items){
   var total = 0, cnt = 0;
@@ -1619,6 +1688,7 @@ function cartMessage(items){
     var nm = x.p.n[0].replace(/\s*\(?\d+%(\/\d+%)?\)?\s*$/, "") + (x.p.on ? " " + x.p.on[0] : "");
     return (idx + 1) + ") " + nm + nic_label(x) + (x.p.dev && x.p.f.length < 2 ? "" : " · " + x.f.n[0]) + " × " + x.q + (x.p.p ? " = " + wonKo(sub) : "");
   });
+  var bd = bdisc(items); if(bd){ total -= bd; lines.push("   └ 겨울나기 액상 3병 묶음 할인 -" + wonKo(bd)); }
   return "[무무베이프 주문 문의]\n" + lines.join("\n") + "\n\n합계: " + cnt + "개" + (total ? " / " + wonKo(total) : "") + "\n※ 받는 분 성함·연락처·주소는 이어서 보내드릴게요.";
 }
 function toast(msg){
@@ -1658,6 +1728,7 @@ function renderSheet(items){
     row.appendChild(rm);
     b.appendChild(row);
   });
+  var bd = bdisc(items); if(bd){ total -= bd; var br = el("div", "tot bd"); br.appendChild(el("span", "", ({ko:"겨울나기 액상 3병 묶음 할인",en:"Winter e-liquid 3-bottle deal",zh:"冬季烟油3瓶优惠",ja:"冬越しリキッド3本セット割"})[lang])); br.appendChild(el("span", "", "-" + price(bd))); b.appendChild(br); }
   var tt = el("div", "tot"); tt.appendChild(el("span", "", T("tot"))); tt.appendChild(el("span", "", total ? price(total) : ""));
   b.appendChild(tt);
   b.appendChild(el("p", "shn", T("ord")));
@@ -1671,6 +1742,7 @@ function renderSheet(items){
 function renderCart(){
   var items = cartItems(), cnt = 0, total = 0;
   items.forEach(function(x){ cnt += x.q; total += x.p.p * x.q; });
+  total -= bdisc(items);
   var bar = $("cartbar");
   bar.hidden = cnt === 0;
   bar.textContent = "🛒 " + T("cartN").replace("{n}", cnt) + (total ? " · " + price(total) : "");
